@@ -48,7 +48,7 @@ If you attempt to call `Connect-PrtgServer` when already connected to a PRTG Ser
 Connect-PrtgServer prtg.mycoolestsite.com -Force
 ```
 
-## Where to Next?
+## Where Next?
 
 Once you have created your `PrtgClient` you can begin requesting data from PRTG.
 
