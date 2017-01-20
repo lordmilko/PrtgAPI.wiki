@@ -1,4 +1,5 @@
-PrtgAPI provides C# and PowerShell interfaces for
+## Welcome to PrtgAPI!
+The PrtgAPI project provides a .NET library exposing C# and PowerShell interfaces for
 
 * Serializion of requests send to PRTG Servers
 * Deserializion of responses received from PRTG Servers
@@ -14,6 +15,8 @@ Ping                2012    exch1       Servers         Remote Probe     DownAck
 ```
 
 PrtgAPI features complete XmlDoc/Get-Help documentation. To get started using PrtgAPI, please see [Getting Started](Getting-Started)
+
+## Project Overview
 
 The PrtgAPI repo consists of three projects
 
