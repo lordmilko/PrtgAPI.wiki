@@ -13,7 +13,8 @@ client.GetSensors(SensorStatus.Warning, SensorStatus.Down);
 If you wish to filter to sensors that meet certain search criteria you can specify a `Property` to filter on using one of several overloads
 
 ```c#
-var sensors = client.GetSensors(Property.Name, "Ping"); //Get sensors whose names match "Ping"
+//Get sensors whose names match "Ping"
+var sensors = client.GetSensors(Property.Name, "Ping");
 ```
 ```
 //Get sensors whose device name contains "dc"
