@@ -34,3 +34,71 @@ var perthDCPingSensors = client.GetSensors(filters);
 ```
 
 ## PowerShell
+
+Sensors can be retrieved with PowerShell via the `Get-Sensor` cmdlet. (Note: for complete instructions on using `Get-Sensor`, please see `Get-Help Get-Sensor`)
+
+```powershell
+C:\> Get-Sensor
+
+Name                Id      Device      Group           Probe           Status
+----                --      ------      -----           -----           ------
+Ping                2010    dc1         Servers         Local Probe     Up
+CPU Usage           2011    dc1         Servers         Local Probe     Down
+Memory              2012    exch1       Servers         Remote Probe    DownAcknowledged
+```
+
+PrtgAPI automatically formats `Sensor` objects in a table, displaying the most relevant properties. To view all properties of sensors, pipe your sensors to `Format-List`
+
+Get all sensors named "memory" (case insensitive)
+
+```powershell
+C:\> Get-Sensor memory
+
+Name                Id      Device      Group           Probe           Status
+----                --      ------      -----           -----           ------
+Memory              2050    dc1         Servers         Local Probe     Up
+Memory              2051    dc1         Servers         Local Probe     Up
+Memory              2012    exch1       Servers         Remote Probe    DownAcknowledged
+```
+
+Wildcards can also be used
+
+```powershell
+Get-Sensor *disk*
+```
+
+`Get-Sensor` can filter on a number of properties, including `Id`, `Tags` and `Status`
+
+```powershell
+C:\> Get-Sensor *cpu* -Status Paused,Up
+
+Name                Id      Device      Group           Probe           Status
+----                --      ------      -----           -----           ------
+CPU Usage           2060    dc1         Servers         Local Probe     PausedByUser
+CPU Usage           2061    dc1         Servers         Local Probe     PausedByDependency
+CPU                 2015    exch1       Servers         Remote Probe    Up
+```
+
+```powershell
+# Get all WMI Pagefile sensors
+Get-Sensor -Tags wmipagefilesensor
+```
+
+`Get-Sensor` accepts a variety of objects via the pipeline. This allows you to chain cmdlets together to filter down results
+
+```powershell
+Get-Probe micro* | Get-Sensor
+```
+```powershell
+Get-Group | Select -First 1 | Get-Sensor -Status Warning
+```
+
+`Sensor` objects can also be used as the input cmdlets (including cmdlets receiving channels and changing sensor states). For more information please see the links at the end of this article.
+
+## See Also
+
+* Channels
+* State Manipulation
+* Devices
+* Groups
+* Probes
