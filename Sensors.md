@@ -16,7 +16,8 @@ If you wish to filter to sensors that meet certain search criteria you can speci
 var sensors = client.GetSensors(Property.Name, "Ping"); //Get sensors whose names match "Ping"
 ```
 ```
-var sensors = client.GetSensors(Property.Device, FilterOperator.Contains, "dc"); //Get sensors whose device name contains "dc"
+//Get sensors whose device name contains "dc"
+var sensors = client.GetSensors(Property.Device, FilterOperator.Contains, "dc");
 ```
 Filters are implemented internally via the `SearchFilter` class. One or more `SearchFilter` objects can be specified to filter on multiple properties
 ```c#
