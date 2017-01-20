@@ -2,12 +2,12 @@
 
 Sensors can be retrieved from a PRTG Server via the `GetSensors` method
 ```c#
-client.GetSensors();
+var sensors = client.GetSensors();
 ```
 
 Sensors of a specific status can be requests. `GetSensors` supports `params`, allowing you to specify multiple sensor statuses by adding a comma.
 ```c#
-client.GetSensors(SensorStatus.Warning, SensorStatus.Down);
+var sensors = client.GetSensors(SensorStatus.Warning, SensorStatus.Down);
 ```
 
 If you wish to filter to sensors that meet certain search criteria you can specify a `Property` to filter on using one of several overloads
