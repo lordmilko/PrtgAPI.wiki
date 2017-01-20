@@ -47,3 +47,9 @@ If you attempt to call `Connect-PrtgServer` when already connected to a PRTG Ser
 ```powershell
 Connect-PrtgServer prtg.mycoolestsite.com -Force
 ```
+
+## Where to Next?
+
+Once you have created your `PrtgClient` you can begin requesting data from PRTG.
+
+* [Retrieve Sensors from PRTG](Sensors)
