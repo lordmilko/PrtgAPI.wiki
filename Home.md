@@ -13,7 +13,9 @@ Ping                2011    dc2         Servers         Local Probe      Down
 Ping                2012    exch1       Servers         Remote Probe     DownAcknowledged
 ```
 
-The PrtgAPI library consists of three projects
+PrtgAPI features complete XmlDoc/Get-Help documentation. To get started using PrtgAPI, please see [Getting Started](Getting-Started)
+
+The PrtgAPI repo consists of three projects
 
 * PrtgAPI
 * PrtgAPI.Tests.UnitTests
@@ -28,5 +30,3 @@ Clients are able to extract data from PRTG via three types of requests
 * Stream
 
 For more information on each type, please see the [Requests](Requests) page.
-
-To get started using PrtgAPI, please see [Getting Started](Getting-Started)
