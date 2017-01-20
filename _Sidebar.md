@@ -1,2 +1,2 @@
-(Getting Started)[Getting-Started]
-(Sensors)[Sensors]
+[[Getting Started]]
+[[Sensors]]
