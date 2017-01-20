@@ -11,7 +11,7 @@ When called with a password, PrtgAPI will immediately attempt to resolve your _P
 If you wish to use your PassHash instead of your password, you can instruct the `PrtgClient` constructor to treat the `pass` field as a PassHash by specifying the `AuthMode` parameter.
 
 ```c#
-var client = new PrtgClient("prtg.mycoolsite.com", "username", "12345678", AuthMode.PassHash);
+var client = new PrtgClient("prtg.example.com", "username", "12345678", AuthMode.PassHash);
 ```
 
 As the PRTG is stateless, there is no need to dispose of your client after you have finished using it.
