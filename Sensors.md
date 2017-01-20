@@ -16,7 +16,7 @@ If you wish to filter to sensors that meet certain search criteria you can speci
 //Get sensors whose names match "Ping"
 var sensors = client.GetSensors(Property.Name, "Ping");
 ```
-```
+```c#
 //Get sensors whose device name contains "dc"
 var sensors = client.GetSensors(Property.Device, FilterOperator.Contains, "dc");
 ```
