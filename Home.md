@@ -27,6 +27,6 @@ Clients are able to extract data from PRTG via three types of requests
 * Asynchronous
 * Stream
 
-For more information on each type, please see the Request Types page.
+For more information on each type, please see the [Requests](../Requests) page.
 
-For information on how to begin, please see Getting Started
+To get started using PrtgAPI, please see [Getting Started](../Getting-Started)
