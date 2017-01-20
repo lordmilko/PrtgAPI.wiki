@@ -6,11 +6,11 @@ PrtgAPI provides C# and PowerShell interfaces for
 ```powershell
 C:\> Get-Sensor ping
 
-Name                Id      Device      Group           Probe               Status
-----                --      ------      -----           -----               ------
-PING                2010    dc1         Servers         Local Probe         Up
-Ping                2011    dc2         Servers         Local Probe         Down
-Ping                2012    exch1       Servers         Remote Probe        DownAcknowledged
+Name                Id      Device      Group           Probe             Status
+----                --      ------      -----           -----             ------
+PING                2010    dc1         Servers         Local Probe       Up
+Ping                2011    dc2         Servers         Local Probe       Down
+Ping                2012    exch1       Servers         Remote Probe      DownAcknowledged
 ```
 
 The PrtgAPI library consists of three projects
