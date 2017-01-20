@@ -16,6 +16,8 @@ var client = new PrtgClient("prtg.example.com", "username", "123456", AuthMode.P
 
 As the PRTG is stateless, there is no need to dispose of your client after you have finished using it.
 
+To begin retrieving data from PRTG, please see [[Sensors]]
+
 ## PowerShell
 
 To connect to a PRTG Server, call the `Connect-PrtgServer` cmdlet.
@@ -48,8 +50,4 @@ If you attempt to call `Connect-PrtgServer` when already connected to a PRTG Ser
 Connect-PrtgServer prtg.mycoolestsite.com -Force
 ```
 
-## Where Next?
-
-Once you have created your `PrtgClient` you can begin requesting data from PRTG.
-
-* [Retrieve Sensors from PRTG](Sensors)
+To begin retrieving data from PRTG, please see [[Sensors]]
