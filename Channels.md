@@ -1,6 +1,6 @@
 ## C&#35;
 
-Channels can be retrieved for a specific sensor using the `GetChannels` method.
+Channels can be retrieved for a specific sensor via the `GetChannels` method.
 
 ```c#
 //Retrieve channels for the sensor with ID 1234
@@ -13,7 +13,7 @@ For information on modifying the properties of a channel, please see [[Property 
 
 ## PowerShell
 
-Channels for one or more sensors can be retrieved using the `Get-Channel` cmdlet.
+Channels for one or more sensors can be retrieved via the `Get-Channel` cmdlet.
 
 ```powershell
 C:\> Get-Sensor | Select -First 1 | Get-Channel
