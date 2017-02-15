@@ -40,11 +40,11 @@ Sensors can be retrieved with PowerShell via the `Get-Sensor` cmdlet. (Note: for
 ```powershell
 C:\> Get-Sensor
 
-Name                Id      Device      Group           Probe           Status
-----                --      ------      -----           -----           ------
-Ping                2010    dc1         Servers         Local Probe     Up
-CPU Usage           2011    dc1         Servers         Local Probe     Down
-Memory              2012    exch1       Servers         Remote Probe    DownAcknowledged
+Name               Id      Device      Group           Probe           Status
+----               --      ------      -----           -----           ------
+Ping               2010    dc1         Servers         Local Probe     Up
+CPU Usage          2011    dc1         Servers         Local Probe     Down
+Memory             2012    exch1       Servers         Remote Probe    DownAcknowledged
 ```
 
 PrtgAPI automatically formats `Sensor` objects in a table, displaying the most relevant properties. To view all properties of sensors, pipe your sensors to `Format-List`
@@ -54,11 +54,11 @@ Get all sensors named "memory" (case insensitive)
 ```powershell
 C:\> Get-Sensor memory
 
-Name                Id      Device      Group           Probe           Status
-----                --      ------      -----           -----           ------
-Memory              2050    dc1         Servers         Local Probe     Up
-Memory              2051    dc1         Servers         Local Probe     Up
-Memory              2012    exch1       Servers         Remote Probe    DownAcknowledged
+Name               Id      Device      Group           Probe           Status
+----               --      ------      -----           -----           ------
+Memory             2050    dc1         Servers         Local Probe     Up
+Memory             2051    dc1         Servers         Local Probe     Up
+Memory             2012    exch1       Servers         Remote Probe    DownAcknowledged
 ```
 
 Wildcards can also be used
@@ -72,11 +72,11 @@ Get-Sensor *disk*
 ```powershell
 C:\> Get-Sensor *cpu* -Status Paused,Up
 
-Name                Id      Device      Group           Probe           Status
-----                --      ------      -----           -----           ------
-CPU Usage           2060    dc1         Servers         Local Probe     PausedByUser
-CPU Usage           2061    dc1         Servers         Local Probe     PausedByDependency
-CPU                 2015    exch1       Servers         Remote Probe    Up
+Name               Id      Device      Group           Probe           Status
+----               --      ------      -----           -----           ------
+CPU Usage          2060    dc1         Servers         Local Probe     PausedByUser
+CPU Usage          2061    dc1         Servers         Local Probe     PausedByDependency
+CPU                2015    exch1       Servers         Remote Probe    Up
 ```
 
 ```powershell
