@@ -1,0 +1,50 @@
+## C&#35;
+
+Channels can be retrieved for a specific sensor using the `GetChannels` method.
+
+```c#
+//Retrieve channels for the sensor with ID 1234
+var channels = client.GetChannels(1234);
+```
+
+That's all there is to it!
+
+For information on modifying the properties of a channel, please see [[Property Manipulation]]
+
+## PowerShell
+
+Channels for one or more sensors can be retrieved using the `Get-Channel` cmdlet.
+
+```powershell
+C:\> Get-Sensor | Select -First 1 | Get-Channel
+
+Name                SensorId    Id    LastValue LimitsEnabled UpperErrorLimit LowerErrorLimit ErrorLimitMessage
+----                --------    --    --------- ------------- --------------- --------------- -----------------
+Downtime            3001        -4
+Total               3001         0       0.32 %          True              95                 PANIC!! PANIC!!!
+Processor 1         3001         1         <1 %         False
+```
+
+Channels can be filtered from output by specifying a name filter. Channel filters have no effect on the speed of executing requests.
+
+```powershell
+C:\> Get-Sensor | Get-Channel *total*
+```
+
+By default `Get-Channel` displays a limited subset of properties. To view all properties returned from the respect, pipe the request to `select`, `Format-List` or `Format-Table` (optionally specifying a search filter)
+
+```powershell
+C:\> Get-Sensor -Count 1 | Get-Channel | fl *limit*
+
+LimitsEnabled       : True
+UpperErrorLimit     :
+UpperWarningLimit   :
+LowerErrorLimit     : 30
+LowerWarningLimit   : 20
+ErrorLimitMessage   : PANIC!!
+WarningLimitMessage : PANIC!
+```
+
+## See Also
+
+* Property Manipulation
