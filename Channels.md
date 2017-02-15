@@ -39,8 +39,8 @@ C:\> Get-Sensor -Count 1 | Get-Channel | fl *limit*
 LimitsEnabled       : True
 UpperErrorLimit     :
 UpperWarningLimit   :
-LowerErrorLimit     : 30
-LowerWarningLimit   : 20
+LowerErrorLimit     : 20
+LowerWarningLimit   : 30
 ErrorLimitMessage   : PANIC!!
 WarningLimitMessage : PANIC!
 ```
