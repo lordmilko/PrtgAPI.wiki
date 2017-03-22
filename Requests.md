@@ -41,7 +41,7 @@ foreach(var sensor in sensors)
 
 Stream requests are supported on the following object types
 
-* Sensors
-* Devices
-* Groups
-* Probes
+* [[Sensors]]
+* [[Devices]]
+* [[Groups]]
+* [[Probes]]
