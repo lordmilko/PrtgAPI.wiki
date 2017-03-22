@@ -6,12 +6,13 @@ All config files required by the Appveyor build process are hosted on [Gist](htt
 
 When a new commit is pushed to the PrtgAPI repo, the following actions occur
 
-1. Appveyor clones and then builds Release configuration of all projects in the solution
-2. Pester and MSTest Unit Tests from the PrtgAPI.Tests.UnitTests solution are executed against the main project
-3. If the tests are successful, the NuGet Build script from Gist is executed to compile the separate NuGet Packages required by nuget.org and the PowerShell Gallery
-4. The NuGet Build script tests each of the NuGet Packages can be imported successfully into PowerShell and that a Cmdlet can be executed
-5. During this process, the PowerShell Module Manifest is updated to include explicit references to all Cmdlets, Functions and Aliases. For the package destined for nuget.org, the path to the DLL relative to the Module Manifest is also patched up, allowing the nuget.org package to be used for both Visual Studio and PowerShell
-6. If all steps complete successfully, the NuGet Packages are moved to a location to be scooped up by the artifacts sweeper.
+1. Appveyor clones the repository and then builds Release configuration of all projects in the solution
+2. A script is executed to detect the version of the build that was just compiled, and update the Appveyor version to match
+3. Pester and MSTest Unit Tests from the PrtgAPI.Tests.UnitTests solution are executed against the main project
+4. If the tests are successful, the NuGet Build script from Gist is executed to compile the separate NuGet Packages required by nuget.org and the PowerShell Gallery
+5. The NuGet Build script tests each of the NuGet Packages can be imported successfully into PowerShell and that a Cmdlet can be executed
+6. During this process, the PowerShell Module Manifest is updated to include explicit references to all Cmdlets, Functions and Aliases. For the package destined for nuget.org, the path to the DLL relative to the Module Manifest is also patched up, allowing the nuget.org package to be used for both Visual Studio and PowerShell
+7. If all steps complete successfully, the NuGet Packages are moved to a location to be scooped up by the artifacts sweeper.
 
 In order to prevent uploads to live repositories during the build process, a temporary filesystem repository is created. This allows for easy cleanup after the build has completed, and facilitates testing of the build script on development machines.
 
