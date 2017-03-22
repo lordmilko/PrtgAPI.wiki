@@ -18,6 +18,8 @@ When a new commit is pushed to the PrtgAPI repo, the following actions occur
 
 In order to prevent uploads to live repositories during the build process, a temporary filesystem repository is created. This allows for easy cleanup after the build has completed, and facilitates testing of the build script on development machines.
 
+As PrtgAPI updates its Module Manifest to include the names of the Cmdlets, Functions and Aliases included within the module, the build is configured to use the *WMF 5* image. This is required as `Update-ModuleManifest` is broken in PowerShell 5.0, which is included in the Visual Studio 2015 image. At time of writing, the Visual Studio 2017 image cannot be used, as the RTM T4 Template compiler does not work.
+
 ## Artifacts
 
 Once a build has completed, all artifacts are available to be manually inspected. Once a build has been given the all clear, it is uploaded to nuget.org and powershellgallery.com.
