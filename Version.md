@@ -1,4 +1,4 @@
-To prevent discrepancies between development and published versions, PrtgAPI controls the version of builds via config files uploaded to the repository.
+To prevent discrepancies between development and published versions, PrtgAPI controls the version of builds via the source files uploaded to the repository.
 
 When PrtgAPI is built in the **Release** configuration, T4 Templates are used to update the following files
 * **AssemblyFileVersion.cs**
