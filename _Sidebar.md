@@ -2,6 +2,7 @@ Project Overview
 ----------------
 * [[Home]]
 * [[Requests]]
+* [[Version]]
 * [[CI]]
 
 User Guide
