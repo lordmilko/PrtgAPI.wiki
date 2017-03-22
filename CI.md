@@ -2,7 +2,9 @@
 
 As a hybrid C#/PowerShell package, PrtgAPI uses a sophisticated build process to test and deploy for Visual Studio and PowerShell environments
 
-All config files required by the Appveyor build process are hosted on [Gist](https://gist.github.com/lordmilko/5291d64509dab5bd6c2d4556df988371).
+All config files required by the Appveyor build process are hosted on [Gist](https://gist.github.com/lordmilko/5291d64509dab5bd6c2d4556df988371). Hosting the config on Gist allows the config to be developed separately, without clogging up the build repo with commits whenever a config change is made.
+
+Files are referenced within Gist by accessing `<gist path>\raw\<file name>`. This is important as clicking the "Raw" button next to each file within Gist only gives the path of that particular commit. When making changes in Gist, there can sometimes be a delay of 5-10 minutes before the raw version refreshes. Keep this in mind when developing your configuration; it may be faster to configure it first within Appveyor, then move it out when it's working.
 
 When a new commit is pushed to the PrtgAPI repo, the following actions occur
 
