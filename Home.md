@@ -14,7 +14,7 @@ Ping                2011    dc2         Servers         Local Probe      Down
 Ping                2012    exch1       Servers         Remote Probe     DownAcknowledged
 ```
 
-PrtgAPI features complete XmlDoc/Get-Help documentation. To get started using PrtgAPI, please see [[Getting Started]]
+PrtgAPI features complete XmlDoc/Get-Help documentation. For instructions on installing PrtgAPI please see [[Installation]]. To get started using PrtgAPI, see [[Getting Started]]
 
 ## Project Overview
 
