@@ -30,7 +30,7 @@ Channels can be filtered from output by specifying a name filter. Channel filter
 C:\> Get-Sensor | Get-Channel *total*
 ```
 
-By default `Get-Channel` displays a limited subset of properties. To view all properties returned from the respect, pipe the request to `select`, `Format-List` or `Format-Table` (optionally specifying a search filter)
+By default `Get-Channel` displays a limited subset of properties. To view all properties returned from the respect, pipe the request to `Select-Object`, `Format-List` or `Format-Table` (optionally specifying a search filter)
 
 ```powershell
 C:\> Get-Sensor -Count 1 | Get-Channel | fl *limit*
