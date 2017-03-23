@@ -1,11 +1,3 @@
-## C&#35;
-
-PrtgAPI can be installed within Visual Studio via the NuGet Package Browser or the Package Manager Console
-
-```powershell
-Install-Package PrtgAPI
-```
-
 All interactions performed by PrtgAPI are accessed via the `PrtgClient` class. To create a `PrtgClient`, specify the server, username and password you wish to connect to PRTG with. All classes in PrtgAPI can be found under the `PrtgAPI` namespace.
 
 ```c#
@@ -25,18 +17,6 @@ As the PRTG is stateless, there is no need to dispose of your client after you h
 To begin retrieving data from PRTG, please see [[Sensors]]
 
 ## PowerShell
-
-PrtgAPI can be installed in PowerShell via the `Install-Package` or `Install-Module` cmdlet
-
-```powershell
-Install-Package PrtgAPI
-```
-
-If you have both the nuget.org and PowerShell Gallery package sources installed on your machine, you will need to specify the provider you wish to install from, e.g.
-
-```powershell
-Install-Package PrtgAPI -Provider PowerShellGet
-```
 
 To connect to a PRTG Server, call the `Connect-PrtgServer` cmdlet.
 
