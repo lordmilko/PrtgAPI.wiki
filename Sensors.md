@@ -93,7 +93,7 @@ Get-Probe micro* | Get-Sensor
 Get-Group | Select -First 1 | Get-Sensor -Status Warning
 ```
 
-`Sensor` objects can also be used as the input to cmdlets (including cmdlets receiving channels and changing sensor states). For more information please see the links at the end of this article.
+`Sensor` objects can also be used as the input to cmdlets (including cmdlets receiving channels and changing sensor states). For more information please see the _See Also_ section below.
 
 ## See Also
 
