@@ -1,0 +1,117 @@
+## C&#35;
+
+Devices can be retrieved from a PRTG Server via the `GetDevices` method
+
+```c#
+var devices = client.GetDevices();
+```
+
+If you wish to filter for devices that meet certain search criteria you can specify a `Property` to filter on using one of several overloads
+
+```c#
+//Get devices whose name match "dc-1"
+var devices = client.GetDevices(Property.Name, "dc-1");
+```
+```c#
+//Get devices under probes whose name contains "office"
+var devices = client.GetDevices(Property.Probe, FilterOperator.Contains, "office");
+```
+
+Filters are implemented internally via the `SearchFilter` class. One or more `SearchFilter` objects can be specified to filter on multiple properties.
+
+```c#
+//Get all devices that contain more than 10 sensors in New York whose host address contains "192.168"
+var filters = new[]
+{
+    new SearchFilter(Property.TotalSensors, FilterOperator.GreaterThan, 10),
+    new SearchFilter(Property.Location, FilterOperator.Contains, "New York"),
+    new SearchFilter(Property.Host, FilterOperator.Contains, "192.168")
+};
+
+var devices = client.GetDevices(filters);
+```
+
+`GetDevices` can be used in conjunction with other methods in order to chain results together.
+
+```c#
+//Get all sensors for all devices whose name contains "exch"
+var sensors = client.GetDevices(Property.Name, FilterOperator.Contains, "exch").SelectMany(
+    device => client.GetSensors(Property.ParentId, device.Id)
+);
+```
+
+When chaining results, consider whether your results could be acquired quicker by constructing an array of filters containing the criteria you are after; i.e. you do not need to ask for probe and group objects before devices if you know the name of the probes and groups you'd like to find devices under.
+
+## PowerShell
+
+Devices can be retrieved with PowerShell via the `Get-Device` cmdlet. (Note: for complete instructions on using `Get-Device`, please see `Get-Help Get-Device`)
+
+```powershell
+C:\> Get-Device
+
+Name                Id      Status      Group           Probe
+----                --      ------      -----           -----
+exch1               2061    Up          Windows         London Office
+sql1                2070    Up          Servers         Local Probe
+wsus1               2077    Down        Servers         Local Probe
+```
+
+PrtgAPI automatically formats `Device` objects in a table, displaying the most relevant properties. To view all properties of devices, pipe your devices to `Format-List`
+
+Get all devices named "dc1" (case insensitive)
+
+```powershell
+C:\> Get-Device dc1
+
+Name                Id      Status      Group           Probe
+----                --      ------      -----           -----
+dc1                 2001    Up          Servers         Local Probe
+```
+
+Wildcards can also be used
+
+```powershell
+Get-Device *dc*
+```
+
+`Get-Device` can filter on a number of properties, including `Id`, `Tags`
+
+```powershell
+C:\> Get-Device -Id 2197
+
+Name                Id      Status            Group           Probe
+----                --      ------            -----           -----
+app1                 2197   PausedByUser      Servers         Local Probe
+```
+
+```powershell
+# Get all devices containing the C_OS_WIN tag
+Get-Device -Tags C_OS_WIN
+```
+
+`Get-Device` accepts a both `Group` and `Probe` objects via the pipeline. When an object is piped to `Get-Device`, the object is used as a filter in conjunction with any other filters that may be specified
+
+```powershell
+Get-Probe micro* | Get-Device
+```
+```powershell
+Get-Group | Select -First 1 | Get-Device *dc*
+```
+
+To filter by custom fields the `New-SearchFilter` cmdlet must be used.
+
+```powershell
+New-SearchFilter location contains "new york" | Get-Device
+```
+
+For more information on `New-SearchFilter` see [[Filters]]
+
+`Device` objects can also be used as the input to cmdlets (including cmdlets retrieving sensors and manipulating state). For more information see the _See Also_ section below.
+
+## See Also
+
+* [[State Manipulation]]
+* [[Sensors]]
+* [[Groups]]
+* [[Probes]]
+* [[Filters]]
