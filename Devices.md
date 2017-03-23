@@ -20,7 +20,7 @@ var devices = client.GetDevices(Property.Probe, FilterOperator.Contains, "office
 Filters are implemented internally via the `SearchFilter` class. One or more `SearchFilter` objects can be specified to filter on multiple properties.
 
 ```c#
-//Get all devices that contain more than 10 sensors in New York whose host address contains "192.168"
+//Get all devices with more than 10 sensors in New York whose host address contains "192.168"
 var filters = new[]
 {
     new SearchFilter(Property.TotalSensors, FilterOperator.GreaterThan, 10),
