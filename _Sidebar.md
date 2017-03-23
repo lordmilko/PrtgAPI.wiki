@@ -1,6 +1,7 @@
 Project Overview
 ----------------
 * [[Home]]
+* [[Installation]]
 * [[Requests]]
 * [[Version]]
 * [[CI]]
