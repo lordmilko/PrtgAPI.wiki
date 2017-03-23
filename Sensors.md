@@ -93,6 +93,14 @@ Get-Probe micro* | Get-Sensor
 Get-Group | Select -First 1 | Get-Sensor -Status Warning
 ```
 
+To filter by custom fields the `New-SearchFilter` cmdlet must be used.
+
+```powershell
+New-SearchFilter type contains deprecated | Get-Sensor
+```
+
+For more information on `New-SearchFilter` see the `Filters` page.
+
 `Sensor` objects can also be used as the input to cmdlets (including cmdlets receiving channels and changing sensor states). For more information please see the _See Also_ section below.
 
 ## See Also
@@ -102,3 +110,4 @@ Get-Group | Select -First 1 | Get-Sensor -Status Warning
 * [[Devices]]
 * [[Groups]]
 * [[Probes]]
+* [[Filters]]
