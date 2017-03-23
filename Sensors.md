@@ -10,7 +10,7 @@ Sensors of a specific status can be requested. `GetSensors` supports `params`, a
 var sensors = client.GetSensors(SensorStatus.Warning, SensorStatus.Down);
 ```
 
-If you wish to filter to sensors that meet certain search criteria you can specify a `Property` to filter on using one of several overloads
+If you wish to filter for sensors that meet certain search criteria you can specify a `Property` to filter on using one of several overloads
 
 ```c#
 //Get sensors whose names match "Ping"
