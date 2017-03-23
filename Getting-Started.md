@@ -1,4 +1,4 @@
-If you have not installed PrtgAPI yet, please see the [[Installation]]
+If you have not installed PrtgAPI yet, please see [[Installation]]
 
 ## C&#35;
 
