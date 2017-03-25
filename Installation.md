@@ -4,10 +4,10 @@ PrtgAPI can be installed in Visual Studio or PowerShell via the `Install-Package
 Install-Package PrtgAPI
 ```
 
-When installing into PowerShell, if you have both the nuget.org and PowerShell Gallery package sources installed on your machine, you will need to specify the provider you wish to install from, e.g.
+When installing into PowerShell, if you have both the nuget.org and PowerShell Gallery package sources installed on your machine, you will need to specify the source you wish to install from, e.g.
 
 ```powershell
-Install-Package PrtgAPI -Provider PowerShellGet
+Install-Package PrtgAPI -SourcePSGallery
 ```
 
 To uninstall PrtgAPI, use the Uninstall-Package cmdlet
