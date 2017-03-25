@@ -7,7 +7,7 @@ Install-Package PrtgAPI
 When installing into PowerShell, if you have both the nuget.org and PowerShell Gallery package sources installed on your machine, you will need to specify the source you wish to install from, e.g.
 
 ```powershell
-Install-Package PrtgAPI -SourcePSGallery
+Install-Package PrtgAPI -Source PSGallery
 ```
 
 To uninstall PrtgAPI, use the Uninstall-Package cmdlet
