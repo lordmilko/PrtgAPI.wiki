@@ -15,4 +15,5 @@ User Guide
 * [[Probes]]
 * [[Channels]]
 * [[Property Manipulation]]
+* [[Store Credentials]]
 * [[Examples]]
