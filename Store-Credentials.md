@@ -2,6 +2,8 @@ To facilitate connecting to and switching between PRTG Servers within PowerShell
 
 PrtgAPI stores your server address and username in plain text, however encrypts your passhash `SecureString`, preventing the value from being decrypted outside of the user account and computer under which it was created.
 
+It is not recommended to store credentials anywhere other than your work PC. For scripting purposes it is recommended to use `Get-Credential` or `New-Credential` to retrieve your login details.
+
 ## Installation
 
 To register a connection in your PowerShell profile, once connected to your server run `Install-GoPrtgServer`
