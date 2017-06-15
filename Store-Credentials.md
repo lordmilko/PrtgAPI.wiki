@@ -4,6 +4,8 @@ PrtgAPI stores your server address and username in plain text, however encrypts 
 
 It is not recommended to store credentials anywhere other than your work PC. For scripting purposes it is recommended to use `Get-Credential` or `New-Credential` to retrieve your login details.
 
+Note: if you are using Active Directory authentication with PRTG, if you ever change your password this may cause your PRTG Passhash to change as well. If you wish to update your stored credentials you will need to uninstall then reinstall the relevant server (see below)
+
 ## Installation
 
 To register a connection in your PowerShell profile, once connected to your server run `Install-GoPrtgServer`
