@@ -4,7 +4,7 @@ PrtgAPI stores your server address and username in plain text, however encrypts 
 
 It is not recommended to store credentials anywhere other than your work PC. For scripting purposes it is recommended to use `Get-Credential` or `New-Credential` to retrieve your login details.
 
-Note: if you are using Active Directory authentication with PRTG, if you ever change your password this may cause your PRTG Passhash to change as well. If you wish to update your stored credentials you will need to uninstall then reinstall the relevant server (see below)
+If your password changes this may cause your PRTG PassHash to change also. Your GoPrtg credential can be updated via the Update-GoPrtgCredential cmdlet (see below)
 
 ## Installation
 
@@ -47,6 +47,17 @@ To update the alias of a GoPrtg server, first connect to the server then run `Se
 ```powershell
 Set-GoPrtgAlias work
 ```
+
+If your PRTG user's password changes this may cause your PRTG PassHash to change also. The passhash stored in your GoPrtg credential can be updated via the `Update-GoPrtgCredential` cmdlet
+
+```powershell
+Update-GoPrtgCredential
+```
+`Update-GoPrtgCredential` operates on the currently active GoPrtg credential, with the implication being that after connecting with GoPrtg, PrtgAPI's cmdlets are complaining you are not properly authenticated.
+
+Update-GoPrtgCredential will automatically populate the username of the currently active credential. a `PSCredential` can alternatively be passed to `Update-GoPrtgCredential` to update the stored credential without prompting for the password.
+
+The username of the active credential can be modified, however you cannot specify a username that is already associated with another GoPrtg record for the currently active server.
 
 ## Uninstallation
 
