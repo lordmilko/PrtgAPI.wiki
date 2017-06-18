@@ -57,6 +57,10 @@ Update-GoPrtgCredential
 
 Update-GoPrtgCredential will automatically populate the username of the currently active credential. a `PSCredential` can alternatively be passed to `Update-GoPrtgCredential` to update the stored credential without prompting for the password.
 
+```powershell
+Update-GoPrtgCredential (New-Credential username password)
+```
+
 The username of the active credential can be modified, however you cannot specify a username that is already associated with another GoPrtg record for the currently active server.
 
 ## Uninstallation
