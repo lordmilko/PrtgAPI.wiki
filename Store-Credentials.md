@@ -63,7 +63,7 @@ Update-GoPrtgCredential (New-Credential username password)
 
 The username of the active credential can be modified, however you cannot specify a username that is already associated with another GoPrtg record for the currently active server.
 
-After entering your new credential `Update-GoPrtgCredential` will automatically attempt to connect using your new credentials, eliminating the need to manually reconnect after your credentials have been updated
+After entering your new credential `Update-GoPrtgCredential` will automatically attempt to connect using your new credentials, eliminating the need to manually reconnect after your credentials have been updated.
 
 ## Uninstallation
 
