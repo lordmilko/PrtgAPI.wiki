@@ -50,4 +50,4 @@ If you attempt to call `Connect-PrtgServer` when already connected to a PRTG Ser
 Connect-PrtgServer prtg.mycoolestsite.com -Force
 ```
 
-To begin retrieving data from PRTG, please see [[Sensors]]
+To begin retrieving data from PRTG, please [[Sensors]]
