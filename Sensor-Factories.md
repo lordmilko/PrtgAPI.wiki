@@ -18,6 +18,12 @@ channel(2003,0)
 ...
 ```
 
+If you wish to copy your definitions straight onto the clipboard, you can pipe your output to `clip`, making it a lot easier to insert your definition into the PRTG web interface.
+
+```powershell
+Get-Sensor -Tags wmicpuloadsensor | New-SensorFactoryDefinition { $_.Device } 0 | clip
+```
+
 When creating your sensor factory it is often ideal to sort your sensors before creating your definitions. When using the sensor's Device as the channel name, this can be done quite easily by piping into `|sort Device`
 
 ```powershell
