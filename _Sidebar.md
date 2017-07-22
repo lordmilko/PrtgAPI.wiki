@@ -16,5 +16,8 @@ User Guide
 * [[Channels]]
 * [[Property Manipulation]]
 * [[Store Credentials]]
-* [[Sensor Factories]]
 * [[Examples]]
+
+Utilities
+---------
+* [[Sensor Factories]]
