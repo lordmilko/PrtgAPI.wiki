@@ -42,12 +42,21 @@ Username : username
 Passhash : 1234567890
 ```
 
+By using `Get-PrtgClient` in conjunction with `Connect-PrtgServer`, it is possible to allow your script to only re-connect when a session is not active.
+
+```powershell
+if(!(Get-PrtgClient))
+{
+    Connect-PrtgServer prtg.mycoolsite.com
+}
+```
+
 To disconnect from a PRTG Server (clear your `PrtgClient`) call the `Disconnect-PrtgServer` cmdlet.
 
 If you attempt to call `Connect-PrtgServer` when already connected to a PRTG Server, you will get an error. To override this behavior (and connect to a potentially different PRTG Server) invoke `Connect-PrtgServer` with the `-Force` parameter.
 
 ```powershell
-Connect-PrtgServer prtg.mycoolestsite.com -Force
+Connect-PrtgServer prtg.mycoolersite.com -Force
 ```
 
 To begin retrieving data from PRTG, please [[Sensors]]
