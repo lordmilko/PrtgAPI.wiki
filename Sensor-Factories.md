@@ -110,6 +110,54 @@ As specifying a custom `-Expression` allows you to override the channel ID for i
 
 If you do wish to perform a second level expression modification (beyond the initial modifications in the `-Expression` function) you may wish to ensure that the `-ChannelID` passed to `New-SensorFactoryDefinition` is the right value for the first sensor you pipe in, allowing you to redefine the expression for all subsequent sensors without issue.
 
+## Examples
+
+Create a sensor factory for displaying the total number of sessions on all servers in a terminal services cluster. Factory will contain four channel types
+
+* Total Sessions - displays total number of sessions across all servers
+* TS**xx** Total Sessions - displays total number of sessions on each server
+* Total Active Sessions - displays total number of active sessions across all servers
+* TS**xx** Active Sessions - displays number of active sessions on each server
+
+### Requirements
+
+WMI Terminal Services (Win2008+) sensor on each terminal server
+
+### Assumptions
+
+Servers are named in the format **&lt;client&gt;**-ts-**xx**
+
+```powershell
+# Get all the sensors
+$servers = Get-Device contoso-ts* | Get-Sensor -Tags wmiterm*
+
+# Create the "Total Sessions" channels
+$servers | New-SensorFactoryDefinition { "Total Sessions" } -Agg { "$acc+$expr" } 0 -Start 1
+$servers | New-SensorFactoryDefinition { "TS$($_.Device -replace "(.+)(\d\d)",'$2') Total Sessions" } 0 -Start 2
+
+# Create the "Active Sessions" channels
+$servers | New-SensorFactoryDefinition { "Total Active Sessions" } -Agg { "$acc+$expr" } 1 -Start ($servers.Count + 2)
+$servers | New-SensorFactoryDefinition { "TS$($_.Device -replace "(.+)(\d\d)",'$2') Active Sessions" } 1 -Start ($servers.Count + 3)
+```
+```
+#1:Total Sessions
+channel(1001,0)+channel(1002,0)+channel(1003,0)
+#2:TS02 Total Sessions
+channel(1001,0)
+#3:TS01 Total Sessions
+channel(1002,0)
+#4:TS03 Total Sessions
+channel(1003,0)
+#5:Total Active Sessions
+channel(1001,1)+channel(1002,1)+channel(1003,1)
+#6:TS02 Total Sessions
+channel(1001,1)
+#7:TS01 Total Sessions
+channel(1002,1)
+#8:TS03 Total Sessions
+channel(1003,1)
+```
+
 ## See Also
 
 * [[Sensors]]
