@@ -129,7 +129,7 @@ Servers are named in the format **&lt;client&gt;**-ts-**xx**
 
 ```powershell
 # Get all the sensors
-$servers = Get-Device contoso-ts* | Get-Sensor -Tags wmiterm*
+$servers = Get-Device contoso-ts* | sort Device | Get-Sensor -Tags wmiterm*
 
 # Create the "Total Sessions" channels
 $servers | New-SensorFactoryDefinition { "Total Sessions" } -Agg { "$acc+$expr" } 0 -Start 1
