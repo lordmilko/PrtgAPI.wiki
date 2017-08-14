@@ -20,4 +20,4 @@ User Guide
 
 Utilities
 ---------
-* [[Sensor Factory Definitions]]
+* [[Sensor Factories]]
