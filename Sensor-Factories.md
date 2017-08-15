@@ -101,7 +101,7 @@ When operating in aggregation mode, PrtgAPI will only create a single channel de
 
 ```powershell
 C:\> $sensors = Get-Sensor -Tags wmiterminalservice* 
-C:\> $sensors | New-SensorFactoryDefinition { $_.Device } 1 -StartIndex 1
+C:\> $sensors | New-SensorFactoryDefinition { $_.Device } 1 -StartIndex 2
 
 #2:ts1
 channel(1001,1)
