@@ -33,7 +33,7 @@ Get-Sensor -Tags wmicpuloadsensor | sort Device | New-SensorFactoryDefinition ..
 If you wish to start at a channel index higher than 1 (for example if you have an aggregation sensor you'll want to insert above) you can specify the `-StartIndex` parameter
 
 ```powershell
-C:\> Get-Sensor -Tags wmicpuloadsensor { $_.Device} 0 -StartIndex 1
+C:\> Get-Sensor -Tags wmicpuloadsensor { $_.Device} 0 -StartIndex 2
 
 #2:dc1
 channel(1001,0)
@@ -109,6 +109,15 @@ channel(2002,1)
 As specifying a custom `-Expression` allows you to override the channel ID for individual sensors, it should be generally unnecessary to refer to the raw pipeline input (`$_`) in the aggregation function. If you wish to redefine the expression used in the aggregation, please note that PrtgAPI automatically sets `$acc` to the first sensor's expression. As such, you will not be able to modify its channel ID without an amount of manual checking and intervention.
 
 If you do wish to perform a second level expression modification (beyond the initial modifications in the `-Expression` function) you may wish to ensure that the `-ChannelID` passed to `New-SensorFactoryDefinition` is the right value for the first sensor you pipe in, allowing you to redefine the expression for all subsequent sensors without issue.
+
+### Finalizers
+
+For scenarios requiring post processing actions be performed on accumulated results the `-Finalizer` parameter can be used. `-Finalizer` makes it possible to perform slightly more complex calculations, such as calculating an average
+
+```powershell
+$sensors = Get-Sensor Tags wmicpuloadsensor
+$sensors | New-SensorFactoryDefinition { "Highest CPU Load" } -Aggregator { "max($expr,$acc)" } -Finalizer { "($acc)/$($sensors.Count)" } 0
+```
 
 ## Examples
 
