@@ -83,10 +83,10 @@ channel(1001,1) + channel(2002,1) + channel(1010,1) ...
 ```
 ```powershell
 # Determine the highest CPU Load of all CPU Load sensors
-Get-Sensor Tags wmicpuloadsensor | New-SensorFactoryDefinition { "Highest CPU Load" } -Aggregator { "max($expr,$acc)" } 0
+C:\> Get-Sensor Tags wmicpuloadsensor | New-SensorFactoryDefinition { "Highest CPU Load" } -Aggregator { "max($expr,$acc)" } 0
 
 #1:Highest CPU Load
-max(channel(1001,0),max(channel(2001,0,max(channel(1010,0), channel(1100,0))))
+max(channel(1001,0),max(channel(2001,0),max(channel(1010,0),channel(1100,0))))
 ```
 
 When specifying an aggregator, `New-SensorFactoryDefinition` defines three automatic variables that can be accessed inside of your script block
@@ -115,8 +115,11 @@ If you do wish to perform a second level expression modification (beyond the ini
 For scenarios requiring post processing actions be performed on accumulated results the `-Finalizer` parameter can be used. `-Finalizer` makes it possible to perform slightly more complex calculations, such as calculating an average
 
 ```powershell
-$sensors = Get-Sensor Tags wmicpuloadsensor
-$sensors | New-SensorFactoryDefinition { "Average CPU Load" } -Aggregator { "max($expr,$acc)" } -Finalizer { "($acc)/$($sensors.Count)" } 0
+C:\> $sensors = Get-Sensor Tags wmicpuloadsensor
+C:\> $sensors | New-SensorFactoryDefinition { "Average CPU Load" } -Aggregator { "$expr+$acc" } -Finalizer { "($acc)/$($sensors.Count)" } 0
+
+#1:Average CPU Load
+(channel(1001,0)+channel(2001,0)+channel(1010,0)+channel(1100,0))/4
 ```
 
 ## Examples
