@@ -116,7 +116,7 @@ For scenarios requiring post processing actions be performed on accumulated resu
 
 ```powershell
 $sensors = Get-Sensor Tags wmicpuloadsensor
-$sensors | New-SensorFactoryDefinition { "Highest CPU Load" } -Aggregator { "max($expr,$acc)" } -Finalizer { "($acc)/$($sensors.Count)" } 0
+$sensors | New-SensorFactoryDefinition { "Average CPU Load" } -Aggregator { "max($expr,$acc)" } -Finalizer { "($acc)/$($sensors.Count)" } 0
 ```
 
 ## Examples
