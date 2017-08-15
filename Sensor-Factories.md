@@ -120,10 +120,10 @@ For scenarios requiring post processing actions be performed on accumulated resu
 
 ```powershell
 C:\> $sensors = Get-Sensor Tags wmicpuloadsensor
-C:\> $sensors | New-SensorFactoryDefinition { "Average CPU Load" } -Aggregator { "$expr+$acc" } -Finalizer { "($acc)/$($sensors.Count)" } 0
+C:\> $sensors | New-SensorFactoryDefinition { "Average CPU Load" } -Aggregator { "$expr + $acc" } -Finalizer { "($acc)/$($sensors.Count)" } 0
 
 #1:Average CPU Load
-(channel(1001,0)+channel(2001,0)+channel(1010,0)+channel(1100,0))/4
+(channel(1001,0) + channel(2001,0) + channel(1010,0) + channel(1100,0))/4
 ```
 
 ## Examples
