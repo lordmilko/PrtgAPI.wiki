@@ -43,7 +43,7 @@ channel(2001,0)
 ```
 If you wish to specify a custom unit for each channel you can include this in the channel name
 ```powershell
-Get-Sensor -Tags wmicpuloadsensor | New-SensorFactoryDefinition { "$($_.Device) [bananas]" } 0
+Get-Sensor -Tags wmicpu* | New-SensorFactoryDefinition { "$($_.Device) [bananas]" } 0
 ```
 
 Creating horizontal rules with `New-SensorFactoryDefinition` is not supported.
@@ -54,7 +54,8 @@ For scenarios in which you may wish to change the the formula used by each chann
 
 ```powershell
 # Create a sensor factory using the "Total" channel (ID: 0)
-C:\> Get-Sensor -Tags wmimemorysensor | New-SensorFactoryDefinition { $_.Device } -Expression { 100 - $expr } 0
+C:\> $sensors = Get-Sensor -Tags wmimemorysensor
+C:\> $sensors | New-SensorFactoryDefinition { $_.Device } -Expression { 100 - $expr } 0
 
 #1:dc1
 100 - channel(1001,0)
@@ -76,14 +77,16 @@ To create a channel definition that involves performing mathematical operations 
 
 ```powershell
 # Determine the total number of Active Sessions across all terminal servers
-C:\> Get-Sensor -Tags wmiterminalservice* | New-SensorFactoryDefinition { "Active Sessions" } -Aggregator { "$acc + $expr" } 1
+C:\> $sensors = Get-Sensor -Tags wmiterminalservice*
+C:\> $sensors | New-SensorFactoryDefinition { "Active Sessions" } -Aggregator { "$acc + $expr" } 1
 
 #1:Active Sessions
 channel(1001,1) + channel(2002,1) + channel(1010,1) ...
 ```
 ```powershell
 # Determine the highest CPU Load of all CPU Load sensors
-C:\> Get-Sensor Tags wmicpuloadsensor | New-SensorFactoryDefinition { "Highest CPU Load" } -Aggregator { "max($expr,$acc)" } 0
+C:\> $sensors = Get-Sensor Tags wmicpuloadsensor
+C:\> $sensors | New-SensorFactoryDefinition { "Highest CPU Load" } -Aggregator { "max($expr,$acc)" } 0
 
 #1:Highest CPU Load
 max(channel(1001,0),max(channel(2001,0),max(channel(1010,0),channel(1100,0))))
@@ -97,7 +100,8 @@ When specifying an aggregator, `New-SensorFactoryDefinition` defines three autom
 When operating in aggregation mode, PrtgAPI will only create a single channel definition for all sensors piped into the cmdlet. To create an aggregation definition as well as definitions for each individual sensor, you can re-run `New-SensorFactoryDefinition` specifying the `StartIndex` parameter
 
 ```powershell
-C:\> Get-Sensor -Tags wmiterminalservice* | New-SensorFactoryDefinition { $_.Device } 1 -StartIndex 1
+C:\> $sensors = Get-Sensor -Tags wmiterminalservice* 
+C:\> $sensors | New-SensorFactoryDefinition { $_.Device } 1 -StartIndex 1
 
 #2:ts1
 channel(1001,1)
