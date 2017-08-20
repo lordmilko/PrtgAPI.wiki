@@ -4,7 +4,7 @@
 
 ## Supported Properties
 
-If a value is *No*, the action is not supported and never will be supported. If a value is empty, the action is not currently supported but will be supported one day.
+If a value is *No*, the action is not supported and never will be supported. If a value is empty, the operation is not currently supported but will be supported one day.
 
 ### Basic Sensor Settings
 
