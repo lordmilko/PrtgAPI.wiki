@@ -1,0 +1,81 @@
+When requesting data from PRTG, often you wish to limit your results to items that match one or more *search filters*. PrtgAPI represents these filters using the `SearchFilter` object.
+
+A SearchFilter consists of three components
+
+* The property to filter on
+* The operator to filter with
+* The value to filter for
+
+The following operators are supported by PrtgAPI
+
+* Equals
+* NotEquals
+* GreaterThan
+* LessThan
+* Contains
+
+## C&#35;
+
+Objects such as Sensors, Devices, Groups and Probes support server side filters. Each object type contains a number of overloads to simplify common object filtering scenarios
+
+| Method                                       | Description                                                      |
+| -------------------------------------------- | ---------------------------------------------------------------- |
+| GetSensors(Property, object)                 | Create a single SearchFilter, wherein the Property Equals Value  |
+| GetSensors(Property, FilterOperator, object) | Create a single SearchFilter, specifying the Property, Operator and Value |
+| GetSensors(params SearchFilter[])            | Manually specify one or more SearchFilter objects to filter with |
+
+```c#
+//Get all sensors under all probes named "Contoso (Head Office)"
+var sensors = client.GetSensors(Property.Probe, "Contoso (Head Office)");
+```
+```c#
+//Get all sensors with an ID greater than 1234
+var sensors = client.GetSensors(Property.Id, FilterOperator.GreaterThan, 1234);
+```
+```c#
+//Get all Ping sensors for devices whose name contains "dc" on the Perth Office probe.
+var filters = new[]
+{
+    new SearchFilter(Property.Type, "ping"),
+    new SearchFilter(Property.Device, FilterOperator.Contains, "dc"),
+    new SearchFilter(Property.Probe, "Perth Office")
+};
+
+var perthDCPingSensors = client.GetSensors(filters);
+```
+
+When filtering based on relationship of an object to other objects, the `ParentId` property can be used to uniquely identify an objects parent (i.e. the device of a probe, the group of a device, etc). Note that `Device`, `Group` and `Probe` properties *do not* uniquely identify an object. These properties allow specifying the *name* of an object. As such, the following command
+
+```c#
+client.GetSensors(Property.Group, "Servers");
+```
+Will return any sensor under any group named servers. This is fairly obvious in C#, however is much less obvious when piping with PowerShell (see below).
+
+## PowerShell
+
+`SearchFilter` objects can be used with the `Get-Sensor`, `Get-Device`, `Get-Group` and `Get-Probe` cmdlets via the `New-SearchFilter` cmdlet (alias: `flt`)
+
+```powershell
+flt id greaterthan 1234 | Get-Sensor
+```
+```powershell
+# Any method of creating an array will do
+
+$a = New-SearchFilter name equals Ping # equals is case sensitive!
+$b = New-SearchFilter device contains dc
+
+Get-Sensor -Filter ($a,$b)
+```
+```powershell
+# Use the unary operator , to pipe all items at once!
+,($a,$b) | Get-Sensor
+```
+
+PrtgAPI internally uses SearchFilter objects for all specifiable parameters (such as `-Name`, `-Id` and `-Tags`) as well as when piping between cmdlets. As a result of this, limitations arise when attempting to filter using grandchild like relationships, such as in the following scenario:
+
+1. You have group with ID 1234 ("Servers")
+2. Other groups named "Servers" exist in the system
+3. You request all sensors of group with ID 1234
+4. In response, you get all the sensors of every group named Servers
+
+These limitations do not exist when performing parent-child queries (get the sensors of the device, the devices of the probe, etc) as the `ParentId` property can be specified explicitly.
