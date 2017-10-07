@@ -6,6 +6,10 @@ Channels can be retrieved for a specific sensor via the `GetChannels` method.
 //Retrieve channels for the sensor with ID 1234
 var channels = client.GetChannels(1234);
 ```
+```c#
+//Retrieve the channel for the sensor with ID that matches the specified name
+var channel = client.GetChannels(1234, "Total").First();
+```
 
 That's all there is to it!
 
