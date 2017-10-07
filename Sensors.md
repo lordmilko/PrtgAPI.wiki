@@ -33,6 +33,11 @@ var filters = new[]
 var perthDCPingSensors = client.GetSensors(filters);
 ```
 
+If you simply wish to retrieve the total number of each sensor type in the server, you can use the `GetSensorTotals` method
+```c#
+var totals = client.GetSensorTotals();
+```
+
 ## PowerShell
 
 Sensors can be retrieved with PowerShell via the `Get-Sensor` cmdlet. (Note: for complete instructions on using `Get-Sensor`, please see `Get-Help Get-Sensor`)
@@ -102,6 +107,21 @@ New-SearchFilter type contains deprecated | Get-Sensor
 For more information on `New-SearchFilter` see the [[Filters]] page.
 
 `Sensor` objects can also be used as the input to cmdlets (including cmdlets receiving channels and changing sensor states). For more information please see the _See Also_ section below.
+
+If you simply wish to retrieve the total number of each sensor type in the server, you can use the `Get-SensorTotals` cmdlet
+
+```powershell
+C:\> Get-SensorTotals
+
+TotalSensors            : 129
+UpSensors               : 112
+WarningSensors          : 4
+DownSensors             : 6
+DownAcknowledgedSensors : 3
+PartialDownSensors      : 0
+PausedSensors           : 2
+UndefinedSensors        : 2
+```
 
 ## See Also
 
