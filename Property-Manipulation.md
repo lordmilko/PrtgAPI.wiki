@@ -76,3 +76,74 @@ client.SetObjectPropertyRaw(1001, "name_", "New Name!");
 Note: unsupported channel properties cannot be interacted with.
 
 ## PowerShell
+
+### Retrieving Properties
+
+Properties can be retrieved from Sensors, Devices, Groups and Probes using the `Get-ObjectProperty` cmdlet
+
+```powershell
+C:\> Get-Sensor -Id 1001 | Get-ObjectProperty
+
+Inherit Access     : True
+Name               : Service: Microsoft Exchange Information Store
+ParentTags         : {B_Server_Mail}
+Tags               : {wmiservicesensor, servicesensor}
+Priority           : Three
+InheritChannelUnit :
+DebugMode          : Discard
+...
+```
+
+Based on the type of object requested (sensor, device, group or probe) different properties will be returned. `Get-ObjectProperty` is not required for retrieving Channel settings, as these are automatically included in `Channel` objects. For more information on retrieving channels, please see [[Channels]].
+
+Object properties currently supported by PrtgAPI are documented across several PowerShell help articles. For more information, please see the following documents
+
+* Get-Help about_SensorSettings - Sensors
+* Get-Help about_ObjectSettings - Devices, Groups and Probes
+* Get-Help about_ChannelSettings - Channels
+
+### Modifying Properties
+
+Properties for Sensors, Devices, Groups and Probes can be modified using the `Set-ObjectProperty` cmdlet, while Channel properties can be modified using the `Set-ChannelProperty` cmdlet
+
+```powershell
+# Set the default scanning interval of sensors under the device with ID 1001 to 30 seconds
+Get-Device -Id 1001 | Set-ObjectProperty Interval 00:00:30
+```
+```powershell
+# Set the upper error limit of the "Total" channel of all WMI CPU Load sensors to 90
+Get-Sensor -Tags wmicpu* | Get-Channel Total | Set-ChannelProperty UpperErrorLimit 90
+```
+
+When modifying a property with `SetObjectProperty`, PrtgAPI performs a type lookup of the specified property and verifies that the specified value is convertable to the target type. Type information is derived from the corresponding property returned from `Get-ObjectProperty` (or in the case of Channels, the type of the property found on the `Channel` object returned from `Get-Channel`).
+
+PrtgAPI understands any dependent properties a property may have, and updates the values of these properties as well to make sure the target property takes effect. As the `Interval` property of an object is not active unless the `InheritInterval` property is false, PrtgAPI will update the value of this property as well. This extends to multi-level relationships
+
+```powershell
+# Set the database port under the "Credentials for Database Management Systems" section to 8080
+# "DBPortMode" will also be set to "Manual", and "InheritDBCredentials" will also be set to $false
+Get-Device -Id 1001 | Set-ObjectProperty DBPort 8080
+```
+
+PrtgAPI will automatically attempt to coerce the specified value to the property's target type. If the specified value cannot be parsed, PrtgAPI will throw an exception alerting you of the specified and expected type.
+
+### Unsupported Properties
+
+Properties not yet supported by PrtgAPI can still be interacted with via the *Raw Parameter Set* of the `Get-ObjectProperty` and `Set-ObjectProperty` cmdlets.
+
+In order to interact with a raw property, you must first identify the raw name of the property used by PRTG. This can typically be done by inspecting the "name" attribute of the properties `<input>` tag on the Settings page of PRTG.
+
+```html
+<input class="text valid" data-rule-required="true" type="text" name="name_" id="name_" value="dc-1">
+```
+
+```powershell
+Get-Sensor -Id 1001 | Get-ObjectProperty -RawProperty name_
+```
+```powershell
+Get-Sensor -Id 1001 | Set-ObjectProperty -RawProperty name_ -RawValue "a brand new name!"
+```
+
+Care should be taken when interacting with raw properties (especially properties involving radio buttons), as specifying invalid values can cause minor corruption to PRTG (such as no item being selected). Any corruption that may occur can be easily rectified in the PRTG UI.
+
+Note: unsupported channel properties cannot be interacted with.
