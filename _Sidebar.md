@@ -15,6 +15,7 @@ User Guide
 * [[Groups]]
 * [[Probes]]
 * [[Channels]]
+* [[Notification Triggers]]
 * [[Filters]]
 * [[State Manipulation]]
 * [[Property Manipulation]]
