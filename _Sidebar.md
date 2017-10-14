@@ -16,6 +16,7 @@ User Guide
 * [[Probes]]
 * [[Channels]]
 * [[Filters]]
+* [[State Manipulation]]
 * [[Property Manipulation]]
 * [[Store Credentials]]
 * [[Examples]]
