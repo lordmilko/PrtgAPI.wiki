@@ -81,7 +81,7 @@ C:\> Get-Device -Id 2197
 
 Name                Id      Status            Group           Probe
 ----                --      ------            -----           -----
-app1                2197   PausedByUser      Servers         Local Probe
+app1                2197    PausedByUser      Servers         Local Probe
 ```
 
 ```powershell
