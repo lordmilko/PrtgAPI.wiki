@@ -85,7 +85,7 @@ channel(1001,1) + channel(2002,1) + channel(1010,1) ...
 ```
 ```powershell
 # Determine the highest CPU Load of all CPU Load sensors
-C:\> $sensors = Get-Sensor Tags wmicpuloadsensor
+C:\> $sensors = Get-Sensor -Tags wmicpuloadsensor
 C:\> $sensors | New-SensorFactoryDefinition { "Highest CPU Load" } -Aggregator { "max($expr,$acc)" } 0
 
 #1:Highest CPU Load
