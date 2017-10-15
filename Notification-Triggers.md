@@ -4,11 +4,13 @@
     * [Add](#add)
     * [Modify](#modify)
     * [Remove](#remove)
+    * [Types](#types)
 * [PowerShell](#powershell)
     * [Get](#get-1)
     * [Add](#add-1)
     * [Modify](#modify-1)
     * [Remove](#remove-1)
+    * [Types](#types-1)
 * [Trigger Channels](#trigger-channels)
 
 ## C&#35;
@@ -79,9 +81,188 @@ Not all objects support all notification trigger types. When a new notification 
 
 ### Modify
 
+Notification triggers can be modified by passing a `TriggerParameters` object to the `SetNotificationTrigger` method. When constructing a `TriggerParameters` object for modifying an existing trigger, by default all parameter properties will be null. Any properties that are assigned a value will overwrite the existing properties of the trigger.
+
+```c#
+//Set the latency of a state notification trigger on the object with ID 1001 to 40 seconds
+var trigger = client.GetNotificationTriggers(1001).First(t => t.Type == TriggerType.State);
+
+var params = new StateTriggerParameters(trigger)
+{
+    Latency = 40
+};
+
+client.SetNotificationTrigger(params);
+```
+
+Any trigger parameter property that has been assigned a value can be assigned `null` to remove that property and prevent it from being modified when the modification request is executed. `NotificationAction` properties (including `OnNotificationAction`, `OffNotificationAction` and `EscalationNotificationAction` can be explicitly assigned `null` to set their actions to the "None" notification action.
+
+```c#
+//Remove the "on trigger activated" notification action applied to a trigger
+var params = new SpeedTriggerParameters(trigger)
+{
+    OnNotificationAction = null
+};
+
+client.SetNotificationTrigger(params);
+```
+
+As notification action properties treat explicit assignment of `null` differently to other properties, once a notification action has been assigned `null` it is not possible to remove a value from this property without creating a new `TriggerParameters` object.
+
+For safety, PrtgAPI will prevent you from modifying a trigger that has been inherited from another object. This restriction can be bypassed using the constructor overload taking an ObjectId and a SubId.
+
+```c#
+//Modify an inherited notification trigger
+var params = new StateTriggerParameters(trigger.ParentId, trigger.SubId);
+```
+
 ### Remove
 
+Notification triggers can be removed from an object using the `RemoveNotificationTrigger` method
+
+```c#
+//Remove all notification triggers on the object with ID 1001
+var triggers = client.GetNotificationTriggers(1001).Where(t => t.Inherited == false);
+
+foreach(var trigger in triggers)
+{
+    client.RemoveNotificationTrigger(trigger);
+}
+```
+
+`RemoveNotificationTrigger` does not support removing triggers that inherited from a parent object. Attempting to remove an inherited notification trigger will cause an `InvalidOperationException` to be thrown.
+
+### Types
+
+When attempting to add a new notification trigger to an object, PrtgAPI will automatically attempt to validate that the specified trigger type is applicable to the target object. Trigger types supported by an object can be separately viewed via the `GetNotificationTriggerTypes` method
+
+```c#
+//Get a list of all trigger types supported by the object with ID 1001
+var types = client.GetNotificationTriggerTypes(1001);
+```
+
 ## PowerShell
+
+### Get
+
+Notification triggers that have been applied to an object can be retrieved via the `Get-NotificationTrigger` cmdlet
+
+```powershell
+C:\> Get-Probe | Get-NotificationTrigger
+
+Type        ObjectId SubId Inherited ParentId Latency Condition Threshold Units      OnNotificationAction
+----        -------- ----- --------- -------- ------- --------- --------- -----      --------------------
+Change      1        8     False     1                Change                         Ticket Notification
+State       1        1     True      0        600     Equals    Down                 Email Administrator
+Threshold   1        7     False     1        60      NotEquals 5                    Email PRTG Alerts Mailbox
+Speed       1        5     False     1        60      Above     3         TByte/Day  SMS Escalation Team 1
+Volume      1        6     False     1                Equals    6         KByte/Hour SMS Escalation Team 1
+```
+
+`Get-NotificationTrigger` provides a variety of parameters for easy filtering of triggers, including excluding triggers that are `-Inherited` as well as filtering for triggers of a specific `-Type`
+
+```powershell
+# Get all state triggers that have explicitly been defined on devices named "dc-1"
+Get-Device dc-1 | Get-Trigger -Inherited $false -Type State
+```
+
+Notification triggers can also be filtered by their `OnNotificationAction`
+
+```powershell
+# Get all notification triggers on all probes whose OnNotificationAction contains "ticket"
+Get-Probe | Get-Trigger *ticket*
+```
+
+### Add
+
+Notification triggers can be applied to new objects using the `Add-NotificationTrigger` cmdlet. Due to the number of fields that can be defined on notification triggers across the variety of notification trigger types, in order to add (or modify) a notification trigger a `TriggerParameters` object must be defined. `TriggerParameters` objects can be created with the `New-NotificationTriggerParameter` cmdlet.
+
+```powershell
+# Create a set of trigger parameters for creating a state trigger on the Object with ID 1001
+$params = New-TriggerParameter 1001 State
+```
+```powershell
+C:\> $params
+
+OffNotificationAction        : None
+EscalationNotificationAction : None
+Latency                      : 60
+EscalationLatency            : 300
+RepeatInterval               : 0
+State                        : Down
+ObjectId                     : 1001
+SubId                        :
+Action                       : Add
+Type                         : State
+OnNotificationAction         : None
+```
+Based on the type of notification trigger specified, `New-NotificationTriggerParameter` will return a `TriggerParameters` object specific to the trigger type. The following trigger types are supported
+
+* Change
+* State
+* Speed
+* Volume
+* Threshold
+
+`TriggerParameters` object properties will default to the default values found when adding the specified trigger type within the PRTG UI. After editing any properties the trigger can then be added.
+
+```powershell
+# Set the OnNotificationAction to the "Ticket Notification" action, then add the trigger
+
+$params.OnNotificationAction = Get-NotificationAction "Ticket Notification"
+
+$params | Add-Trigger
+```
+
+### Modify
+
+PrtgAPI provides two cmdlets for modifying existing notification triggers. For scenarios in which you wish to modify a single notification trigger property, the `Edit-NotificationTriggerProperty` cmdlet can be used
+
+```powershell
+# Set the latency of all state notification triggers applied to probes to 40 seconds
+
+$triggers = Get-Probe | Get-Trigger -Inherited $false -Type State
+$triggers | Edit-TriggerProperty Latency 40
+```
+
+For safety, PrtgAPI will prevent you from modifying a trigger that has been inherited from another object. To modify any inherited triggers, retrieve them from their parent objects. The parent object of a trigger is identified by its `ParentId` property.
+
+For scenarios in which you wish to modify multiple notification trigger properties at once, the `Set-NotificationTrigger` cmdlet can be used.
+
+```powershell
+$trigger = Get-Probe | Get-Trigger -Inherited $false -Type Threshold
+$trigger.OnNotificationAction = $null
+$trigger.Latency = 30
+
+$trigger | Set-NotificationTrigger
+```
+
+Any trigger parameter property that has been assigned a value can be assigned `$null` to remove that property and prevent it from being modified when the modification request is executed. `NotificationAction` properties (including `OnNotificationAction`, `OffNotificationAction` and `EscalationNotificationAction` can be explicitly assigned `$null` to set their actions to the "None" notification action.
+
+As notification action properties treat explicit assignment of `$null` differently to other properties, once a notification action has been assigned `$null` it is not possible to remove a value from this property without creating a new `TriggerParameters` object.
+
+### Remove
+
+Notification triggers can be removed from objects using the `Remove-NotificationTrigger` cmdlet
+
+```powershell
+Get-Probe | Get-Trigger *ticket* | Remove-Trigger
+```
+When removing a trigger, PrtgAPI will prompt you to confirm whether you are sure you want to remove the specified trigger. When removing multiple triggers it is recommended to first run `Remove-NotificationTrigger` with `-WhatIf` to get a list of all triggers that will be removed. `Remove-NotificationTrigger` can then be executed with `-Force` to bypass the confirmation prompt.
+
+Triggers that have been inherited from another object cannot be removed. To remove inherited triggers, retrieve them from their parent objects identified by the `ParentId` property.
+
+### Types
+
+When attempting to add a new notification trigger to an object, PrtgAPI will automatically attempt to validate that the specified trigger type is applicable to the target object. Trigger types supported by an object can be separately viewed by specifying the `-Types` parameter to `Get-NotificationTrigger`
+
+```powershell
+C:\> Get-Sensor "disk io*" | Get-Trigger -Types
+
+Name              ObjectId  State  Speed  Volume  Threshold  Change
+----              --------  -----  -----  ------  ---------  ------
+Disk IO _Total    2001      True   False  False   True       False
+```
 
 ## Trigger Channels
 
