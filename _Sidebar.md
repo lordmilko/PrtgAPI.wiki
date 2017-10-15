@@ -19,6 +19,7 @@ User Guide
 * [[Filters]]
 * [[State Manipulation]]
 * [[Property Manipulation]]
+* [[Object Creation]]
 * [[Store Credentials]]
 * [[Examples]]
 
