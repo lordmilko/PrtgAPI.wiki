@@ -2,6 +2,7 @@
 * [C#](#c)
     * [Get](#get)
     * [Add](#add)
+    * [Modify](#modify)
     * [Remove](#remove)
 * [PowerShell](#powershell)
     * [Get](#get-1)
