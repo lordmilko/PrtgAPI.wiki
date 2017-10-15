@@ -20,6 +20,8 @@ User Guide
 * [[State Manipulation]]
 * [[Property Manipulation]]
 * [[Object Creation]]
+* [[Historical Information]]
+* [[Object Organization]]
 * [[Store Credentials]]
 * [[Examples]]
 
