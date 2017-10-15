@@ -1,4 +1,4 @@
-Contents
+### Contents
 * [C#](#c)
     * [Get](#get)
     * [Add](#add)
@@ -42,8 +42,9 @@ Each type defines several constructors for either adding or editing a notificati
 Triggers can be created from scratch
 ```c#
 //Create a new state notification trigger and add it to the object with ID 1001
-//StateTriggerParameters have default properties that mirror those in the PRTG UI: Trigger state is Down
-//while Latency and EscalationLatency are 60 and 300 seconds respectively. All other properties are null or 0
+//StateTriggerParameters have default properties that mirror those in the PRTG UI:
+//Trigger state is Down while Latency and EscalationLatency are 60 and 300 seconds
+// respectively. All other properties are null or 0
 var params = new StateTriggerParameters(1001)
 {
     Latency = 40
@@ -53,8 +54,8 @@ client.AddNotificationTrigger(params);
 ```
 Or can be based on an existing trigger
 ```c#
-//Add a new threshold trigger using the settings of an existing trigger, setting the OnNotificationAction
-//to be the "Ticket Notification" action
+//Add a new threshold trigger using the settings of an existing trigger,
+//setting the OnNotificationAction to be the "Ticket Notification" action
 
 //Get the first threshold trigger defined on the object with ID 1001
 var trigger = client.GetNotificationTriggers(1001).First(t => t.TriggerType == TriggerType.Threshold);
@@ -62,8 +63,8 @@ var trigger = client.GetNotificationTriggers(1001).First(t => t.TriggerType == T
 //Get the Ticket Notification NotificationAction
 var action = client.GetNotificationActions().First(a => a.Name == "Ticket Notification");
 
-//Create a new set of threshold trigger parameters for applying a threshold trigger on the object with ID 2002 using
-//the settings of an existing notification trigger
+//Create a new set of threshold trigger parameters for applying a threshold trigger on the
+object with ID 2002 using the settings of an existing notification trigger
 var params = new ThresholdTriggerParameters(2002, trigger)
 {
     OnNotificationAction = action
