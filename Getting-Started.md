@@ -43,9 +43,20 @@ To view your current client, invoke the `Get-PrtgClient` cmdlet
 ```powershell
 C:\> Get-PrtgClient
 
-Server   : prtg.mycoolsite.com
-Username : username
-PassHash : 1234567890
+Server     : prtg.mycoolsite.com
+Username   : username
+PassHash   : 1234567890
+RetryCount : 1
+RetryDelay : 3
+```
+
+By default, if a connection times out (such as because PRTG is currently under high load), PrtgAPI will wait 3 seconds before making an additional attempt. The `RetryCount` and `RetryDelay` can also be specified when initializing your `PrtgClient`, or can also be modified afterwards
+
+```powershell
+Connect-PrtgServer prtg.example.com -RetryCount 2
+```
+```
+(Get-PrtgClient).RetryDelay = 5
 ```
 
 By using `Get-PrtgClient` in conjunction with `Connect-PrtgServer`, it is possible to allow your script to only re-connect when a session is not active.
