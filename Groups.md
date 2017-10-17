@@ -33,9 +33,9 @@ var groups = client.GetGroups(filters);
 `GetGroups` can be used in conjunction with other methods in order to chain results together.
 
 ```c#
-//Get all sensors for all groups whose name contains "infrastructure"
-var sensors = client.GetGroups(Property.Name, FilterOperator.Contains, "infrastructure").SelectMany(
-    group => client.GetSensors(Property.ParentId, group.Id)
+//Get all devices for all groups whose name contains "infrastructure"
+var devices = client.GetGroups(Property.Name, FilterOperator.Contains, "infrastructure").SelectMany(
+    group => client.GetDevices(Property.ParentId, group.Id)
 );
 ```
 
