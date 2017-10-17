@@ -14,6 +14,21 @@ If you wish to use your PassHash instead of your password, you can instruct the 
 var client = new PrtgClient("prtg.example.com", "username", "123456", AuthMode.PassHash);
 ```
 
+Depending on the performance of your PRTG install, PRTG may time out while handling a request, causing your program to throw an exception. You can tell PrtgAPI to automatically retry timed out requests by specifying the `RetryCount` and `RetryDelay` properties of your `PrtgClient`.
+
+```c#
+client.RetryCount = 1;
+client.RetryDelay = 3;
+```
+
+You can be notified whenever a request is retried by hooking into the `RetryRequest` event handler
+
+```c#
+client.RetryRequest += (sender, args) => {
+    Console.WriteLine($"{args.Exception.Message}. Retries remaining: {args.RetriesRemaining}");
+};
+```
+
 As the PRTG is stateless, there is no need to dispose of your client after you have finished using it.
 
 To begin retrieving data from PRTG, please see [[Sensors]]
