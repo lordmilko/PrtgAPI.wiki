@@ -46,10 +46,11 @@ Probes can be retrieved with PowerShell via the `Get-Probe` cmdlet. (Note: for c
 ```powershell
 C:\> Get-Probe
 
-Name                Id      Status      Devices    Groups    Up Sensors  Down  Down (Ack)   Warning  Paused
-----                --      ------      -------    ------    ----------  ----  ----------   -------  ------
-Local Probe         1       Up          30         3         11          20    10           2        100
-Contoso (New York)  2001    Up          20         2         30          2     3            1        0
+Name                Id      Status      Devices    Groups    Up       Down  Down   Warning  Paused
+                                                             Sensors        (Ack)
+----                --      ------      -------    ------    -------  ----  -----  -------  ------
+Local Probe         1       Up          30         3         11       20    10     2        100
+Contoso (New York)  2001    Up          20         2         30       2     3      1        0
 ```
 
 PrtgAPI automatically formats `Probes` objects in a table, displaying the most relevant properties. To view all properties of probes, pipe your probesto `Format-List`
@@ -59,32 +60,33 @@ Get all probesnamed "Local Probe" (case insensitive)
 ```powershell
 C:\> Get-Group "local probe"
 
-Name                Id      Status      Devices    Groups    Up Sensors  Down  Down (Ack)   Warning  Paused
-----                --      ------      -------    ------    ----------  ----  ----------   -------  ------
-Local Probe         1       Up          30         3         11          20    10           2        100
+Name                Id      Status      Devices    Groups    Up       Down  Down   Warning  Paused
+                                                             Sensors        (Ack)
+----                --      ------      -------    ------    -------  ----  -----  -------  ------
+Local Probe         1       Up          30         3         11       20    10     2        100
 ```
 
 Wildcards can also be used
 
 ```powershell
-Get-Device *local*,*conto*
+Get-Probe *local*,*conto*
 ```
 
 `Get-Probe` can filter on a number of properties, including `Id`, `Tags`
 
 ```powershell
-C:\> Get-Device -Id 0,2197
+C:\> Get-Probe -Id 0,2001
 
-Name                Id      Status        Probe          Devices    Up        Down  Down   Warning  Paused
-                                                                    Sensors         (Ack)
-----                --      ------        -----          -------    --------  ----  -----  -------  ------
-Root                0       Up                           11         20        10    2      3        100
-Servers             2070    PausedByUser  Local Probe    8          14        8     0      1        80
+Name                Id      Status      Devices    Groups    Up       Down  Down   Warning  Paused
+                                                             Sensors        (Ack)
+----                --      ------      -------    ------    -------  ----  -----  -------  ------
+Local Probe         1       Up          30         3         11       20    10     2        100
+Contoso (New York)  2001    Up          20         2         30       2     3      1        0
 ```
 
 ```powershell
 # Get all probes containing the Remote_Branch tag
-Get-Device -Tags Remote_Branch
+Get-Probe -Tags Remote_Branch
 ```
 
 `Get-Probe` can be used as the input to `Get-Sensor`, `Get-Device` and `Get-Group` cmdlets, allowing you to easily filter based on a set of specified criteria
