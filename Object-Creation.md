@@ -22,7 +22,8 @@ var device = client.GetDevices(Property.Name, "dc-1").First();
 var newDeviceId = client.CloneObject(device.Id, "dc-2", "192.168.0.2", device.ParentId);
 ```
 ```c#
-//Clone the sensor with ID 1001 under its parent device, naming the new sensor "Clone of <original name>"
+//Clone the sensor with ID 1001 under its parent device, naming the new sensor
+//"Clone of <original name>"
 var sensor = client.GetSensors(Property.Id, 1001).First();
 
 var newSensorId = client.CloneObject(sensor.Id, $"Clone of {sensor}", sensor.ParentId);
