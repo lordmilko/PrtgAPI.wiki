@@ -39,6 +39,8 @@ var devices = client.GetGroups(Property.Name, FilterOperator.Contains, "infrastr
 );
 ```
 
+Care should be taken when attempting to filter for sensors based on the name of a group. As sensors do not have a property which binds them to the Object ID of their groups, if you have multiple groups containing the same name, you may not be able to reliably establish the sensors under that group. This can be alleviated by retrieving all devices under the group (using the device's `ParentId`) and then retrieving all sensors that are under the devices.
+
 When chaining results, consider whether your results could be acquired quicker by constructing an array of filters containing the criteria you are after; i.e. you do not need to ask for probes before groups if you know the name of the probe you'd like to find groups under.
 
 ## PowerShell
