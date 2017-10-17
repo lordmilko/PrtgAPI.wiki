@@ -74,6 +74,8 @@ Connect-PrtgServer prtg.example.com -RetryCount 2
 (Get-PrtgClient).RetryDelay = 5
 ```
 
+Whenever PrtgAPI retries a request, a message will be sent to the PowerShell warning stream.
+
 By using `Get-PrtgClient` in conjunction with `Connect-PrtgServer`, it is possible to allow your script to only re-connect when a session is not active.
 
 ```powershell
