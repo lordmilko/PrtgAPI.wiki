@@ -155,5 +155,5 @@ Note: unsupported channel properties cannot be interacted with.
 * [[Devices]]
 * [[Groups]]
 * [[Probes]]
-* [[Organizing Objects]]
+* [[Object Organization]]
 * [[State Manipulation]]
