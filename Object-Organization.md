@@ -1,11 +1,13 @@
 ### Contents
 * [C#](#c)
     * [Renaming](#renaming)
+    * [Deleting](#deleting)
     * [Positioning](#positioning)
     * [Sorting](#sorting)
     * [Moving](#moving)
 * [PowerShell](#powershell)
     * [Renaming](#renaming-1)
+    * [Deleting](#deleting-1)
     * [Positioning](#positioning-1)
     * [Sorting](#sorting-1)
     * [Moving](#moving-1)
@@ -25,6 +27,19 @@ client.RenameObject(1001, "New Device");
 ```c#
 client.SetObjectProperty(1001, ObjectProperty.Name, "New Device");
 ```
+
+###
+
+Sensors, Devices and Groups and Probes can be deleted from PRTG using the `DeleteObject` method.
+
+```c#
+//Permanently delete the object with ID 1001
+client.DeleteObject(1001);
+```
+
+Once an object has been deleted, this cannot be undone. As such, you should be sure you want to delete the specified object before executing this method.
+
+Certain objects cannot be deleted from PRTG, including the Root group (ID: 0) and the *Probe Device* object under each probe. Attempting to delete an undeletable object will result in a `PrtgRequestException`
 
 ### Positioning
 
@@ -73,6 +88,27 @@ Sensors, Devices, Groups and Probes can be renamed with the `Rename-Object` cmdl
 ```powershell
 # Rename all WMI Memory sensors to "Memory Free"
 Get-Device -Tags wmimem* | Rename-Object "Memory Free"
+```
+
+### Deleting
+
+Sensors, Devices, Groups and Probes can be removed from PRTG using the `Remove-Object` cmdlet. When attempting to remove an object, PrtgAPI will prompt you for each individual object you wish to remove to confirm you are sure you want to remove the specified object. Once an object has been deleted, this cannot be undone
+
+```powershell
+# Remove all SSL Security Check sensors
+Get-Sensor -Tags sslsensor | Remove-Object
+```
+
+If you are deleting a large number of objects, it can be tedious having to confirm each object to delete individually. As such, the recommended procedure is to first execute the `Remove-Object` cmdlet using the `-WhatIf` parameter. If the objects listed from `-WhatIf` align with the objects you expected, you can then run `Remove-Object` using the -Force` parameter
+
+```powershell
+C:\> Get-Sensor -Tags sslsensor | Remove-Object -WhatIf
+What if: Performing the operation "Remove-Object" on target "'SSL Security Check' (ID: 2001)".
+What if: Performing the operation "Remove-Object" on target "'SSL Security Check' (ID: 2020)".
+...
+```
+```powershell
+C:\> Get-Sensor -Tags sslsensor | Remove-Object -Force
 ```
 
 ### Positioning
