@@ -44,6 +44,8 @@ PrtgAPI understands any dependent properties a property may have, and updates th
 //DBPortMode will also be set to Manual, and InheritDBCredentials will also be set to False
 client.SetObjectProperty(1001, ObjectProperty.DBPort, 8080);
 ```
+When using `Set-ObjectProperty` on channels that use custom units, take into account the unit when specifying your value. e.g. a sensor may have a "display value" in megabytes, however its actual value may be in *bytes*. You can confirm the numeric value of a channel by referring to the `LastValueNumeric` property.
+
 ### Wrapper Types
 
 Certain properties, such as Scanning Interval, support a range of valid values that can also be customized by the administrator. PrtgAPI defines custom types for representing these values, allowing static values to be accessed via predefined constants, or dynamic values to be used via a cast.
@@ -126,6 +128,22 @@ Get-Device -Id 1001 | Set-ObjectProperty DBPort 8080
 ```
 
 PrtgAPI will automatically attempt to coerce the specified value to the property's target type. If the specified value cannot be parsed, PrtgAPI will throw an exception alerting you of the specified and expected type.
+
+```powershell
+C:\> Get-Sensor *mem* | Get-Channel *mem* | fl Name,Last*
+
+Name             : Percent Available Memory
+LastValue        : 27 %
+LastValueNumeric : 27
+
+Name             : Available Memory
+LastValue        : 1,116 MByte
+LastValueNumeric : 1169711104
+```
+
+When using `Set-ChannelProperty` on channels that use custom units, take into account the unit when specifying your value. e.g. a sensor may have a "display value" in megabytes, however its actual value may be in *bytes*. You can confirm the numeric value of a channel by referring to the `LastValueNumeric` property.
+
+When entering decimal numbers with `Set-ChannelProperty` it is important the number format matches that of the PRTG Server; i.e. if PRTG uses commas to represent decimal places, you too must use commas to represent decimal places. If the correct number format is not used, PRTG will likely truncate the specified value, leading to undesirable results. As PowerShell treats commas as arrays, it is important to indicate to PowerShell your value is not an array, such as by representing it as a string.
 
 ### Unsupported Properties
 
