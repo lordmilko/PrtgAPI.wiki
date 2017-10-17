@@ -45,7 +45,7 @@ C:\> Get-PrtgClient
 
 Server   : prtg.mycoolsite.com
 Username : username
-Passhash : 1234567890
+PassHash : 1234567890
 ```
 
 By using `Get-PrtgClient` in conjunction with `Connect-PrtgServer`, it is possible to allow your script to only re-connect when a session is not active.
