@@ -17,6 +17,7 @@ User Guide
 * [[Channels]]
 * [[Notification Triggers]]
 * [[Filters]]
+* [[Progress]]
 * [[State Manipulation]]
 * [[Property Manipulation]]
 * [[Object Creation]]
