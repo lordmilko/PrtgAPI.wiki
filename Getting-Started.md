@@ -60,3 +60,12 @@ Connect-PrtgServer prtg.mycoolersite.com -Force
 ```
 
 To begin retrieving data from PRTG, see [[Sensors]]
+
+## See Also
+
+* [[Sensors]]
+* [[Devices]]
+* [[Groups]]
+* [[Probes]]
+* [[Channels]]
+* [[Store Credentials]]
