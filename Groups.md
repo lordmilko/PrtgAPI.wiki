@@ -73,13 +73,13 @@ Servers             2070    Up          Local Probe    8          14        8   
 Wildcards can also be used
 
 ```powershell
-Get-Device *serv*,*roo*
+Get-Group *serv*,*roo*
 ```
 
 `Get-Group` can filter on a number of properties, including `Id`, `Tags`
 
 ```powershell
-C:\> Get-Device -Id 0,2197
+C:\> Get-Group -Id 0,2197
 
 Name                Id      Status        Probe          Devices    Up        Down  Down   Warning  Paused
                                                                     Sensors         (Ack)
@@ -90,7 +90,7 @@ Servers             2070    PausedByUser  Local Probe    8          14        8 
 
 ```powershell
 # Get all groups containing the C_OS_VMware tag
-Get-Device -Tags C_OS_VMware
+Get-Group -Tags C_OS_VMware
 ```
 
 `Get-Group` accepts both `Group` and `Probe` objects via the pipeline. When an object is piped to `Get-Group`, the object is used as a filter in conjunction with any other filters that may be specified
