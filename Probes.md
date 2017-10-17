@@ -1,0 +1,111 @@
+## C&#35;
+
+Probes can be retrieved from a PRTG Server via the `GetProbes` method
+
+```c#
+var probes = client.GetProbes();
+```
+
+If you wish to filter for probes that meet certain search criteria you can specify a `Property` to filter on using one of several overloads
+
+```c#
+//Get probes whose name match "Contoso (Head Office)"
+var groups = client.GetGroups(Property.Name, "Contoso (Head Office)");
+```
+```c#
+//Get probes containing more than 20 devices
+var groups = client.GetGroups(Property.TotalDevices, FilterOperator.GreaterThan, 20);
+```
+
+Filters are implemented internally via the `SearchFilter` class. One or more `SearchFilter` objects can be specified to filter on multiple properties.
+
+```c#
+//Get all probes with more than 10 sensors under probes whose name contains "office"
+var filters = new[]
+{
+    new SearchFilter(Property.TotalSensors, FilterOperator.GreaterThan, 10),
+    new SearchFilter(Property.Name, FilterOperator.Contains, "office")
+};
+
+var probes = client.GetProbes(filters);
+```
+
+`GetProbes` can be used in conjunction with other methods in order to chain results together.
+
+```c#
+//Get all sensors for all probes whose name contains "office"
+var sensors = client.GetProbes(Property.Name, FilterOperator.Contains, "infrastructure").SelectMany(
+    probe => client.GetSensors(Property.Probe, probe.Name)
+);
+```
+
+## PowerShell
+
+Probes can be retrieved with PowerShell via the `Get-Probe` cmdlet. (Note: for complete instructions on using `Get-Probe`, please see `Get-Help Get-Probe`)
+
+```powershell
+C:\> Get-Probe
+
+Name                Id      Status      Devices    Groups    Up Sensors  Down  Down (Ack)   Warning  Paused
+----                --      ------      -------    ------    ----------  ----  ----------   -------  ------
+Local Probe         1       Up          30         3         11          20    10           2        100
+Contoso (New York)  2001    Up          20         2         30          2     3            1        0
+```
+
+PrtgAPI automatically formats `Probes` objects in a table, displaying the most relevant properties. To view all properties of probes, pipe your probesto `Format-List`
+
+Get all probesnamed "Local Probe" (case insensitive)
+
+```powershell
+C:\> Get-Group "local probe"
+
+Name                Id      Status      Devices    Groups    Up Sensors  Down  Down (Ack)   Warning  Paused
+----                --      ------      -------    ------    ----------  ----  ----------   -------  ------
+Local Probe         1       Up          30         3         11          20    10           2        100
+```
+
+Wildcards can also be used
+
+```powershell
+Get-Device *local*,*conto*
+```
+
+`Get-Probe` can filter on a number of properties, including `Id`, `Tags`
+
+```powershell
+C:\> Get-Device -Id 0,2197
+
+Name                Id      Status        Probe          Devices    Up        Down  Down   Warning  Paused
+                                                                    Sensors         (Ack)
+----                --      ------        -----          -------    --------  ----  -----  -------  ------
+Root                0       Up                           11         20        10    2      3        100
+Servers             2070    PausedByUser  Local Probe    8          14        8     0      1        80
+```
+
+```powershell
+# Get all probes containing the Remote_Branch tag
+Get-Device -Tags Remote_Branch
+```
+
+`Get-Probe` can be used as the input to `Get-Sensor`, `Get-Device` and `Get-Group` cmdlets, allowing you to easily filter based on a set of specified criteria
+
+```powershell
+# Get all sensors under all probes containing "contoso"
+Get-Probe *contoso* | Get-Sensor
+```
+
+To filter by custom fields the `New-SearchFilter` cmdlet must be used (alias: `flt`)
+
+```powershell
+flt totalsensors greaterthan 10 | Get-Probe
+```
+
+For more information on `New-SearchFilter` see [[Filters]]
+
+## See Also
+
+* [[State Manipulation]]
+* [[Sensors]]
+* [[Devices]]
+* [[Groups]]
+* [[Filters]]
