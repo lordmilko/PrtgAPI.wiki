@@ -32,6 +32,12 @@ You will be prompted to enter your credentials. If you wish to use PrtgAPI in a 
 Connect-PrtgServer prtg.mycoolsite.com (New-Credential username password)
 ```
 
+If you wish to connect using your PassHash instead of your password, you can specify the `-PassHash` parameter
+
+```powershell
+Connect-PrtgServer prtg.mycoolsite.com (New-Credential username 1234567890) -PassHash
+```
+
 To view your current client, invoke the `Get-PrtgClient` cmdlet
 
 ```powershell
