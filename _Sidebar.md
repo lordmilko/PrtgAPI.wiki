@@ -6,6 +6,7 @@ Project Overview
 * [[Compilation]]
 * [[Version]]
 * [[CI]]
+* [[Interesting Techniques]]
 
 User Guide
 ----------
