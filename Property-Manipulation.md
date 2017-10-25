@@ -1,4 +1,4 @@
-PrtgAPI enables retrieving and modifying the properties and settings of sensors, devices, groups, probes and channels in a reliable, type safe manner. PrtgAPI is capable of retrieving all properties of an object and displaying them all at once. For properties not currently supported by PrtgAPI, these properties can still be interacted with via their raw property names.
+PrtgAPI enables retrieving and modifying the properties and settings of sensors, devices, groups, probes and channels in a type safe, reliable manner. PrtgAPI is capable of retrieving all properties of an object and displaying them all at once. For properties not currently supported by PrtgAPI, these properties can still be interacted with via their raw property names.
 
 ## C&#35;
 
@@ -17,7 +17,7 @@ var deviceProperties = client.GetDeviceProperties();
 
 Channel objects do not have a separate method for retrieving their properties, as these details are included in the standard channel response. For more information on retrieving channels, please see [[Channels]].
 
-To view a list of all properties currently supported by PrtgAPI, please install the PowerShell version of PrtgAPI and run one of the following commands
+To view a list of all properties currently supported by PrtgAPI, please [install](https://github.com/lordmilko/PrtgAPI/wiki/Installation) the PowerShell version of PrtgAPI and run one of the following commands
 
 * Get-Help about_ObjectSettings
 * Get-Help about_SensorSettings
@@ -44,7 +44,7 @@ PrtgAPI understands any dependent properties a property may have, and updates th
 //DBPortMode will also be set to Manual, and InheritDBCredentials will also be set to False
 client.SetObjectProperty(1001, ObjectProperty.DBPort, 8080);
 ```
-When using `Set-ObjectProperty` on channels that use custom units, take into account the unit when specifying your value. e.g. a sensor may have a "display value" in megabytes, however its actual value may be in *bytes*. You can confirm the numeric value of a channel by referring to the `LastValueNumeric` property.
+When using `Set-ObjectProperty` on channels that use custom units, take into account the unit when specifying your value. e.g. a sensor may have a `LastValue` in megabytes, however its actual value may be in *bytes*. You can confirm the numeric value of a channel by referring to the `LastValueNumeric` property.
 
 ### Wrapper Types
 
