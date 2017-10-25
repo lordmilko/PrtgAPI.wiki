@@ -92,6 +92,13 @@ When cloning sensors and groups, typically you want the new object to be the sam
 $newSensors = Get-Sensor -Tags wmicpu* | Clone-Sensor 1001 "CPU"
 ```
 ```powershell
+# Clone all WMI CPU Load sensors to under the device with ID 1001, naming each
+# sensor "CPU (<deviceName>)"
+$newSensors = Get-Sensors -Tags wmicpu* | foreach {
+    Clone-Sensor 1001 "CPU ($($_.Device))"
+}
+```
+```powershell
 # Clone the device with ID 1000 into the group or probe with ID 2001 naming the
 # device "dc-2"
 # and settings its hostname to "dc-2.contoso.local"
