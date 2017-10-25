@@ -119,7 +119,7 @@ If you do wish to perform a second level expression modification (beyond the ini
 For scenarios requiring post processing actions be performed on accumulated results the `-Finalizer` parameter can be used. `-Finalizer` makes it possible to perform slightly more complex calculations, such as calculating an average
 
 ```powershell
-C:\> $sensors = Get-Sensor Tags wmicpuloadsensor
+C:\> $sensors = Get-Sensor -Tags wmicpuloadsensor
 C:\> $sensors | New-SensorFactoryDefinition { "Average CPU Load" } -Aggregator { "$expr + $acc" } -Finalizer { "($acc)/$($sensors.Count)" } 0
 
 #1:Average CPU Load
