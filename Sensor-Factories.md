@@ -53,7 +53,7 @@ Creating horizontal rules with `New-SensorFactoryDefinition` is not supported.
 For scenarios in which you may wish to change the the formula used by each channel definition (for example transforming a "percent remaining" value into "percent used") you can specify a custom `-Expression`
 
 ```powershell
-# Create a sensor factory using the "Total" channel (ID: 0)
+# Create a sensor factory using the "Percent Available Memory" channel (ID: 0)
 C:\> $sensors = Get-Sensor -Tags wmimemorysensor
 C:\> $sensors | New-SensorFactoryDefinition { $_.Device } -Expression { 100 - $expr } 0
 
