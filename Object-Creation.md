@@ -182,8 +182,8 @@ public class ExeXmlRawSensorParameters : RawSensorParameters
 
     public bool? InheritInterval
     {
-        get { return GetCustomParameterBool("inheritinterval"); }
-        set { SetCustomParameterBool("inheritinterval", value); }
+        get { return GetCustomParameterBool("intervalgroup"); }
+        set { SetCustomParameterBool("intervalgroup", value); }
     }
 
     //Define the other properties...
