@@ -103,34 +103,32 @@ Not all parameters necessarily need to be included in your sensor parameters, as
 
 #### Quick And Dirty
 
-The easiest way to create an unsupported sensor is to instantiate a new `RawSensorParamaters` object, overwriting the underlying `Parameters` property with a list of `CustomParameter`
+The easiest way to create an unsupported sensor is to instantiate a new `RawSensorParamaters` object, adding the required parameters to the underlying `Parameters` property
 
 ```c#
 var parameters = new RawSensorParameters("raw c# sensor", "exexml")
+parameters.Parameters.AddRange(new List<CustomParameter>
 {
-    Parameters = new List<CustomParameter>
-    {
-        new CustomParameter("name_", "raw c# sensor"),
-        new CustomParameter("tags_", "xmlexesensor"),
-        new CustomParameter("priority_", "4"),
-        new CustomParameter("exefile_", "test.ps1|test.ps1||"),
-        new CustomParameter("exeparams_", "arg1 arg2 arg3"),
-        new CustomParameter("environment_", 1),
-        new CustomParameter("usewindowsauthentication_", 1),
-        new CustomParameter("mutexname_", "testMutex"),
-        new CustomParameter("timeout_", 70),
-        new CustomParameter("writeresult_", 1),
-        new CustomParameter("intervalgroup", 0),
-        new CustomParameter("interval_", "30|30 seconds"),
-        new CustomParameter("errorintervalsdown_", 2),
-        new CustomParameter("inherittriggers_", 1)
-    }
-};
+    new CustomParameter("tags_", "xmlexesensor"),
+    new CustomParameter("priority_", "4"),
+    new CustomParameter("exefile_", "test.ps1|test.ps1||"),
+    new CustomParameter("exeparams_", "arg1 arg2 arg3"),
+    new CustomParameter("environment_", 1),
+    new CustomParameter("usewindowsauthentication_", 1),
+    new CustomParameter("mutexname_", "testMutex"),
+    new CustomParameter("timeout_", 70),
+    new CustomParameter("writeresult_", 1),
+    new CustomParameter("intervalgroup", 0),
+    new CustomParameter("interval_", "30|30 seconds"),
+    new CustomParameter("errorintervalsdown_", 2),
+});
 
 client.AddSensor(Settings.Device, parameters);
 ```
 
-Note that overwriting the underlying `Parameters` property destroys any values that were previously assigned to this collection (such as by the `RawSensorParameters` constructor), hence why it is important to redefine the `name_` property in the new `List<CustomParameter>`. Based on your requirements, you can wrap the creation of the custom parameters up in a method accepting a variety of arguments you can plug into place or even derive a new sensor parameters type that performs all this work in the constructor. If you want to get really crazy however you can add some type safety to your parameter set.
+Appending to the underlying `Parameters` property is recommended over completely overwriting it, as overwriting will destroy any parameters that were assigned in the `RawSensorParameters` constructor, requiring these values to be included in the new list of parameters.
+
+Based on your requirements, you can wrap the creation of the custom parameters up in a method accepting a variety of arguments you can plug into place or even derive a new sensor parameters type that performs all this work in the constructor. If you want to get really crazy however you can add some type safety to your parameter set.
 
 #### Well Typed
 
