@@ -205,7 +205,7 @@ internal class ScriptName
 }
 ```
 
-For a complete example on defining sensor parameter types, see [ExeXmlSensorParameters](https://github.com/lordmilko/PrtgAPI/tree/master/PrtgAPI/Parameters/ObjectManipulation/Sensors/ExeXmlSensorParameters.cs).
+For complete examples on defining sensor parameter types, see [ExeXmlSensorParameters](https://github.com/lordmilko/PrtgAPI/tree/master/PrtgAPI/Parameters/ObjectManipulation/Sensors/ExeXmlSensorParameters.cs) and [ExeXmlRawSensorParameters](https://github.com/lordmilko/PrtgAPI/tree/master/PrtgAPI.Tests.IntegrationTests/ActionTests/Types/ExeXmlRawSensorParameters.cs).
 
 ### Cloning
 
@@ -340,7 +340,7 @@ Depending on the size of your PRTG installation, auto-discovery operations can c
 
 ## See Also
 
-[[Sensor]]
-[[Device]]
-[[Group]]
-[ScanningInterval Type](https://github.com/lordmilko/PrtgAPI/wiki/Property-Manipulation#wrapper-types)
+* [[Sensors]]
+* [[Devices]]
+* [[Groups]]
+* [ScanningInterval Type](https://github.com/lordmilko/PrtgAPI/wiki/Property-Manipulation#wrapper-types)
