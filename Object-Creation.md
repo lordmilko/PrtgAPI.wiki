@@ -61,7 +61,7 @@ Parameters that are required by a sensor (such as the ExeName of an EXE/Script A
 
 ---
 
-#### Raw
+#### Unsupported
 
 Parameters that are not yet supported by PrtgAPI can still be added to PRTG via the `RawSensorParameters` type. `RawSensorParameters` provides a large level of versatility, ranging from flinging together a collection of parameters for creating a sensor in a fairly specific way to defining whole new sensor parameter types specific to your desired sensor.
 
@@ -276,9 +276,11 @@ Depending on the size of your PRTG installation, auto-discovery operations can c
 
 ### Sensor Creation
 
+***From PrtgAPI 0.7.2***
+
 #### Supported
 
-#### Raw
+#### Unsupported
 
 ### Cloning
 
