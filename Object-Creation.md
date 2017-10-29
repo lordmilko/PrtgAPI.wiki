@@ -99,7 +99,7 @@ Spaces are encoded as plus signs (+), whereas other symbols are encoded as `%__`
 | id                        | 2136                         | Device ID                            |
 | sensortype                | exexml                       | Sensor Type                          |
 
-Not all parameters necessarily need to be included in your sensor parameters, as they can either be determined automatically (`parenttags_`), do nothing (`exefilelabel_`), are redundant (multiple `intervalgroup`) or don't even work (`inherittriggers`). Based on how sophisticated you wish to make your custom parameter wrappers, it is up to you to determine that specifying the value of a parameter actually has the desired effect.
+Not all parameters necessarily need to be included in your sensor parameters, as they can either be determined automatically (`parenttags_`), do nothing (`exefilelabel_`), are redundant (multiple `intervalgroup`) or are contain typos (`inherittriggers` should be `inherittriggers_`). Based on how sophisticated you wish to make your custom parameter wrappers, it is up to you to determine that specifying the value of a parameter actually has the desired effect.
 
 #### Quick And Dirty
 
@@ -122,7 +122,8 @@ var parameters = new RawSensorParameters("raw c# sensor", "exexml")
         new CustomParameter("writeresult_", 1),
         new CustomParameter("intervalgroup", 0),
         new CustomParameter("interval_", "30|30 seconds"),
-        new CustomParameter("errorintervalsdown_", 2)
+        new CustomParameter("errorintervalsdown_", 2),
+        new CustomParameter("inherittriggers_", 1)
     }
 };
 
