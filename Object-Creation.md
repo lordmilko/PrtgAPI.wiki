@@ -1,12 +1,209 @@
 ### Contents
 * [C#](#c)
+    * [Sensor Creation](#sensor-creation)
+        * [Supported](#supported)
+        * [Unsupported](#unsupported)
+             * [Quick And Dirty](#quick-and-dirty)
+             * [Well Typed](#well-typed)
     * [Cloning](#cloning)
     * [Auto-Discovery](#auto-discovery)
 * [PowerShell](#powershell)
+    * [Sensor Creation](#sensor-creation-1)
+        * [Supported](#supported-1)
+        * [Unsupported](#unsupported-1)
     * [Cloning](#cloning-1)
     * [Auto-Discovery](#auto-discovery-1)
 
 ## C&#35;
+
+### Sensor Creation
+
+PrtgAPI is capable of creating brand new instances of all sensor types supported by PRTG. Due to the sheer number of available sensor types however, PrtgAPI only includes native support for a limited subset of this range. For all other sensor types, PrtgAPI defines an interface that allows custom sensor parameters to be created.
+
+---
+
+#### Supported
+
+In order to add a sensor you must first create a `BaseSensorParameters` object of the sensor type you wish to add.
+
+*Currently, PrtgAPI only natively supports creating EXE/Script Advanced sensors*
+
+```c#
+//Create a set of sensor parameters for creating an EXE/Script Advanced sensor
+var parameters = new ExeXmlSensorParameters("testScript.ps1");
+```
+
+All properties of a sensor parameters can object can be specified in the object's constructor. Any values that are not specified will be instantiated with their default values (shown via IntelliSense).
+
+In order to add a sensor, call the `AddSensor` method with the ID of the device the sensor will apply to, as well as the parameters that define the sensor to create.
+
+```c#
+// Create an EXE/Script Advanced sensor named "Super Important Script!"
+// that executes "super important.ps1" with arguments "dc-1 2000",
+// a mutex of "superimportant1", a timeout of 70 seconds and executes once every 5 minutes
+
+//You can specify values either in the constructor, or via object initialization
+var parameters = new ExeXmlSensorParameters("super important.ps1", "Super Important Script!")
+{
+    ExeParameters = "dc-1 2000",
+    Mutex = "superimportant1",
+    Timeout = 70,
+    Interval = ScanningInterval.FiveMinutes
+};
+
+//Add the sensor to the device with ID 2001
+client.AddSensor(2001, parameters);
+```
+
+Parameters that are required by a sensor (such as the ExeName of an EXE/Script Advanced sensor) are validated by `AddSensor` when the sensor is added. If a required field is missing a value, PrtgAPI will throw an `InvalidOperationException` specifying the property that was missing a value.
+
+---
+
+#### Raw
+
+Parameters that are not yet supported by PrtgAPI can still be added to PRTG via the `RawSensorParameters` type. `RawSensorParameters` provides a large level of versatility, ranging from flinging together a collection of parameters for creating a sensor in a fairly specific way to defining whole new sensor parameter types specific to your desired sensor.
+
+When defining sensor parameters for a new sensor type, the first thing you must know is the parameters required to create the sensor. This can be determined by tracing your computer with [Fiddler](https://www.telerik.com/fiddler), adding the specified sensor via the PRTG UI and inspecting the parameters under *TextView* of the URL `addsensors5.htm`. For example, when an EXE/Script Advanced sensor is added, the sensor parameters are as follows:
+
+```
+name_=XML+Custom+EXE%2FScript+Sensor&parenttags_=C_OS_VMware+parenttag&tags_=xmlexesensor&
+priority_=3&exefile_=test.ps1%7Ctest.ps1%7C%7C&exefilelabel=&exeparams_=&environment_=0&
+usewindowsauthentication_=0&mutexname_=&timeout_=60&writeresult_=0&intervalgroup=0&
+intervalgroup=1&interval_=60%7C60+seconds&errorintervalsdown_=1&inherittriggers=1&
+id=2136&sensortype=exexml
+```
+
+Spaces are encoded as plus signs (+), whereas other symbols are encoded as `%__`. Before beginning, it is recommended to split up and [decode your parameters](https://www.w3schools.com/tags/ref_urlencode.asp) to see what symbols are used in your parameters in case any fields require their values to be written in a certain way. After completing these steps, it can be seen EXE/Script Advanced sensors contain the following parameters
+
+| Name                      | Value                        | Description                          |
+| ------------------------- | ---------------------------- | ------------------------------------ |
+| name_                     | XML Custom EXE/Script Sensor | Sensor Name                          |
+| parenttags_               | C_OS_VMware parenttag        | Parent Tags                          |
+| tags_                     | xmlexesensor                 | Tags                                 |
+| priority_                 | 3                            | Priority                             |
+| exefile_                  | test.ps1\|test.ps1\|\|       | EXE/Script                           |
+| exefilelabel_             |                              | N/A                                  |
+| exeparams_                |                              | Parameters                           |
+| environment_              |                              | Environment                          |
+| usewindowsauthentication_ | 0                            | Security Context                     |
+| mutexname_                |                              | Mutex Name                           |
+| timeout_                  | 60                           | Timeout                              |
+| writeresult_              | 0                            | EXE Result                           |
+| intervalgroup             | 0                            | Inherit Interval                     |
+| intervalgroup             | 1                            | Inherit Interval                     |
+| interval_                 | 60\|60 seconds               | Scanning Interval                    |
+| errorintervalsdown_       | 1                            | If a Sensor Query Fails              |
+| inherittriggers           | 1                            | Inherit Triggers (Notifications Tab) |
+| id                        | 2136                         | Device ID                            |
+| sensortype                | exexml                       | Sensor Type                          |
+
+Not all parameters necessarily need to be included in your sensor parameters, as they can either be determined automatically (`parenttags_`), do nothing (`exefilelabel_`), are redundant (multiple `intervalgroup`) or don't even work (`inherittriggers`). Based on how sophisticated you wish to make your custom parameter wrappers, it is up to you to determine that specifying the value of a parameter actually has the desired effect.
+
+#### Quick And Dirty
+
+The easiest way to create an unsupported sensor is to instantiate a new `RawSensorParamaters` object, overwriting the underlying `Parameters` property with a list of `CustomParameter`
+
+```c#
+var parameters = new RawSensorParameters("raw c# sensor", "exexml")
+{
+    Parameters = new List<CustomParameter>
+    {
+        new CustomParameter("name_", "raw c# sensor"),
+        new CustomParameter("tags_", "xmlexesensor"),
+        new CustomParameter("priority_", "4"),
+        new CustomParameter("exefile_", "test.ps1|test.ps1||"),
+        new CustomParameter("exeparams_", "arg1 arg2 arg3"),
+        new CustomParameter("environment_", 1),
+        new CustomParameter("usewindowsauthentication_", 1),
+        new CustomParameter("mutexname_", "testMutex"),
+        new CustomParameter("timeout_", 70),
+        new CustomParameter("writeresult_", 1),
+        new CustomParameter("intervalgroup", 0),
+        new CustomParameter("interval_", "30|30 seconds"),
+        new CustomParameter("errorintervalsdown_", 2)
+    }
+};
+
+client.AddSensor(Settings.Device, parameters);
+```
+
+Note that overwriting the underlying `Parameters` property destroys any values that were previously assigned to this collection (such as by the `RawSensorParameters` constructor), hence why it is important to redefine the `name_` property in the new `List<CustomParameter>`. Based on your requirements, you can wrap the creation of the custom parameters up in a method accepting a variety of arguments you can plug into place or even derive a new sensor parameters type that performs all this work in the constructor. If you want to get really crazy however you can add some type safety to your parameter set.
+
+#### Well Typed
+
+If you are serious about adding new sensors in a production grade system and believe your custom parameters will be used a lot, in addition to housing your parameters in a type deriving from `RawSensorParameters`, it is recommended to encapsulate the underlying parameter set via a collection of properties that automatically serialize and deserialize values based on the expected type you would normally use the property with.
+
+PrtgAPI defines the following methods for safely storing and retrieving values from the underlying parameter set
+
+* `GetCustomParameter` / `SetCustomParameter`
+* `GetCustomParameterInternal` / `SetCustomParameterInternal`
+* `GetCustomParameterEnumXml` / `SetCustomParameterEnumXml`
+* `GetCustomParameterBool` / `SetCustomParameterBool`
+* `GetCustomParameterArray` / `SetCustomParameterArray`
+
+Each method typically contains two overloads, allowing the parameter name to be specified via an `ObjectProperty` known to PrtgAPI, or via the raw parameter name (where the property is currently unsupported).
+
+The following example shows a custom parameter set for adding EXE/Script Advanced sensors, demonstrating how `string`, `bool`, `enum` and `array` types can be safely stored and retrieved from the underlying parameter set. A secondary custom class is also defined to encapsulate the logic needed to serialize the `exefile_` parameter value into the form expected by PRTG. The `ExeName` property is also marked with the `RequireValue` attribute, which will cause the `AddSensor` method to throw an exception if it determines the specified property has either been assigned `null` or `string.Empty`.
+
+```c#
+public class ExeXmlRawSensorParameters : RawSensorParameters
+{
+    public ExeXmlRawSensorParameters(string sensorName, string sensorType, string exeName) : base(sensorName, sensorType)
+    {
+        ExeName = exeName;
+
+        Tags = new[] {"xmlexesensor"};
+        Priority = Priority.Three;
+        InheritInterval = false;
+
+        //Assign the other properties...
+    }
+
+    public string[] Tags
+    {
+        get { return GetCustomParameterArray("tags_", ' '); }
+        set { SetCustomParameterArray("tags_", value, ' '); }
+    }
+
+    public Priority Priority
+    {
+        get { return (Priority)GetCustomParameterEnumXml<Priority>("priority_"); }
+        set { SetCustomParameterEnumXml("priority_", value); }
+    }
+
+    [RequireValue(true)]
+    public string ExeName
+    {
+        get { return ((ScriptName)GetCustomParameterInternal("exefile_")).Name; }
+        set { SetCustomParameterInternal("exefile_", new ScriptName(value)); }
+    }
+
+    public bool? InheritInterval
+    {
+        get { return GetCustomParameterBool("inheritinterval"); }
+        set { SetCustomParameterBool("inheritinterval", value); }
+    }
+
+    //Define the other properties...
+}
+
+internal class ScriptName
+{
+    public string Name { get; set; }
+
+    internal ScriptName(string name)
+    {
+        Name = name;
+    }
+
+    public override string ToString()
+    {
+        return $"{Name}|{Name}||";
+    }
+}
+```
+
+For a complete example on defining sensor parameter type, see [ExeXmlSensorParameters](https://github.com/lordmilko/PrtgAPI/tree/master/PrtgAPI/Parameters/ObjectManipulation/Sensors/ExeXmlSensorParameters.cs).
 
 ### Cloning
 
@@ -75,6 +272,12 @@ Depending on the size of your PRTG installation, auto-discovery operations can c
 
 ## PowerShell
 
+### Sensor Creation
+
+#### Supported
+
+#### Raw
+
 ### Cloning
 
 Sensors, Devices and Groups can be cloned with PrtgAPI via the `Clone-Sensor`, `Clone-Device` and `Clone-Group` cmdlets respectively.
@@ -130,3 +333,10 @@ Get-Device | Start-AutoDiscovery
 ```
 
 Depending on the size of your PRTG installation, auto-discovery operations can cause significant issues on your core server. As such care should be taken when programmatically initiating multiple auto-discovery operations. PRTG will only execute a maximum of 10 auto-discovery operations at once. If more than 10 auto-discovery operations are requested, PRTG will queue all operations and initiate them as slots become available.
+
+## See Also
+
+[[Sensor]]
+[[Device]]
+[[Group]]
+[ScanningInterval Type](https://github.com/lordmilko/PrtgAPI/wiki/Property-Manipulation#wrapper-types)
