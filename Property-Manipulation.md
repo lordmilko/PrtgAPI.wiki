@@ -137,8 +137,9 @@ When modifying a property with `SetObjectProperty`, PrtgAPI performs a type look
 PrtgAPI understands any dependent properties a property may have, and updates the values of these properties as well to make sure the target property takes effect. As the `Interval` property of an object is not active unless the `InheritInterval` property is false, PrtgAPI will update the value of this property as well. This extends to multi-level relationships
 
 ```powershell
-# Set the database port under the "Credentials for Database Management Systems" section to 8080
-# "DBPortMode" will also be set to "Manual", and "InheritDBCredentials" will also be set to $false
+# Set the database port under the "Credentials for Database Management Systems" section
+# to 8080. "DBPortMode" will also be set to "Manual", and "InheritDBCredentials" will
+# also be set to $false
 Get-Device -Id 1001 | Set-ObjectProperty DBPort 8080
 ```
 
