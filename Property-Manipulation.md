@@ -35,6 +35,13 @@ client.SetObjectProperty(1001, ObjectProperty.WindowsDomain, "contoso");
 //Change the UpperErrorLimit of the channel with ID 2 on the sensor with ID 1002 to 100
 client.SetObjectProperty(1002, 2, ChannelProperty.UpperErrorLimit, 100);
 ```
+Even properties that appear as "read-only" in PRTG can be modified by `SetObjectProperty`
+
+```c#
+//Modify the EXE/Script executed by an EXE/XML Advanced sensor
+client.SetobjectProperty(1003, ObjectProperty.ExeName, "newScript.ps1");
+```
+
 When modifying a property with `SetObjectProperty`, PrtgAPI performs a type lookup of the specified property and verifies that the specified value is convertable to the target type. Type information is derived from the corresponding property returned from one of the `Get<object>Properties` methods (or in the case of Channels, the type of the property found on the `Channel` object).
 
 PrtgAPI understands any dependent properties a property may have, and updates the values of these properties as well to make sure the target property takes effect. As the `WindowsDomain` property of an object is not active unless the `InheritWindowsCredentials` property is false, PrtgAPI will update the value of this property as well. This extends to multi-level relationships
@@ -115,6 +122,13 @@ Get-Device -Id 1001 | Set-ObjectProperty Interval 00:00:30
 ```powershell
 # Set the upper error limit of the "Total" channel of all WMI CPU Load sensors to 90
 Get-Sensor -Tags wmicpu* | Get-Channel Total | Set-ChannelProperty UpperErrorLimit 90
+```
+
+Even properties that appear as "read-only" in PRTG can be modified by `Set-ObjectProperty`
+
+```powershell
+# Modify the EXE/Script executed by an EXE/XML Advanced sensor
+Get-Sensor -Tags xmlexesensor -count 1 | Set-ObjectProperty ExeName newScript.ps1
 ```
 
 When modifying a property with `SetObjectProperty`, PrtgAPI performs a type lookup of the specified property and verifies that the specified value is convertable to the target type. Type information is derived from the corresponding property returned from `Get-ObjectProperty` (or in the case of Channels, the type of the property found on the `Channel` object returned from `Get-Channel`).
