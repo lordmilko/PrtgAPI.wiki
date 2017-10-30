@@ -39,7 +39,7 @@ Even properties that appear as "read-only" in PRTG can be modified by `SetObject
 
 ```c#
 //Modify the EXE/Script executed by an EXE/XML Advanced sensor
-client.SetobjectProperty(1003, ObjectProperty.ExeName, "newScript.ps1");
+client.SetObjectProperty(1003, ObjectProperty.ExeName, "newScript.ps1");
 ```
 
 When modifying a property with `SetObjectProperty`, PrtgAPI performs a type lookup of the specified property and verifies that the specified value is convertable to the target type. Type information is derived from the corresponding property returned from one of the `Get<object>Properties` methods (or in the case of Channels, the type of the property found on the `Channel` object).
@@ -47,8 +47,9 @@ When modifying a property with `SetObjectProperty`, PrtgAPI performs a type look
 PrtgAPI understands any dependent properties a property may have, and updates the values of these properties as well to make sure the target property takes effect. As the `WindowsDomain` property of an object is not active unless the `InheritWindowsCredentials` property is false, PrtgAPI will update the value of this property as well. This extends to multi-level relationships
 
 ```c#
-//Set the database port under the "Credentials for Database Management Systems" section to 8080
-//DBPortMode will also be set to Manual, and InheritDBCredentials will also be set to False
+//Set the database port under the "Credentials for Database Management Systems" section
+//to 8080. DBPortMode will also be set to Manual, and InheritDBCredentials will also be
+//set to False
 client.SetObjectProperty(1001, ObjectProperty.DBPort, 8080);
 ```
 When using `Set-ObjectProperty` on channels that use custom units, take into account the unit when specifying your value. e.g. a sensor may have a `LastValue` in megabytes, however its actual value may be in *bytes*. You can confirm the numeric value of a channel by referring to the `LastValueNumeric` property.
