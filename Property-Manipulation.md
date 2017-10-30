@@ -74,7 +74,8 @@ Properties not yet supported by PrtgAPI can still be interacted with via the `Ge
 In order to interact with a raw property, you must first identify the raw name of the property used by PRTG. This can typically be done by inspecting the "name" attribute of the properties `<input>` tag on the Settings page of PRTG.
 
 ```html
-<input class="text valid" data-rule-required="true" type="text" name="name_" id="name_" value="dc-1">
+<input class="text valid" data-rule-required="true" type="text" name="name_"
+id="name_" value="dc-1">
 ```
 ```c#
 var name = client.GetObjectPropertyRaw(1001, "name_");
@@ -168,7 +169,8 @@ Properties not yet supported by PrtgAPI can still be interacted with via the *Ra
 In order to interact with a raw property, you must first identify the raw name of the property used by PRTG. This can typically be done by inspecting the "name" attribute of the properties `<input>` tag on the Settings page of PRTG.
 
 ```html
-<input class="text valid" data-rule-required="true" type="text" name="name_" id="name_" value="dc-1">
+<input class="text valid" data-rule-required="true" type="text" name="name_"
+id="name_" value="dc-1">
 ```
 
 ```powershell
