@@ -104,6 +104,8 @@ To filter by custom fields the `New-SearchFilter` cmdlet must be used.
 New-SearchFilter type contains deprecated | Get-Sensor
 ```
 
+When chaining results, consider whether your results could be acquired quicker by constructing an array of filters containing the criteria you are after; i.e. you do not need to ask for probe, group and device objects before sensors if you know the name of the probes, groups and devices you'd like to find sensors under.
+
 For more information on `New-SearchFilter` see the [[Filters]] page.
 
 `Sensor` objects can also be used as the input to cmdlets (including cmdlets receiving channels and changing sensor states). For more information please see the _See Also_ section below.
