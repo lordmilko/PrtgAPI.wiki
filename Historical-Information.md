@@ -52,13 +52,15 @@ foreach (var log in logs)
 
 ```c#
 // Retrieve the last 400 logs from the object with ID 2034 between now and three days ago
-var logs = client.GetLogs(2034, DateTime.AddDays(-3), count: 400);
+var logs = client.GetLogs(2034, endDate: DateTime.AddDays(-3), count: 400);
 ```
 ```c#
 // Retrieve logs about disconnected probes from the last month from the object with ID 3015
 // (making the assumption there haven't been more than 50)
 var logs = client.GetLogs(3015, RecordAge.LastMonth, status: LogStatus.Disconnected);
 ```
+
+The PRTG API refers to the "start date" of logs as the point in time *furthest* away from now, and the "end date" as the point in time *closest* to now. As logs are ordered from newest to oldest however, this is very confusing. **As such, PrtgAPI inverts this so that the "start date" as the point in time closest to now you want to retrieve records *from*, and the "end date" is the point in time furthest away from now you want to retrieve records *to*.**
 
 ### Sensor History
 
@@ -140,18 +142,18 @@ Get-Device dc-1 | Get-ObjectLog -count 5000
 ```
 `Get-ObjectLog` allows specifying date ranges to retrieve logs from via the `-StartDate` and `-EndDate` parameters as well as the `-Since` parameter.
 
-By specifying a `-StartDate` it is possible to limit results between now and a specified time.
+By specifying a `-EndDate` it is possible to limit results between now and a specified time.
 
 ```powershell
 # Get all logs from the last 3 days
-Get-ObjectLog -StartDate (get-date).AddDays(-3)
+Get-ObjectLog -EndDate (get-date).AddDays(-3)
 ```
 
-By specifying an `-EndDate` it is possible to limit results to from before a particular time. If a `-StartDate` is not used in conjunction with `-EndDate` and a `-Count` has not been specified, `Get-ObjectLog` will only retrieve logs between `-EndDate` and 7 days prior.
+By specifying a `-StartDate` it is possible to limit results to from before a particular time. If an `-EndDate` is not used in conjunction with `-StartDate` and a `-Count` has not been specified, `Get-ObjectLog` will only retrieve logs between `-StartDate` and 7 days prior.
 
 ```powershell
 # Get all logs from yesterday and yesterday week
-Get-ObjectLog -EndDate (get-date).AddDays(-1)
+Get-ObjectLog -StartDate (get-date).AddDays(-1)
 ```
 
 The `-Since` parameter allows you to retrieve all logs between now and a predefined time period.
@@ -182,6 +184,8 @@ Get-ObjectLog "probe health" -Count 3
 # Use this instead
 Get-ObjectLog "probe health" | select -first 3
 ```
+
+Note: The PRTG API refers to the "start date" of logs as the point in time *furthest* away from now, and the "end date" as the point in time *closest* to now. As logs are ordered from newest to oldest however, this is very confusing. As such, PrtgAPI inverts this so that the "start date" as the point in time closest to now you want to retrieve records *from*, and the "end date" is the point in time furthest away from now you want to retrieve records *to*. Keep this in mind in the event you specify `-Verbose` on `Get-ObjectLog`, as your start and end date values will actually be inverted.
 
 ### Sensor History
 
