@@ -1,34 +1,86 @@
 ### Contents
 * [C#](#c)
+    * [Logs](#logs)
     * [Sensor History](#sensor-history)
     * [Modification History](#modification-history)
 * [PowerShell](#powershell)
+    * [Logs](#logs-1)
     * [Sensor History](#sensor-history-1)
     * [Modification History](#modification-history-1)
 
 ## C&#35;
+
+### Logs
+
+***From PrtgAPI 0.7.2***
+
+Historical information about events that have occurred on objects (sensors going up, down, notification triggers being sent, probes disconnecting, etc) can be retrieved with the `GetLogs` method.
+
+```c#
+// Retrieve all logs from the last 7 days
+var logs = client.GetLogs();
+```
+
+By default, `GetLogs` will attempt to retrieve the last 50 logs from the root node for the past seven days. A custom number of items can be retrieved using the `count` parameter.
+
+```c#
+// Retrieve the last 30,000 logs from the root node
+var logs = client.GetLogs(count: 30000);
+```
+
+Depending on the size of your installation this can not only take a while, but can cause the request to time out, causing your program to throw an exception.
+
+If you wish to retrieve a large number of of items (i.e. likely more than 20,000) it is recommended to use the `StreamLogs` method.
+
+```c#
+// Retrieve all logs from the last 7 days
+var logs = client.StreamLogs();
+
+foreach (var log in logs)
+{
+    Console.WriteLine("{log.Name}: {log.Message}");
+}
+```
+
+`StreamLogs` returns an `IEnumerable<Log>`. As the enumeration is iterated, logs are retrieved 500 items at a time, as required. This allows you to easily retrieve hundreds of thousands of items without killing your server.
+
+`GetLogs` supports several parameters for filtering the number of results returned, including
+* ID of the object to retrieve logs from
+* Start and end dates to retrieve logs between
+* Number of items to retrieve
+* Status (event type) of the object
+
+```c#
+// Retrieve the last 400 logs from the object with ID 2034 between now and three days ago
+var logs = client.GetLogs(2034, DateTime.AddDays(-3), count: 400);
+```
+```c#
+// Retrieve logs about disconnected probes from the last month from the object with ID 3015
+// (making the assumption there haven't been more than 50)
+var logs = client.GetLogs(3015, RecordAge.LastMonth, status: LogStatus.Disconnected);
+```
 
 ### Sensor History
 
 Historic channel values of a sensor can be retrieved using the `GetSensorHistory` method. The `GetSensorHistory` method allows you to specify a custom date range and averaging interval for the historic records to be retrieved.
 
 ```c#
-//Get historic channel data for the sensor with ID 1041
+// Get historic channel data for the sensor with ID 1041
 var history = client.GetSensorHistory(1041);
 ```
 
 By default, `GetSensorHistory` will average using 300 seconds (5 minutes), and retrieve records for the past 60 minutes. If an average of `0` is specified, PRTG will return historic channel data using the normal interval defined on the sensor.
 
 ```c#
-//Get historic channel data for the sensor with ID 1041 according to the sensor's actual interval,
-//for the time period of 1 hour, 3 hours ago
+// Get historic channel data for the sensor with ID 1041 according to the sensor's actual interval,
+// for the time period of 1 hour, 3 hours ago
 var history = client.GetSensorHistory(1041, 0, DateTime.Now.AddHours(-3), DateTime.Now.AddHours(-2));
 ```
 
 `GetSensorHistory` returns a `List<SensorHistoryData`. Each `SensorHistoryData` record contains a `ChannelRecords` property, listing all the values each channel of the sensor had at the specified time period.
 
 ```c#
-//Display all values the "Total" channel had over the past 24 hours
+// Display all values the "Total" channel had over the past 24 hours
 
 var history = client.GetSensorHistory(1041, 0);
 
@@ -47,12 +99,89 @@ foreach(var record in totalChannelRecords)
 Details of every setting modification done to an object (as listed on the *History* tab within the PRTG UI) can be retrieved using the `GetModificationHistory` method.
 
 ```c#
-//Retrieve a list of all modifications ever performed on the object with ID 1050
+// Retrieve a list of all modifications ever performed on the object with ID 1050
 var modifications = client.GetModificationHistory(1050);
 ```
 Each `ModificationEvent` object details the Object ID that was modified, the date the modification occurred, who did it, and what they did.
 
 ## PowerShell
+
+### Logs
+
+***From PrtgAPI 0.7.2***
+
+Historical information about events that have occurred on objects (sensors going up, down, notification triggers being sent, probes disconnecting, etc) can be retrieved with the `Get-ObjectLog` cmdlet.
+
+```powershell
+# Retrieve all logs from the root node
+Get-ObjectLog
+```
+When invoked without specifying an object, `Get-ObjectLog` will retrieve all logs from the root node. PRTG will always report that 1,000,000 logs are available, regardless of the true number. As such, when displaying progress `Get-ObjectLog` cannot accurately predict how long the command will take.
+
+`Get-ObjectLog` attempts to be intelligent about the number of items to retrieve based on the specified parameters. When no date range or count is specified:
+* When retrieving objects from a probe or the root node (group ID: 0) `Get-ObjectLog` will only retrieve logs from the start of today.
+* For all other object types (devices and sensors) `Get-ObjectLog` will default to retrieving results for the last 7 days.
+
+```powershell
+# Retrieve logs for the sensor with ID 3024 for the past 7 days
+C:\> Get-Sensor -Id 3024 | Get-ObjectLog
+
+DateTime              Id    Name    Device  Status            Message
+--------              --    ----    ------  ------            -------
+4/11/2017 2:00:00 AM  1004  Memory  dc-1    NotificationItem  State Trigger activated (Sensor/Source/ID: 1004/0/1)
+4/11/2017 1:58:31 AM  1004  Memory  dc-1    Down              5 % (Percent Available Memory) is below the error limit of...
+4/11/2017 1:48:27 AM  1004  Memory  dc-1    Up                15 %
+4/11/2017 1:46:44 AM  1004  Memory  dc-1    PausedBySchedule  Paused by schedule
+...
+```
+```powershell
+# Retrieve the last 5000 logs from the device named "dc-1"
+Get-Device dc-1 | Get-ObjectLog -count 5000
+```
+`Get-ObjectLog` allows specifying date ranges to retrieve logs from via the `-StartDate` and `-EndDate` parameters as well as the `-Since` parameter.
+
+By specifying a `-StartDate` it is possible to limit results between now and a specified time.
+
+```powershell
+# Get all logs from the last 3 days
+Get-ObjectLog -StartDate (get-date).AddDays(-3)
+```
+
+By specifying an `-EndDate` it is possible to limit results to from before a particular time. If a `-StartDate` is not used in conjunction with `-EndDate` and a `-Count` has not been specified, `Get-ObjectLog` will only retrieve logs between `-EndDate` and 7 days prior.
+
+```powershell
+# Get all logs from yesterday and yesterday week
+Get-ObjectLog -EndDate (get-date).AddDays(-1)
+```
+
+The `-Since` parameter allows you to retrieve all logs between now and a predefined time period.
+
+```powershell
+# Retrieve all logs from all probes whose name contains "contoso" for the last 30 days
+Get-Probe *contoso* | Get-ObjectLog -Since LastMonth
+```
+
+If you wish to retrieve all logs ever, you can specify `-Since AllTime`
+
+```powershell
+# Retrieve all logs ever on all probes whose name contains "contoso"
+Get-Probe *contoso* | Get-ObjectLog -Since AllTime
+```
+Logs can be filtered to those containing certain status types using the `-Status` parameter.
+```powershell
+# Get the last time the Contoso Head Office probe disconnected
+Get-Probe "Contoso (Head Office)" | Get-ObjectLog -Status Disconnected -Count 1
+```
+
+Logs can also be filtered by name, however note ***filtering by name is not supported server side***. When you filter by name `Get-ObjectLog` will retrieve logs that do not match the specified name and then filter these for you before sending to the pipeline. As such, keep in mind that when filtering by name the `-Count` parameter will not work. To select a certain number of items, use the `Select-Object` cmdlet instead.
+
+```powershell
+# This will not work
+Get-ObjectLog "probe health" -Count 3
+
+# Use this instead
+Get-ObjectLog "probe health" | select -first 3
+```
 
 ### Sensor History
 
