@@ -17,7 +17,7 @@
 Historical information about events that have occurred on objects (sensors going up, down, notification triggers being sent, probes disconnecting, etc) can be retrieved with the `GetLogs` method.
 
 ```c#
-// Retrieve all logs from the last 7 days
+// Retrieve logs from the last 7 days
 var logs = client.GetLogs();
 ```
 
