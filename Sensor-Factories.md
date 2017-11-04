@@ -1,8 +1,14 @@
+### Contents
+* [Create Sensor Factory Definitions](#create-sensor-factory-definitions)
+* [Get Sensor Factory Sources](#get-sensor-factory-sources)
+
+## Create Sensor Factory Definitions
+
 PrtgAPI can assist in the creation of complex sensor factories via the `New-SensorFactoryDefinition` cmdlet.
 
 `New-SensorFactoryDefinition` can be used to automatically create channel definition records for a collection of PRTG Sensors.
 
-## Basic Usage
+### Basic Usage
 
 At a minimum `New-SensorFactoryDefinition` requires two arguments: a script block for determining the channel name, and the channel ID to use for all channels in the definition.
 
@@ -48,7 +54,7 @@ Get-Sensor -Tags wmicpu* | New-SensorFactoryDefinition { "$($_.Device) [bananas]
 
 Creating horizontal rules with `New-SensorFactoryDefinition` is not supported.
 
-## Custom Expressions
+### Custom Expressions
 
 For scenarios in which you may wish to change the the formula used by each channel definition (for example transforming a "percent remaining" value into "percent used") you can specify a custom `-Expression`
 
@@ -71,7 +77,7 @@ When specifying a custom expression, New-SensorFactoryDefinition defines two aut
 
 By default, PrtgAPI creates channel definitions in the format *channel(**&lt;sensorId&gt;**, **&lt;channelID&gt;**)*. If you wish to create a sensor factory using sensors requiring different channel IDs (such as if your factory includes sensors of a different type) you can implement custom logic in the `-Expression` script block to determine the channel ID to use.
 
-## Aggregation
+### Aggregation
 
 To create a channel definition that involves performing mathematical operations across multiple sensor channels the `-Aggregator` parameter can be specified.
 
@@ -126,7 +132,7 @@ C:\> $sensors | New-SensorFactoryDefinition { "Average CPU Load" } -Aggregator {
 (channel(1001,0) + channel(2001,0) + channel(1010,0) + channel(1100,0))/4
 ```
 
-## Examples
+### Examples
 
 Create a sensor factory for displaying the total number of sessions on all servers in a terminal services cluster. Factory will contain four channel types
 
@@ -135,11 +141,11 @@ Create a sensor factory for displaying the total number of sessions on all serve
 * Total Active Sessions - displays total number of active sessions across all servers
 * TS**xx** Active Sessions - displays number of active sessions on each server
 
-### Requirements
+#### Requirements
 
 WMI Terminal Services (Win2008+) sensor on each terminal server
 
-### Assumptions
+#### Assumptions
 
 Servers are named in the format **&lt;client&gt;**-ts-**xx**
 
@@ -172,6 +178,34 @@ channel(1001,1)
 channel(1002,1)
 #8:TS03 Total Sessions
 channel(1003,1)
+```
+
+## Get Sensor Factory Sources
+
+The sensors and channels that comprise a sensor factory can be retrieved using the `Get-SensorFactorySource` cmdlet.
+
+```powershell
+C:\> flt type eq "sensor factory" | Get-Sensor -Count 1 | Get-SensorFactorySource
+
+Name               Id      Device      Group           Probe           Status
+----               --      ------      -----           -----           ------
+Memory             2010    dc-1        Servers         Local Probe     Up
+Memory             2011    sql-1       Servers         Local Probe     Down
+Memory             2012    exch-1      Servers         Remote Probe    DownAcknowledged
+```
+
+If a sensor that is not a sensor factory is passed to `Get-SensorFactorySource`, an exception will be thrown.
+
+By default `Get-SensorFactorySource` will retrieve the sensors that comprise a sensor factory. To retrieve the source channels instead, the `-Channels` parameter can be specified
+
+```powershell
+C:\> flt type eq "sensor factory" | Get-Sensor -Count 1 | Get-SensorFactorySource -Channels
+
+Name                SensorId    Id    LastValue LimitsEnabled UpperErrorLimit LowerErrorLimit ErrorLimitMessage
+----                --------    --    --------- ------------- --------------- --------------- -----------------
+Available Memory    2010         0    100 MByte          True              95                 PANIC!! PANIC!!!
+Available Memory    2011         0    235 MByte         False
+Available Memory    2012         0    312 MByte         False
 ```
 
 ## See Also
