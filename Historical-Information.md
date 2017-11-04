@@ -173,7 +173,7 @@ Logs can be filtered to those containing certain status types using the `-Status
 Get-Probe "Contoso (Head Office)" | Get-ObjectLog -Status Disconnected -Count 1
 ```
 
-Logs can also be filtered by name, however note ***filtering by name is not supported server side***. When you filter by name `Get-ObjectLog` will retrieve logs that do not match the specified name and then filter these for you before sending to the pipeline. As such, keep in mind that when filtering by name the `-Count` parameter will not work. To select a certain number of items, use the `Select-Object` cmdlet instead.
+Logs can also be filtered by name, however note ***filtering by name is not supported server side***. When you filter by name `Get-ObjectLog` will retrieve logs including those that do not match the specified name and then filter these for you before sending to the pipeline. As such, keep in mind that when filtering by name the `-Count` parameter will not work. To select a certain number of items, use the `Select-Object` cmdlet instead.
 
 ```powershell
 # This will not work
