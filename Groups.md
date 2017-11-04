@@ -108,6 +108,8 @@ To filter by custom fields the `New-SearchFilter` cmdlet must be used (alias: `f
 flt totalsensors greaterthan 10 | Get-Group
 ```
 
+When chaining results, consider whether your results could be acquired quicker by constructing an array of filters containing the criteria you are after; i.e. you do not need to ask for probes before groups if you know the name of the probe you'd like to find groups under.
+
 For more information on `New-SearchFilter` see [[Filters]]
 
 `Group` objects can also be used as the input to cmdlets (including cmdlets retrieving sensors and manipulating state). For more information see the _See Also_ section below.
