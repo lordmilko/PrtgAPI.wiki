@@ -45,3 +45,4 @@ Stream requests are supported on the following object types
 * [[Devices]]
 * [[Groups]]
 * [[Probes]]
+* [Logs](Historical-Information#logs)
