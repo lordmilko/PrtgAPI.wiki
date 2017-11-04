@@ -42,7 +42,7 @@ foreach (var log in logs)
 }
 ```
 
-`StreamLogs` returns an `IEnumerable<Log>`. As the enumeration is iterated, logs are retrieved 500 items at a time, as required. This allows you to easily retrieve hundreds of thousands of items without killing your server.
+`StreamLogs` returns an `IEnumerable<Log>`. As the enumeration is iterated, logs are retrieved as required 500 items at a time. This allows you to easily retrieve hundreds of thousands of items without killing your server.
 
 `GetLogs` supports several parameters for filtering the number of results returned, including
 * ID of the object to retrieve logs from
