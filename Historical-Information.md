@@ -60,7 +60,7 @@ var logs = client.GetLogs(2034, endDate: DateTime.AddDays(-3), count: 400);
 var logs = client.GetLogs(3015, RecordAge.LastMonth, status: LogStatus.Disconnected);
 ```
 
-The PRTG API refers to the "start date" of logs as the point in time *furthest* away from now, and the "end date" as the point in time *closest* to now. As logs are ordered from newest to oldest however, this is very confusing. **As such, PrtgAPI inverts this so that the "start date" as the point in time closest to now you want to retrieve records *from*, and the "end date" is the point in time furthest away from now you want to retrieve records *to*.**
+Logs are always retrieved ordered from newest to oldest. As such, when specifying date ranges, the "start date" is the point in time closest to now you want to retrieve records *from*, and the "end date" is the point in time furthest away from now you want to retrieve records *to*. Note that the PRTG API actually inverts this, with the "start date" of logs as the point in time *furthest* away from now, and the "end date" as the point in time *closest* to now. As logs are ordered from newest to oldest however, this is very confusing. Keep this in mind however in the event you ever wish to interface with the underlying API.
 
 ### Sensor History
 
@@ -185,7 +185,7 @@ Get-ObjectLog "probe health" -Count 3
 Get-ObjectLog "probe health" | select -first 3
 ```
 
-Note: The PRTG API refers to the "start date" of logs as the point in time *furthest* away from now, and the "end date" as the point in time *closest* to now. As logs are ordered from newest to oldest however, this is very confusing. As such, PrtgAPI inverts this so that the "start date" as the point in time closest to now you want to retrieve records *from*, and the "end date" is the point in time furthest away from now you want to retrieve records *to*. Keep this in mind in the event you specify `-Verbose` on `Get-ObjectLog`, as your start and end date values will actually be inverted.
+Logs are always retrieved ordered from newest to oldest. As such, when specifying date ranges, the "start date" is the point in time closest to now you want to retrieve records *from*, and the "end date" is the point in time furthest away from now you want to retrieve records *to*. Note that the PRTG API actually inverts this, with the "start date" of logs as the point in time *furthest* away from now, and the "end date" as the point in time *closest* to now. As logs are ordered from newest to oldest however, this is very confusing. Keep this in mind in the event you specify `-Verbose` on `Get-ObjectLog`, as your start and end date values will actually be inverted.
 
 ### Sensor History
 
