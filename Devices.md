@@ -104,6 +104,8 @@ To filter by custom fields the `New-SearchFilter` cmdlet must be used.
 New-SearchFilter location contains "new york" | Get-Device
 ```
 
+When chaining results, consider whether your results could be acquired quicker by constructing an array of filters containing the criteria you are after; i.e. you do not need to ask for probe and group objects before devices if you know the name of the probes and groups you'd like to find devices under.
+
 For more information on `New-SearchFilter` see [[Filters]]
 
 `Device` objects can also be used as the input to cmdlets (including cmdlets retrieving sensors and manipulating state). For more information see the _See Also_ section below.
