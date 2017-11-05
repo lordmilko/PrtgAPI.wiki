@@ -57,7 +57,7 @@ var logs = client.GetLogs(2034, endDate: DateTime.AddDays(-3), count: 400);
 ```c#
 // Retrieve logs about disconnected probes from the last month from the object with ID 3015
 // (making the assumption there haven't been more than 500)
-var logs = client.GetLogs(3015, RecordAge.LastMonth, status: LogStatus.Disconnected);
+var logs = client.GetLogs(3015, RecordAge.LastMonth, status: LogStatus.ProbeDisconnected);
 ```
 
 Logs are always retrieved ordered from newest to oldest. As such, when specifying date ranges, the "start date" is the point in time closest to now you want to retrieve records *from*, and the "end date" is the point in time furthest away from now you want to retrieve records *to*. Note that the PRTG API actually inverts this, with the "start date" of logs as the point in time *furthest* away from now, and the "end date" as the point in time *closest* to now. As logs are ordered from newest to oldest however, this is very confusing. Keep this in mind in the event you ever wish to interface with the underlying API.
@@ -172,7 +172,7 @@ Get-Probe *contoso* | Get-ObjectLog -Since AllTime
 Logs can be filtered to those containing certain status types using the `-Status` parameter.
 ```powershell
 # Get the last time the Contoso Head Office probe disconnected
-Get-Probe "Contoso (Head Office)" | Get-ObjectLog -Status Disconnected -Count 1
+Get-Probe "Contoso (Head Office)" | Get-ObjectLog -Status ProbeDisconnected -Count 1
 ```
 
 Logs can also be filtered by name, however note ***filtering by name is not supported server side***. When you filter by name `Get-ObjectLog` will retrieve logs including those that do not match the specified name and then filter these for you before sending to the pipeline. As such, keep in mind that when filtering by name the `-Count` parameter will not work. To select a certain number of items, use the `Select-Object` cmdlet instead.
