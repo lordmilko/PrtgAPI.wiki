@@ -57,7 +57,7 @@ var logs = client.GetLogs(2034, endDate: DateTime.AddDays(-3), count: 400);
 ```c#
 // Retrieve logs about disconnected probes from the last month from the object with ID 3015
 // (making the assumption there haven't been more than 500)
-var logs = client.GetLogs(3015, RecordAge.LastMonth, status: LogStatus.ProbeDisconnected);
+var logs = client.GetLogs(3015, RecordAge.LastMonth, status: LogStatus.Disconnected);
 ```
 
 Logs are always retrieved ordered from newest to oldest. As such, when specifying date ranges, the "start date" is the point in time closest to now you want to retrieve records *from*, and the "end date" is the point in time furthest away from now you want to retrieve records *to*. Note that the PRTG API actually inverts this, with the "start date" of logs as the point in time *furthest* away from now, and the "end date" as the point in time *closest* to now. As logs are ordered from newest to oldest however, this is very confusing. Keep this in mind in the event you ever wish to interface with the underlying API.
@@ -170,9 +170,15 @@ If you wish to retrieve all logs ever, you can specify `-Since AllTime`
 Get-Probe *contoso* | Get-ObjectLog -Since AllTime
 ```
 Logs can be filtered to those containing certain status types using the `-Status` parameter.
+
 ```powershell
-# Get the last time the Contoso Head Office probe disconnected
-Get-Probe "Contoso (Head Office)" | Get-ObjectLog -Status ProbeDisconnected -Count 1
+# How long did that internet outage on the Contoso Head Office last for yesterday?
+C:\> Get-Probe "Contoso (Head Office)" | Get-ObjectLog -Status Connected,Disconnected -Since Yesterday
+
+DateTime              Id    Name                  Device  Status         Message
+--------              --    ----                  ------  ------         -------
+4/11/2017 2:01:15 AM  2001  Contoso (Head Office)         Connected      Probe "Contoso (Head Office)" at...
+4/11/2017 1:50:23 AM  2001  Contoso (Head Office)         Disconnected   Probe "Contoso (Head Office)" at...
 ```
 
 Logs can also be filtered by name, however note ***filtering by name is not supported server side***. When you filter by name `Get-ObjectLog` will retrieve logs including those that do not match the specified name and then filter these for you before sending to the pipeline. As such, keep in mind that when filtering by name the `-Count` parameter will not work. To select a certain number of items, use the `Select-Object` cmdlet instead.
