@@ -306,8 +306,7 @@ $newSensors = Get-Sensors -Tags wmicpu* | foreach {
 ```
 ```powershell
 # Clone the device with ID 1000 into the group or probe with ID 2001 naming the
-# device "dc-2"
-# and settings its hostname to "dc-2.contoso.local"
+# device "dc-2" and setting its hostname to "dc-2.contoso.local"
 $newDevice = Get-Device -Id 1000 | Clone-Device 2001 "dc-2" "dc-2.contoso.local"
 ```
 If a hostname is not specified for a device, PrtgAPI will automatically use the `Host` property of the input object.
