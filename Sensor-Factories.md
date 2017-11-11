@@ -24,7 +24,21 @@ channel(2003,0)
 ...
 ```
 
-If you wish to copy your definitions straight onto the clipboard, you can pipe your output to `clip`, making it a lot easier to insert your definition into the PRTG web interface.
+You can also inject your definition straight into an existing sensor using `Set-ObjectProperty`
+
+```powershell
+# Get the sensor factory sensor
+$factory = Get-Sensor -Id 3045
+
+# Create the sensor factory definition. If you need to execute New-SensorFactoryDefinition
+# multiple times (see below), you can accumulate the results in an array
+$definition = Get-Sensor -Tags wmicpuloadsensor | New-SensorFactoryDefinition { $_.Device } 0
+
+# Update the channel definition
+$factory | Set-ObjectProperty ChannelDefinition $definition
+```
+
+If you wish to update your definition manually, you can copy your definitions straight onto the clipboard by piping your output to `clip`, making it a lot easier to insert your definition into the PRTG web interface.
 
 ```powershell
 Get-Sensor -Tags wmicpuloadsensor | New-SensorFactoryDefinition { $_.Device } 0 | clip
