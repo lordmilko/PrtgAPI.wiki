@@ -179,7 +179,7 @@ Notification triggers can be applied to new objects using the `Add-NotificationT
 
 ```powershell
 # Create a set of trigger parameters for creating a state trigger on the Object with ID 1001
-$params = New-TriggerParameter 1001 State
+$params = New-TriggerParameters 1001 State
 ```
 ```powershell
 C:\> $params
@@ -284,7 +284,7 @@ var params = new SpeedTriggerParameters(1001)
 ```
 ```powershell
 # PowerShell
-$params = New-TriggerParameter 1001 Speed
+$params = New-TriggerParameters 1001 Speed
 $params.Channel = "Primary"
 ```
 For notification triggers that must be applied directly to sensors, it is possible to utilize `Channel` objects via an implicit cast
@@ -302,7 +302,7 @@ var params = new SpeedTriggerParameters(1001)
 # PowerShell
 $channel = Get-Sensor -Id 1001 | Get-Channel "Percent Available Memory"
 
-$params = New-TriggerParameter 1001 Speed
+$params = New-TriggerParameters 1001 Speed
 $params.Channel = $channel
 ```
 
