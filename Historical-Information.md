@@ -193,6 +193,8 @@ Get-ObjectLog "probe health" | select -first 3
 
 Logs are always retrieved ordered from newest to oldest. As such, when specifying date ranges, the "start date" is the point in time closest to now you want to retrieve records *from*, and the "end date" is the point in time furthest away from now you want to retrieve records *to*. Note that the PRTG API actually inverts this, with the "start date" of logs as the point in time *furthest* away from now, and the "end date" as the point in time *closest* to now. As logs are ordered from newest to oldest however, this is very confusing. Keep this in mind in the event you specify `-Verbose` on `Get-ObjectLog`, as your start and end date values will actually be inverted.
 
+While `Get-ObjectLog` does support the `-Filter` parameter, PRTG ignores most filter properties that are specified on log objects. For filtering on properties without native parameters (`-Status`, `-Name`, etc) it is recommended to filter client side with `Where-Object` instead.
+
 ### Sensor History
 
 Historic channel values for a sensor can be retrieved using the `Get-SensorHistory` cmdlet
