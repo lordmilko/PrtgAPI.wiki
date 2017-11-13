@@ -26,7 +26,7 @@ PrtgAPI is capable of creating brand new instances of all sensor types supported
 
 #### Supported
 
-In order to add a sensor you must first create a `BaseSensorParameters` object of the sensor type you wish to add.
+In order to add a sensor you must first create a `NewSensorParameters` object of the sensor type you wish to add.
 
 *Currently, PrtgAPI only natively supports creating EXE/Script Advanced sensors*
 
@@ -99,7 +99,7 @@ Spaces are encoded as plus signs (+), whereas other symbols are encoded as `%__`
 | id                        | 2136                         | Device ID                            |
 | sensortype                | exexml                       | Sensor Type                          |
 
-Not all parameters necessarily need to be included in your sensor parameters. `id` never needs to be defined, as this is determined via the `deviceId` passed to the `AddSensor` method. Other parameters such as `name_` and `inherittriggers` are also unnecessary, being defined under the `BaseSensorParameters` type. You may also find that certain parameters are also unnecessary (`parenttags_`) or even redundant (multiple `intervalgroup` instances). Based on how sophisticated you wish to make your custom parameter wrappers, it is up to you to determine that specifying the value of a parameter actually has the desired effect.
+Not all parameters necessarily need to be included in your sensor parameters. `id` never needs to be defined, as this is determined via the `deviceId` passed to the `AddSensor` method. Other parameters such as `name_` and `inherittriggers` are also unnecessary, being defined under the `NewSensorParameters` type. You may also find that certain parameters are also unnecessary (`parenttags_`) or even redundant (multiple `intervalgroup` instances). Based on how sophisticated you wish to make your custom parameter wrappers, it is up to you to determine that specifying the value of a parameter actually has the desired effect.
 
 #### Quick And Dirty
 
