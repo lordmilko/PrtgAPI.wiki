@@ -8,6 +8,64 @@ PrtgAPI works around this by implementing its own custom `XmlSerializer`. Unlike
 
 ### Cmdlet Based Event Handlers
 
+`PrtgClient` exposes two event handlers `LogVerbose` and `RetryRequest` that expose informational status messages from PrtgAPI's request engine, such as the URL of the request that is being executed as well as that a failed request is being retried. As PowerShell allows for more free-form, batch oriented programming, it is useful to be able to expose this information from secondary output streams such as the *verbose* and *warning streams*.
+
+Unfortunately however, due to the nature of PowerShell's execution model, event handlers cannot be simply "wired up" to a single cmdlet and used throughout the life of a pipeline. When a pipeline is being executed, only a single cmdlet may write to an output stream at any given time.
+
+For example, consider the following cmdlet
+
+```powershell
+Get-Sensor | Get-Channel
+```
+
+When this cmdlet executes, the following may occur
+
+1. `Get-Sensor`, as the first cmdlet in the chain, subscribes to the `RetryRequest` event handler
+2. `Get-Sensor` retrieves an initial 500 sensors from a PRTG Server. `Get-Sensor` is currently the top most cmdlet
+3. `Get-Channel` retrieves the channels for each of the first 500 sensors. `Get-Channel` is now the top most cmdlet
+4. `Get-Sensor` attempts to retrieve an additional 500 sensors (since it is capable of streaming), however PRTG times out, causing the request engine to invoke its `RetryRequest` event handler
+5. `Get-Sensor` attempts to `WriteWarning` the `RetryRequest` message
+6. PowerShell throws an exception as `Get-Sensor` is not currently in a position to write to the warning stream
+
+Having each cmdlet subscribe to the `RetryRequest` event handler is even worse, as now multiple cmdlets are trying to write to write the same warning at once. We could make each cmdlet "replace" the previous event handler, however this causes a new issue in that in a long chain of cmdlets, cmdlets will be continually stopped and started. We want PrtgAPI to somehow *know* who is the active cmdlet, so that they will be made responsible for all events triggered by an event handler.
+
+PrtgAPI solves this problem using an `EventStack`. When the `ProcessRecord` method of a cmdlet is executed, the current cmdlet's event handlers are activated. When `ProcessRecord` completes, the event handlers are completely removed. In this way, whoever is currently processing records is the only person who is both capable and allowed to execute an event handler
+
+```c#
+protected override void ProcessRecord()
+{
+    RegisterEvents();
+
+    try
+    {
+        ProcessRecordEx();
+    }
+    catch
+    {
+        UnregisterEvents(false);
+        throw;
+    }
+    finally
+    {
+        if (Stopping)
+        {
+            UnregisterEvents(false);
+        }
+    }
+
+    if (IsTopmostRecord())
+    {
+        UnregisterEvents(true);
+    }
+}
+
+//Real work is done here.
+protected abstract void ProcessRecordEx();
+```
+Multiple scenarios exist which can cause a cmdlet to stop running. Even if an exception is thrown from a cmdlet, the cmdlet may be executed again by the previous cmdlet if the `ErrorActionPreference` is `Continue`. As such, a boolean flag is used to specify whether to pretend to start from scratch as if the cmdlet had never executed in the first place.
+
+By placing this code in a base class, all derived classes can be forced to implement a `ProcessRecordEx` method, reducing the likelihood they will accidentally overwrite the `ProcessRecord` method, thereby breaking this functionality.
+
 ### Inter-Cmdlet Progress
 
 ## PrtgAPI.Tests
