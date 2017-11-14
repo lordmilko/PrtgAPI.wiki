@@ -29,7 +29,7 @@ When this cmdlet executes, the following may occur
 
 Having each cmdlet subscribe to the `RetryRequest` event handler is even worse, as now multiple cmdlets are trying to write to write the same warning at once. We could make each cmdlet "replace" the previous event handler, however this causes a new issue in that in a long chain of cmdlets, cmdlets will be continually stopped and started. We want PrtgAPI to somehow *know* who is the active cmdlet, so that they will be made responsible for all events triggered by an event handler.
 
-PrtgAPI solves this problem using an `EventStack`. When the `ProcessRecord` method of a cmdlet is executed, the current cmdlet's event handlers are activated. When `ProcessRecord` completes, the event handlers are completely removed. In this way, whoever is currently processing records is the only person who is both capable and allowed to execute an event handler
+PrtgAPI [solves this problem](https://github.com/lordmilko/PrtgAPI/blob/master/PrtgAPI/PowerShell/Base/PrtgCmdlet.cs#L33) using an `EventStack`. When the `ProcessRecord` method of a cmdlet is executed, the current cmdlet's event handlers are activated. When `ProcessRecord` completes, the event handlers are completely removed. In this way, whoever is currently processing records is the only person who is both capable and allowed to execute an event handler
 
 ```c#
 protected override void ProcessRecord()
