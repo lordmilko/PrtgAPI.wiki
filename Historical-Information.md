@@ -12,8 +12,6 @@
 
 ### Logs
 
-***From PrtgAPI 0.7.2***
-
 Historical information about events that have occurred on objects (sensors going up, down, notification triggers being sent, probes disconnecting, etc) can be retrieved with the `GetLogs` method.
 
 ```c#
@@ -109,8 +107,6 @@ Each `ModificationEvent` object details the Object ID that was modified, the dat
 ## PowerShell
 
 ### Logs
-
-***From PrtgAPI 0.7.2***
 
 Historical information about events that have occurred on objects (sensors going up, down, notification triggers being sent, probes disconnecting, etc) can be retrieved with the `Get-ObjectLog` cmdlet.
 
