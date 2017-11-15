@@ -18,8 +18,6 @@
 
 ### Sensor Creation
 
-***From PrtgAPI 0.7.2***
-
 PrtgAPI is capable of creating brand new instances of all sensor types supported by PRTG. Due to the sheer number of available sensor types however, PrtgAPI only includes native support for a limited subset of this range. For all other sensor types, PrtgAPI defines an interface that allows custom sensor parameters to be created.
 
 ---
@@ -274,8 +272,6 @@ Depending on the size of your PRTG installation, auto-discovery operations can c
 ## PowerShell
 
 ### Sensor Creation
-
-***From PrtgAPI 0.7.2***
 
 #### Supported
 
