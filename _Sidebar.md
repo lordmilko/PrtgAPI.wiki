@@ -24,6 +24,7 @@ User Guide
 * [[Object Creation]]
 * [[Historical Information]]
 * [[Object Organization]]
+* [[Administrative Tools]]
 * [[Store Credentials]]
 * [[Examples]]
 
