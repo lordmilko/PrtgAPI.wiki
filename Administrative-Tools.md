@@ -174,7 +174,7 @@ Backup-PrtgConfig
 
 When `Backup-PrtgConfig` executes, PRTG queues the backup request and returns a response immediately. When the backup request begins executing, PRTG will first write the current running configuration to disk and then backup the config to the *Configuration Auto-Backups* folder. Depending on the size of your PRTG installation, this may take several seconds to complete.
 
-As requests to perform backups return immediately, it is not possible with PrtgAPI to detect that a backup has fully completed. This can be determined with physical access to the PRTG Core Server however by inspecting the contents of the *Configuration Auto-Backups* folder before and after the method is executed. When the backup successfully completes, a file *PRTG Configuration (Snapshot **yyyy-MM-dd HH-mm-ss**).zip* will be created.
+As requests to perform backups return immediately, it is not possible with PrtgAPI to detect that a backup has fully completed. This can be determined with physical access to the PRTG Core Server however by inspecting the contents of the *Configuration Auto-Backups* folder before and after the cmdlet is executed. When the backup successfully completes, a file *PRTG Configuration (Snapshot **yyyy-MM-dd HH-mm-ss**).zip* will be created.
 
 ### Load Config Files
 
