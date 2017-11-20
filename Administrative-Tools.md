@@ -59,7 +59,7 @@ When `Restart-PrtgCore` is executed, it will prompt you to confirm you wish to r
 Restart-PrtgCore -Force
 ```
 
-By default, `Restart-PrtgCore` will attempt to wait up to one hour for the the PRTG Core Service to come back online before completing. If you do not wish the `Restart-PrtgCore` cmdlet to wait for the PRTG to reinitialize, `-Wait:$false` can be specified to override this behavior.
+By default, `Restart-PrtgCore` will attempt to wait up to one hour for the PRTG Core Service to come back online before completing. If you do not wish the `Restart-PrtgCore` cmdlet to wait for the PRTG to reinitialize, `-Wait:$false` can be specified to override this behavior.
 
 ```powershell
 # Restart the PRTG Core Service without waiting for it to come back online.
@@ -69,7 +69,8 @@ Restart-PrtgCore -Wait:$false
 The timeout duration can also be adjusted by specifying a custom value to the `-Timeout` parameter (in seconds)
 
 ```powershell
-# Restart the PRTG Core Service, giving it 10 minutes to restart before throwing an exception
+# Restart the PRTG Core Service, giving it 10 minutes to
+# restart before throwing an exception
 Restart-PrtgCore -Timeout 600
 ```
 
@@ -77,4 +78,39 @@ If the PRTG Core Service does not restart within the specified timeout period, a
 
 ### Restart Probe Service
 
-The PRTG Probe Service can be restarted with the `Restart-Probe` cmdlet.
+The PRTG Probe Service a specified probe can be restarted with the `Restart-Probe` cmdlet.
+
+```powershell
+# Restart the PRTG Probe Service of all probes whose name contains "contoso"
+Get-Probe *contoso* | Restart-Probe
+```
+
+If no probe is specified, `Restart-Probe` will restart the PRTG Probe Service of all probes currently connected to your PRTG server.
+
+```powershell
+# Restart the PRTG Probe Service on all currently connected PRTG Probes
+Restart-Probe
+```
+
+When `Restart-Probe` is executed, it will prompt you to confirm you wish to restart the PRTG Probe Service. To override this prompt the `-Force` parameter can be specified.
+
+```powershell
+# WARNING: this will cease on each probe as it is restarted without
+# requiring any confirmation
+Restart-Probe -Force
+```
+
+By default, `Restart-Probe` will attempt to wait up to one hour for all PRTG Probe Services to come back online before completing. If you do not wish the `Restart-Probe` cmdlet to wait for all services to restart and reconnect to PRTG, `-Wait:$false` can be specified to override this behavior.
+
+```powershell
+# Restart the probe with ID 2004 without waiting for it to restart
+Get-Probe -Id 2004 | Restart-Probe -Wait:$false
+```
+
+The timeout duration can also be adjusted by specifying a custom value to the `-Timeout` parameter (in seconds)
+
+```powershell
+# Restart the PRTG Probe Service of the probe with ID 2004, giving
+# it 10 minutes to restart before throwing an exception
+Get-Probe -Id 2004 | Restart-Probe -Timeout 600
+```
