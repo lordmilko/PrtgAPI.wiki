@@ -166,7 +166,7 @@ PRTG Cache Data can be cleared with the `Clear-PrtgCache` cmdlet. PRTG separates
 * General - includes Geo Map and Active Directory authentication info
 * Graph Data - includes only graph data info. **NOTE: clearing this cache type will restart PRTG**
 
-```c#
+```powershell
 # Clear PRTG's Geo Map and Active Directory authentication caches
 Clear-PrtgCache
 ```
