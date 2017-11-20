@@ -45,7 +45,9 @@ client.RestartProbe(null);
 
 ### Backup Config Database
 
-PRTG periodically creates backups of the PRTG Configuration Database (*PRTG Configuration.dat*) under the *Configuration Auto-Backups* folder (default path: *C:\programdata\Paessler\PRTG Network Monitor\Configuration Auto-Backups*). A configuration backup can be manually generated with the `BackupConfigDatabase` method.
+PRTG periodically creates backups of the PRTG Configuration Database (*PRTG Configuration.dat*) under the *Configuration Auto-Backups* folder (default path: *C:\programdata\Paessler\PRTG Network Monitor\Configuration Auto-Backups*).
+
+A configuration backup can be manually generated with the `BackupConfigDatabase` method.
 
 ```c#
 client.BackupConfigDatabase();
@@ -148,7 +150,9 @@ Get-Probe -Id 2004 | Restart-Probe -Timeout 600
 
 ### Backup Config Database
 
-PRTG periodically creates backups of the PRTG Configuration Database (*PRTG Configuration.dat*) under the *Configuration Auto-Backups* folder (default path: *C:\programdata\Paessler\PRTG Network Monitor\Configuration Auto-Backups*). A configuration backup can be manually generated with the `Backup-PrtgConfig` cmdlet.
+PRTG periodically creates backups of the PRTG Configuration Database (*PRTG Configuration.dat*) under the *Configuration Auto-Backups* folder (default path: *C:\programdata\Paessler\PRTG Network Monitor\Configuration Auto-Backups*).
+
+A configuration backup can be manually generated with the `Backup-PrtgConfig` cmdlet.
 
 ```powershell
 Backup-PrtgConfig
