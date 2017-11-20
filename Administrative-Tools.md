@@ -5,7 +5,8 @@ PrtgAPI supports executing a number of administrative operations pertaining to t
     * [Restart Core Service](#restart-core-service)
     * [Restart Probe Service](#restart-probe-service)
 * [PowerShell](#powershell)
-
+    * [Restart Core Service](#restart-core-service-1)
+    * [Restart Probe Service](#restart-probe-service-1)
 
 ## C&#35;
 
@@ -39,11 +40,9 @@ client.RestartProbe(null);
 
 ## PowerShell
 
-### Restarting Services
+### Restart Core Service
 
 PrtgAPI is capable of restarting the PRTG Core Service and PRTG Probe Services of any server connected to a PRTG installation.
-
-### Restart Core Service
 
 The PRTG Core Service can be restarted with the `Restart-PrtgCore` cmdlet.
 
