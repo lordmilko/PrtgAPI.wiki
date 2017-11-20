@@ -11,6 +11,7 @@ PrtgAPI supports executing a number of administrative operations pertaining to t
     * [Restart Core Service](#restart-core-service-1)
     * [Restart Probe Service](#restart-probe-service-1)
     * [Backup Config Database](#backup-config-database-1)
+    * [Load Config Files](#load-config-files-1)
     * [Clear System Caches](#clear-system-caches-1)
 
 ## C&#35;
@@ -57,13 +58,26 @@ When `BackupConfigDatabase` executes, PRTG queues the backup request and returns
 
 As requests to perform backups return immediately, it is not possible with PrtgAPI to detect that a backup has fully completed. This can be determined with physical access to the PRTG Core Server however by inspecting the contents of the *Configuration Auto-Backups* folder before and after the method is executed. When the backup successfully completes, a file *PRTG Configuration (Snapshot **yyyy-MM-dd HH-mm-ss**).zip* will be created.
 
+### Load Config Files
+
+PRTG supports installing a number of custom files for customizing your PRTG install, including custom sensor lookups, device icons, report templates and language files. While these file types are typically reloaded whenever the PRTG Core Service is restarted, they can also be restarted while PRTG is running via the `LoadConfigFiles` method.
+
+PRTG separates config files into two types
+* `General` - includes device icons, report templates and language files
+* `Lookups` - include value lookups used for customizing the display of channel values
+
+```c#
+// Reload all custom value lookups on your PRTG Core Server
+client.LoadConfigFiles(ConfigFileType.Lookups);
+```
+
 ### Clear System Caches
 
 PRTG stores several internal caches for optimizing performance, including caches for Geo Map data, Active Directory authentication and Graph Data. If you are experiencing any issues relating to these areas, clearing these caches can potentially help to resolve these issues.
 
 PRTG Cache Data can be cleared with the `ClearSystemCache` method. PRTG separates cache data into two types
-* General - includes Geo Map and Active Directory authentication info
-* Graph Data - includes only graph data info. **NOTE: clearing this cache type will restart PRTG**
+* `General` - includes Geo Map and Active Directory authentication info
+* `GraphData` - includes only graph data info. **NOTE: clearing this cache type will restart PRTG**
 
 ```c#
 // Clear PRTG's Geo Map and Active Directory authentication caches
@@ -162,13 +176,26 @@ When `Backup-PrtgConfig` executes, PRTG queues the backup request and returns a 
 
 As requests to perform backups return immediately, it is not possible with PrtgAPI to detect that a backup has fully completed. This can be determined with physical access to the PRTG Core Server however by inspecting the contents of the *Configuration Auto-Backups* folder before and after the method is executed. When the backup successfully completes, a file *PRTG Configuration (Snapshot **yyyy-MM-dd HH-mm-ss**).zip* will be created.
 
+### Load Config Files
+
+PRTG supports installing a number of custom files for customizing your PRTG install, including custom sensor lookups, device icons, report templates and language files. While these file types are typically reloaded whenever the PRTG Core Service is restarted, they can also be restarted while PRTG is running via the `Load-PrtgConfigFile` cmdlet.
+
+PRTG separates config files into two types
+* `General` - includes device icons, report templates and language files
+* `Lookups` - include value lookups used for customizing the display of channel values
+
+```powershell
+# Reload all custom value lookups on your PRTG Core Server
+Load-PrtgConfigFile Lookups
+```
+
 ### Clear System Caches
 
 PRTG stores several internal caches for optimizing performance, including caches for Geo Map data, Active Directory authentication and Graph Data. If you are experiencing any issues relating to these areas, clearing these caches can potentially help to resolve these issues.
 
 PRTG Cache Data can be cleared with the `Clear-PrtgCache` cmdlet. PRTG separates cache data into two types
 * General - includes Geo Map and Active Directory authentication info
-* Graph Data - includes only graph data info. **NOTE: clearing this cache type will restart PRTG**
+* `GraphData` - includes only graph data info. **NOTE: clearing this cache type will restart PRTG**
 
 ```powershell
 # Clear PRTG's Geo Map and Active Directory authentication caches
