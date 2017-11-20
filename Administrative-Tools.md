@@ -4,9 +4,14 @@ PrtgAPI supports executing a number of administrative operations pertaining to t
 * [C#](#c)
     * [Restart Core Service](#restart-core-service)
     * [Restart Probe Service](#restart-probe-service)
+    * [Backup Config Database](#backup-config-database)
+    * [Load Config Files](#load-config-files)
+    * [Clear System Caches](#clear-system-caches)
 * [PowerShell](#powershell)
     * [Restart Core Service](#restart-core-service-1)
     * [Restart Probe Service](#restart-probe-service-1)
+    * [Backup Config Database](#backup-config-database-1)
+    * [Clear System Caches](#clear-system-caches-1)
 
 ## C&#35;
 
@@ -37,6 +42,33 @@ client.RestartProbe(3005);
 // connected to PRTG
 client.RestartProbe(null);
 ```
+
+### Backup Config Database
+
+PRTG periodically creates backups of the PRTG Configuration Database (*PRTG Configuration.dat*) under the *Configuration Auto-Backups* folder (default path: *C:\programdata\Paessler\PRTG Network Monitor\Configuration Auto-Backups*). A configuration backup can be manually generated with the `BackupConfigDatabase` method.
+
+```c#
+client.BackupConfigDatabase();
+```
+
+When `BackupConfigDatabase` executes, PRTG queues the backup request and returns a response immediately. When the backup request begins executing, PRTG will first write the current running configuration to disk and then backup the config to the *Configuration Auto-Backups* folder. Depending on the size of your PRTG installation, this may take several seconds to complete.
+
+As requests to perform backups return immediately, it is not possible with PrtgAPI to detect that a backup has fully completed. This can be determined with physical access to the PRTG Core Server however by inspecting the contents of the *Configuration Auto-Backups* folder before and after the method is executed. When the backup successfully completes, a file *PRTG Configuration (Snapshot **yyyy-MM-dd HH-mm-ss**).zip* will be created.
+
+### Clear System Caches
+
+PRTG stores several internal caches for optimizing performance, including caches for Geo Map data, Active Directory authentication and Graph Data. If you are experiencing any issues relating to these areas, clearing these caches can potentially help to resolve these issues.
+
+PRTG Cache Data can be cleared with the `ClearSystemCache` method. PRTG separates cache data into two types
+* General - includes Geo Map and Active Directory authentication info
+* Graph Data - includes only graph data info. **NOTE: clearing this cache type will restart PRTG**
+
+```c#
+// Clear PRTG's Geo Map and Active Directory authentication caches
+client.ClearSystemCache(SystemCacheType.General);
+```
+
+While `General` cache data can be cleared without issue, attempting to clear `GraphData` will cause the PRTG Core Service to completely restart. As such, great care should be used when specifying the cache type to clear.
 
 ## PowerShell
 
@@ -113,3 +145,39 @@ The timeout duration can also be adjusted by specifying a custom value to the `-
 # it 10 minutes to restart before throwing an exception
 Get-Probe -Id 2004 | Restart-Probe -Timeout 600
 ```
+
+### Backup Config Database
+
+PRTG periodically creates backups of the PRTG Configuration Database (*PRTG Configuration.dat*) under the *Configuration Auto-Backups* folder (default path: *C:\programdata\Paessler\PRTG Network Monitor\Configuration Auto-Backups*). A configuration backup can be manually generated with the `Backup-PrtgConfig` cmdlet.
+
+```powershell
+Backup-PrtgConfig
+```
+
+When `Backup-PrtgConfig` executes, PRTG queues the backup request and returns a response immediately. When the backup request begins executing, PRTG will first write the current running configuration to disk and then backup the config to the *Configuration Auto-Backups* folder. Depending on the size of your PRTG installation, this may take several seconds to complete.
+
+As requests to perform backups return immediately, it is not possible with PrtgAPI to detect that a backup has fully completed. This can be determined with physical access to the PRTG Core Server however by inspecting the contents of the *Configuration Auto-Backups* folder before and after the method is executed. When the backup successfully completes, a file *PRTG Configuration (Snapshot **yyyy-MM-dd HH-mm-ss**).zip* will be created.
+
+### Clear System Caches
+
+PRTG stores several internal caches for optimizing performance, including caches for Geo Map data, Active Directory authentication and Graph Data. If you are experiencing any issues relating to these areas, clearing these caches can potentially help to resolve these issues.
+
+PRTG Cache Data can be cleared with the `Clear-PrtgCache` cmdlet. PRTG separates cache data into two types
+* General - includes Geo Map and Active Directory authentication info
+* Graph Data - includes only graph data info. **NOTE: clearing this cache type will restart PRTG**
+
+```c#
+# Clear PRTG's Geo Map and Active Directory authentication caches
+Clear-PrtgCache
+```
+
+While `General` cache data can be cleared without issue, clearing `GraphData` will cause the PRTG Core Service to completely restart. As such, if you attempt to clear Graph Data, `Clear-PrtgCache` will display a prompt to confirm you wish to proceed. If you wish to bypass this prompt, the `-Force` parameter can be specified.
+
+```powershell
+# Clear PRTG's Graph Data cache without displaying a confirmation prompt
+# that this will cause the PRTG Core Service to restart
+Clear-PrtgCache GraphData -Force
+```
+
+## See Also
+* [[Probes]]
