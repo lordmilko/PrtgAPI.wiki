@@ -1,7 +1,7 @@
 ## Welcome to PrtgAPI!
 The PrtgAPI project provides a .NET library exposing C# and PowerShell interfaces for
 
-* Serializion of requests send to PRTG Servers
+* Serializion of requests sent to PRTG Servers, and
 * Deserializion of responses received from PRTG Servers
 
 ```powershell
