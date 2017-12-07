@@ -1,3 +1,10 @@
+### Contents
+* [C#](#c)
+    * [PRTG System Status](#prtg-system-status)
+* [PowerShell](#powershell)
+    * [Open PRTG Objects](#open-prtg-objects)
+    * [PRTG System Status](#prtg-system-status-1)
+
 ## C#
 
 ### PRTG System Status
