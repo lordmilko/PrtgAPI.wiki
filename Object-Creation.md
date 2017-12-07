@@ -371,7 +371,7 @@ $newSensors = Get-Sensor -Tags wmicpu* | Clone-Sensor 1001 "CPU"
 ```powershell
 # Clone all WMI CPU Load sensors to under the device with ID 1001, naming each
 # sensor "CPU (<deviceName>)"
-$newSensors = Get-Sensors -Tags wmicpu* | foreach {
+$newSensors = Get-Sensor -Tags wmicpu* | foreach {
     $_ | Clone-Sensor 1001 "CPU ($($_.Device))"
 }
 ```
