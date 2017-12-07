@@ -1,3 +1,17 @@
+### Contents
+* [Overview](#overview)
+* [C#](#c)
+    * [Retrieving Properties](#retrieving-properties)
+    * [Modifying Properties](#modifying-properties)
+    * [Wrapper Types](#wrapper-types)
+    * [Unsupported Properties](#unsupported-properties)
+* [PowerShell](#powershell)
+    * [Retrieving Properties](#retrieving-properties-1)
+    * [Modifying Properties](#modifying-properties-1)
+    * [Unsupported Properties](#unsupported-properties-1)
+
+## Overview
+
 PrtgAPI enables retrieving and modifying the properties and settings of sensors, devices, groups, probes and channels in a type safe, reliable manner. PrtgAPI is capable of retrieving all properties of an object and displaying them all at once. For properties not currently supported by PrtgAPI, these properties can still be interacted with via their raw property names.
 
 ## C&#35;
