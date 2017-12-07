@@ -1,3 +1,7 @@
+### Contents
+* [C#](#c)
+* [PowerShell](#powershell)
+
 ## C&#35;
 
 Channels can be retrieved for a specific sensor via the `GetChannels` method.
