@@ -1,5 +1,10 @@
 ### Contents
 * [Create Sensor Factory Definitions](#create-sensor-factory-definitions)
+    * [Basic Usage](#basic-usage)
+    * [Custom Expressions](#custom-expressions)
+    * [Aggregation](#aggregation)
+    * [Finalizers](#finalizers)
+    * [Examples](#examples)
 * [Get Sensor Factory Sources](#get-sensor-factory-sources)
 
 ## Create Sensor Factory Definitions
