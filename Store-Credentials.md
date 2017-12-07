@@ -1,3 +1,13 @@
+### Contents
+* [Overview](#overview)
+* [Installation](#installation)
+* [Connection](#connection)
+* [Modification](#modification)
+* [Uninstallation](#uninstallation)
+* [Enumeration](#enumeration)
+
+## Overview
+
 To facilitate connecting to and switching between PRTG Servers within PowerShell, PrtgAPI can store your connection details in your PowerShell profile and use them to automatically connect to your PRTG Server.
 
 PrtgAPI stores your server address and username in plain text, however encrypts your passhash `SecureString`, preventing the value from being decrypted outside of the user account and computer under which it was created.
