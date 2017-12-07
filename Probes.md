@@ -1,3 +1,7 @@
+### Contents
+* [C#](#c)
+* [PowerShell](#powershell)
+
 ## C&#35;
 
 Probes can be retrieved from a PRTG Server via the `GetProbes` method
