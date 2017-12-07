@@ -1,3 +1,7 @@
+### Contents
+* [C#](#c)
+* [PowerShell](#powershell)
+
 ## C&#35;
 
 Devices can be retrieved from a PRTG Server via the `GetDevices` method
