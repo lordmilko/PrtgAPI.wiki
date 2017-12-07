@@ -322,7 +322,7 @@ Parameters that are required by the sensor (such as the `ExeName` of an EXE/Scri
 
 Sensor parameter types that are not yet supported by PrtgAPI can still be added to PRTG via the `-RawParameters` parameter of `New-SensorParameters`. When defining sensor parameters for a new sensor type, the first thing you must know is the parameters required to create the sensor. For information on how to determine this, please see the introduction of the [C# section](#unsupported) for creating unsupported sensor parameters.
 
-Once you have determined the parameters required to create the specified sensor type, simply define a dictionary mapping each parameter name to its corresponding value.
+Once you have determined the parameters required to create the specified sensor type, simply define a hashtable mapping each parameter name to its corresponding value.
 
 ```powershell
 $table = @{
