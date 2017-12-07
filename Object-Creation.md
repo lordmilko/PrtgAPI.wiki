@@ -55,13 +55,13 @@ var parameters = new ExeXmlSensorParameters("super important.ps1", "Super Import
 client.AddSensor(2001, parameters);
 ```
 
-Parameters that are required by a sensor (such as the ExeName of an EXE/Script Advanced sensor) are validated by `AddSensor` when the sensor is added. If a required field is missing a value, PrtgAPI will throw an `InvalidOperationException` specifying the property that was missing a value.
+Parameters that are required by a sensor (such as the ExeName of an EXE/Script Advanced sensor) are validated by `AddSensor` when the sensor is added. If a required field is missing a value, PrtgAPI will throw an `InvalidOperationException` specifying the property whose value was invalid.
 
 ---
 
 #### Unsupported
 
-Parameters that are not yet supported by PrtgAPI can still be added to PRTG via the `RawSensorParameters` type. `RawSensorParameters` provides a large level of versatility, ranging from flinging together a collection of parameters for creating a sensor in a fairly specific way to defining whole new sensor parameter types specific to your desired sensor.
+Sensor parameter types that are not yet supported by PrtgAPI can still be added to PRTG via the `RawSensorParameters` type. `RawSensorParameters` provides a large level of versatility, ranging from flinging together a collection of parameters for creating a sensor in a fairly specific way to defining whole new sensor parameter types specific to your desired sensor.
 
 When defining sensor parameters for a new sensor type, the first thing you must know is the parameters required to create the sensor. This can be determined by tracing your computer with [Fiddler](https://www.telerik.com/fiddler), adding the specified sensor via the PRTG UI and inspecting the parameters under *TextView* of the URL `addsensors5.htm`. For example, when an EXE/Script Advanced sensor is added, the sensor parameters are as follows:
 
@@ -98,6 +98,8 @@ Spaces are encoded as plus signs (+), whereas other symbols are encoded as `%__`
 | sensortype                | exexml                       | Sensor Type                          |
 
 Not all parameters necessarily need to be included in your sensor parameters. `id` never needs to be defined, as this is determined via the `deviceId` passed to the `AddSensor` method. Other parameters such as `name_` and `inherittriggers` are also unnecessary, being defined under the `NewSensorParameters` type. You may also find that certain parameters are also unnecessary (`parenttags_`) or even redundant (multiple `intervalgroup` instances). Based on how sophisticated you wish to make your custom parameter wrappers, it is up to you to determine that specifying the value of a parameter actually has the desired effect.
+
+It is also worth noting that while it is good practice to specify all values required by a sensor, it is not absolutely required. For any fields not required to create the sensor, PRTG will assign these their default values; as such, while fields like the name, sensor type and EXE file of an EXE/Script Advanced sensor must be specified, the timeout and Windows Authentication mode can probably be ignored if you don't care about them.
 
 #### Quick And Dirty
 
@@ -273,9 +275,82 @@ Depending on the size of your PRTG installation, auto-discovery operations can c
 
 ### Sensor Creation
 
+PrtgAPI is capable of creating brand new instances of all sensor types supported by PRTG. Due to the sheer number of available sensor types however, PrtgAPI only includes native support for a limited subset of this range. For all other sensor types, PrtgAPI defines an interface that allows custom sensor parameters to be created.
+
+---
+
 #### Supported
 
+In order to add a sensor you must first create a `NewSensorParameters` object of the sensor type you wish to add.
+
+Sensor parameters can be created with the `New-SensorParameters` cmdlet.
+
+*Currently, PrtgAPI only natively supports creating EXE/Script Advanced sensors*
+
+```powershell
+# Create a new set of parameters for creating a new EXE/Script Advanced sensor
+$params = New-SensorParameters ExeXml "Awesome Sensor"
+```
+
+When creating sensor parameters, at a minimum the sensor type must be specified. If a `-Name` is not specified, the parameters will use the default name PRTG would use for the specified sensor type.
+
+For sensor types that contain mandatory parameters (such as `ExeName` for EXE/Script Advanced sensors) these can be specified via the `-Value` parameter.
+
+```powershell
+# Create a new set of sensor parameters, specifying the script name as a cmdlet parameter
+$params = New-SensorParameters ExeXml "Awesome Sensor" "testScript.ps1"
+
+# Create a new set of sensor parameters, specifying the script name at a later point in time
+$params = New-SensorParameters ExeXml "Awesome Sensor"
+$params.ExeName = "testScript.ps1"
+```
+
+Once a set of sensor parameters have been constructed, sensors can be added to one or more objects via the `Add-Sensor` cmdlet.
+
+```powershell
+# Add a new EXE/Script Advanced sensor to the device with ID 1001
+$params = New-SensorParameters ExeXml "Test" "test.ps1"
+
+Get-Device -Id 1001 | Add-Sensor $params
+```
+
+Parameters that are required by the sensor (such as the `ExeName` of an EXE/Script Advanced sensor) are validated by `Add-Sensor` when the sensor is added. If a required field is missing a value, PrtgAPI will throw an `InvalidOperationException` specifying the property whose value was invalid.
+
+---
+
 #### Unsupported
+
+Sensor parameter types that are not yet supported by PrtgAPI can still be added to PRTG via the `-RawParameters` parameter of `New-SensorParameters`. When defining sensor parameters for a new sensor type, the first thing you must know is the parameters required to create the sensor. For information on how to determine this, please see the introduction of the [C# section](#unsupported) for creating unsupported sensor parameters.
+
+Once you have determined the parameters required to create the specified sensor type, simply define a dictionary mapping each parameter name to its corresponding value.
+
+```powershell
+$table = @{
+    "name_" = "my raw sensor"
+    "tags_" = "xmlexesensor"
+    "priority_" = 4
+    "exefile_" = "test.ps1|test.ps1||"
+    "exeparams_" = "arg1 arg2 arg3"
+    "environment_" = 1
+    "usewindowsauthentication_" = 1
+    "mutexname_" = "testMutex"
+    "timeout_" = 70
+    "writeresult_" = 1
+    "intervalgroup" = 0
+    "interval_" = "30|30 seconds"
+    "errorintervalsdown_" = 2
+    "sensortype" = "exexml"
+    "inherittriggers_" = 0
+}
+
+$params = New-SensorParameters $table
+
+Get-Device -Id 1001 | Add-Sensor $params
+```
+
+When constructing unsupported sensor parameters, PrtgAPI will validate that at a minimum the `name_` and `sensortype` parameters have been specified. If either of these is not specified, PrtgAPI will throw an `InvalidOperationException` specifying the value that was missing.
+
+In practice, it is only necessary to specify values that absolutely require values (such as the name, sensor type and EXE file). If any optional fields are not specified, PRTG will assign these their default values.
 
 ### Cloning
 
