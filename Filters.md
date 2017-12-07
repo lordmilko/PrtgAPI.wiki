@@ -1,3 +1,10 @@
+### Contents
+* [Overview](#overview)
+* [C#](#c)
+* [PowerShell](#powershell)
+
+## Overview
+
 When requesting data from PRTG, often you wish to limit your results to items that match one or more *search filters*. PrtgAPI represents these filters using the `SearchFilter` object.
 
 A SearchFilter consists of three components
