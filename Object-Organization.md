@@ -16,16 +16,11 @@
 
 ### Renaming
 
-Sensors, Devices and Groups can be renamed with the `RenameObject` method.
+Sensors, Devices, Groups and Probes can be renamed with the `RenameObject` method.
 
 ```c#
 //Rename the object with ID 1001 to "New Device"
 client.RenameObject(1001, "New Device");
-```
-`RenameObject` is not capable of renaming probe names, as renaming a probe also causes the name to be changed within the PRTG Administration interface on the probe server. To rename a probe, the `SetObjectProperty` method can be used instead.
-
-```c#
-client.SetObjectProperty(1001, ObjectProperty.Name, "New Device");
 ```
 
 ###
