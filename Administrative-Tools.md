@@ -18,8 +18,6 @@ PrtgAPI supports executing a number of administrative operations pertaining to t
 
 ### Restart Core Service
 
-***Note: As of PrtgAPI 0.7.4 `RestartCore` has been disabled due to PRTG leaving sensors in an unknown state after PRTG has reinitialized. As such, care should be taken when using this method***
-
 PrtgAPI is capable of restarting the PRTG Core Service and PRTG Probe Services of any server connected to a PRTG installation.
 
 The PRTG Core Service can be restarted with the `RestartCore` method.
@@ -91,8 +89,6 @@ While `General` cache data can be cleared without issue, attempting to clear `Gr
 ## PowerShell
 
 ### Restart Core Service
-
-***Note: As of PrtgAPI 0.7.4 `Restart-PrtgCore` has been disabled due to PRTG leaving sensors in an unknown state after PRTG has reinitialized. As such, care should be taken when using this cmdlet***
 
 PrtgAPI is capable of restarting the PRTG Core Service and PRTG Probe Services of any server connected to a PRTG installation.
 
