@@ -81,7 +81,7 @@ For scenarios in which you may wish to change the the formula used by each chann
 # Create a sensor factory displaying the amount of "used" memory
 # by inverting the "Percent Available Memory" channel (ID: 0)
 C:\> $sensors = Get-Sensor -Tags wmimemorysensor
-C:\> $sensors | New-SensorFactoryDefinition { $_.Device } -Expression { 100 - $expr } 0
+C:\> $sensors | New-SensorFactoryDefinition { $_.Device } -Expression { "100 - $expr" } 0
 
 #1:dc1
 100 - channel(1001,0)
