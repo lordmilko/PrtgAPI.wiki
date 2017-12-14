@@ -120,7 +120,7 @@ max(channel(1001,0),max(channel(2001,0),max(channel(1010,0),channel(1100,0))))
 
 When specifying an aggregator, `New-SensorFactoryDefinition` defines three automatic variables that can be accessed inside of your script block
 * `$_` - the current sensor in the pipeline
-* `$expr` - the default channel definition/expression
+* `$expr` - the default channel definition/expression of the current sensor
 * `$acc` - the accumulator, containing the entire channel definition so far.
 
 When operating in aggregation mode, PrtgAPI will only create a single channel definition for all sensors piped into the cmdlet. To create an aggregation definition as well as definitions for each individual sensor, you can re-run `New-SensorFactoryDefinition` specifying the `StartIndex` parameter
