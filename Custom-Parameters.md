@@ -6,8 +6,6 @@
         * [Well Typed](#well-typed)
 * [PowerShell](#powershell)
     * [Sensor Parameters](#sensor-parameters-1)
-        * [Quick And Dirty](#quick-and-dirty-1)
-        * [Well Typed](#well-typed-1)
 
 ## Overview
 
