@@ -55,6 +55,8 @@ client.AddSensor(2001, parameters);
 
 Parameters that are required by a sensor (such as the ExeFile of an EXE/Script Advanced sensor) are validated by `AddSensor` when the sensor is added. If a required field is missing a value, PrtgAPI will throw an `InvalidOperationException` specifying the property whose value was invalid.
 
+Note that PRTG does not return any information as to the newly created sensor. As such, you will manually need to retrieve the new sensor yourself, based on its name and where you created it.
+
 For information on creating custom sensor parameter objects for creating sensor types not currently supported by PrtgAPI, see [[Custom Parameters]].
 
 ### Sensor Targets
@@ -104,6 +106,8 @@ client.AddDevice(3001, parameters);
 ```
 While the PRTG UI allows specifying a vast array of properties on a device at the time of creation, for maintainability purposes PrtgAPI only supports the most critical properties pertinent to device objects. If you wish to modify any other properties of the device, this can be done so after the device is created via the [SetObjectProperty](https://github.com/lordmilko/PrtgAPI/wiki/Property-Manipulation#modifying-properties) method.
 
+Note that PRTG does not return any information as to the newly created device. As such, you will manually need to retrieve the new device yourself, based on its name and where you created it.
+
 ### Group Creation
 
 ***From PrtgAPI 0.7.4***
@@ -119,7 +123,9 @@ var parameters = new NewGroupParameters("Servers");
 client.AddGroup(3003, parameters);
 ```
 
-While the PRTG UI allows specifying a vast array of properties on a device at the time of creation, for maintainability purposes PrtgAPI only supports the most critical properties pertinent to group objects. If you wish to modify any other properties of the group, this can be done so after the groupis created via the [SetObjectProperty](https://github.com/lordmilko/PrtgAPI/wiki/Property-Manipulation#modifying-properties) method.
+While the PRTG UI allows specifying a vast array of properties on a device at the time of creation, for maintainability purposes PrtgAPI only supports the most critical properties pertinent to group objects. If you wish to modify any other properties of the group, this can be done so after the group is created via the [SetObjectProperty](https://github.com/lordmilko/PrtgAPI/wiki/Property-Manipulation#modifying-properties) method.
+
+Note that PRTG does not return any information as to the newly created group. As such, you will manually need to retrieve the new group yourself, based on its name and where you created it.
 
 ### Cloning
 
