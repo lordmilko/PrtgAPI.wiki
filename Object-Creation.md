@@ -1,16 +1,18 @@
 ### Contents
 * [C#](#c)
     * [Sensor Creation](#sensor-creation)
-        * [Supported](#supported)
-        * [Unsupported](#unsupported)
+        * [Supported](#sensor-creation-supported)
+        * [Sensor Targets](#sensor-targets)
+        * [Unsupported](#sensor-creation-unsupported)
              * [Quick And Dirty](#quick-and-dirty)
              * [Well Typed](#well-typed)
     * [Cloning](#cloning)
     * [Auto-Discovery](#auto-discovery)
 * [PowerShell](#powershell)
     * [Sensor Creation](#sensor-creation-1)
-        * [Supported](#supported-1)
-        * [Unsupported](#unsupported-1)
+        * [Supported](#sensor-creation-supported-1)
+        * [Sensor Targets](#sensor-targets-1)
+        * [Unsupported](#sensor-creation-unsupported-1)
     * [Cloning](#cloning-1)
     * [Auto-Discovery](#auto-discovery-1)
 
@@ -20,20 +22,20 @@
 
 PrtgAPI is capable of creating brand new instances of all sensor types supported by PRTG. Due to the sheer number of available sensor types however, PrtgAPI only includes native support for a limited subset of this range. For all other sensor types, PrtgAPI defines an interface that allows custom sensor parameters to be created.
 
----
-
-#### Supported
+### Sensor Creation: Supported
 
 In order to add a sensor you must first create a `NewSensorParameters` object of the sensor type you wish to add.
 
-*Currently, PrtgAPI only natively supports creating EXE/Script Advanced sensors*
+PrtgAPI supports the creation of the following sensor types:
+* EXE/Script Advanced
+* WMI Service ***(from PrtgAPI 0.7.4)***
 
 ```c#
 //Create a set of sensor parameters for creating an EXE/Script Advanced sensor
 var parameters = new ExeXmlSensorParameters("testScript.ps1");
 ```
 
-All properties of a sensor parameters can object can be specified in the object's constructor. Any values that are not specified will be instantiated with their default values (shown via IntelliSense).
+All properties of a sensor parameters can object can be specified in the object's constructor. Any values that are not specified will be instantiated with their default values (shown via IntelliSense). PrtgAPI is capable of querying PRTG for certain sensor types for a list of all supported *sensor targets* that can be used with that sensor (such as a list of EXE/Script files present on a device's probe, or a list of WMI Services that are installed on a device). For more information, see [Sensor Targets](#sensor-targets) below.
 
 In order to add a sensor, call the `AddSensor` method with the ID of the device the sensor will apply to, as well as the parameters that define the sensor to create.
 
@@ -55,11 +57,35 @@ var parameters = new ExeXmlSensorParameters("super important.ps1", "Super Import
 client.AddSensor(2001, parameters);
 ```
 
-Parameters that are required by a sensor (such as the ExeName of an EXE/Script Advanced sensor) are validated by `AddSensor` when the sensor is added. If a required field is missing a value, PrtgAPI will throw an `InvalidOperationException` specifying the property whose value was invalid.
+Parameters that are required by a sensor (such as the ExeFile of an EXE/Script Advanced sensor) are validated by `AddSensor` when the sensor is added. If a required field is missing a value, PrtgAPI will throw an `InvalidOperationException` specifying the property whose value was invalid.
 
----
+### Sensor Targets
 
-#### Unsupported
+***From PrtgAPI 0.7.4***
+
+Many sensors within PRTG can apply to dynamic resources, based on the capabilities of a PRTG Probe or target device. PrtgAPI is capable of enumerating certain sensor targets, to assist in the creation of object parameters for creating new sensors.
+
+| Method         | Sensor Type | Description                                     |
+| -------------- | ----------- | ----------------------------------------------- |
+| GetExeXmlFiles | ExeXml      | Retrieve EXE/Script files from a device's probe |
+| GetWmiServices | WmiService  | Retrieve WMI Services installed on a device     |
+
+```c#
+//Create new WMI Service sensors for all services whose name contains "PRTG"
+//on the device with ID 1001
+var deviceId = 1001;
+
+var services = client.GetWmiServices(deviceId).Where(s => s.Name.Contains("PRTG")).ToArray();
+var parameters = new WmiServiceSensorParameters(services);
+
+client.AddSensor(deviceId, parameters);
+```
+
+Objects that are resolved from a device can be utilized for creating sensors on any device. In the event the sensor target is not valid for the specified device, PRTG create the sensor anyway, where it behave as if the target used to exist but has since been deleted, displaying an error on the sensor that the target cannot be found.
+
+For sensor targets whose internal string representation is simple (such as EXE/Script sensors), PrtgAPI supports implicit conversions from strings to these types. For parameter types that support specifying a number of targets in a single request (such as WMI Service sensors), PRTG will fail to fully process the request in the event the request is of an excessive size (generally 60 items or greater). To prevent this from happening, PrtgAPI automatically splits your request into a series of smaller requests, however if you find yourself experiencing issues, this is something to be aware of.
+
+### Sensor Creation: Unsupported
 
 Sensor parameter types that are not yet supported by PrtgAPI can still be added to PRTG via the `RawSensorParameters` type. `RawSensorParameters` provides a large level of versatility, ranging from flinging together a collection of parameters for creating a sensor in a fairly specific way to defining whole new sensor parameter types specific to your desired sensor.
 
@@ -144,14 +170,14 @@ PrtgAPI defines the following methods for safely storing and retrieving values f
 
 Each method typically contains two overloads, allowing the parameter name to be specified via an `ObjectProperty` known to PrtgAPI, or via the raw parameter name (where the property is currently unsupported).
 
-The following example shows a custom parameter type for adding EXE/Script Advanced sensors, demonstrating how `string`, `bool`, `enum` and `array` types can be safely stored and retrieved from the underlying parameter set. A secondary custom class is also defined to encapsulate the logic needed to serialize the `exefile_` parameter value into the form expected by PRTG. The `ExeName` property is also marked with the `RequireValue` attribute, which will cause the `AddSensor` method to throw an exception if it determines the specified property has either been assigned `null` or `string.Empty`.
+The following example shows a custom parameter type for adding EXE/Script Advanced sensors, demonstrating how `string`, `bool`, `enum` and `array` types can be safely stored and retrieved from the underlying parameter set. A secondary custom class is also defined to encapsulate the logic needed to serialize the `exefile_` parameter value into the form expected by PRTG. The `ExeFile` property is also marked with the `RequireValue` attribute, which will cause the `AddSensor` method to throw an exception if it determines the specified property has either been assigned `null` or `string.Empty`.
 
 ```c#
 public class ExeXmlRawSensorParameters : RawSensorParameters
 {
-    public ExeXmlRawSensorParameters(string sensorName, string sensorType, string exeName) : base(sensorName, sensorType)
+    public ExeXmlRawSensorParameters(string sensorName, string sensorType, string exeFile) : base(sensorName, sensorType)
     {
-        ExeName = exeName;
+        ExeFile = exeFile;
 
         Tags = new[] {"xmlexesensor"};
         Priority = Priority.Three;
@@ -173,7 +199,7 @@ public class ExeXmlRawSensorParameters : RawSensorParameters
     }
 
     [RequireValue(true)]
-    public string ExeName
+    public string ExeFile
     {
         get { return ((ScriptName)GetCustomParameterInternal("exefile_")).Name; }
         set { SetCustomParameterInternal("exefile_", new ScriptName(value)); }
@@ -277,24 +303,24 @@ Depending on the size of your PRTG installation, auto-discovery operations can c
 
 PrtgAPI is capable of creating brand new instances of all sensor types supported by PRTG. Due to the sheer number of available sensor types however, PrtgAPI only includes native support for a limited subset of this range. For all other sensor types, PrtgAPI defines an interface that allows custom sensor parameters to be created.
 
----
-
-#### Supported
+### Sensor Creation: Supported
 
 In order to add a sensor you must first create a `NewSensorParameters` object of the sensor type you wish to add.
 
 Sensor parameters can be created with the `New-SensorParameters` cmdlet.
 
-*Currently, PrtgAPI only natively supports creating EXE/Script Advanced sensors*
+PrtgAPI supports the creation of the following sensor types:
+* EXE/Script Advanced
+* WMI Service ***(from PrtgAPI 0.7.4)***
 
 ```powershell
 # Create a new set of parameters for creating a new EXE/Script Advanced sensor
 $params = New-SensorParameters ExeXml "Awesome Sensor"
 ```
 
-When creating sensor parameters, at a minimum the sensor type must be specified. If a `-Name` is not specified, the parameters will use the default name PRTG would use for the specified sensor type.
+When creating sensor parameters, at a minimum the sensor type must be specified. `New-SensorParameters` supports specifying two values (`-First` and `-Second`) for populating the most critical fields of the sensor (typically its *name* and *target*). If a name is required and `-First` is not specified, the parameters will use the default name PRTG would use for the specified sensor type.
 
-For sensor types that contain mandatory parameters (such as `ExeName` for EXE/Script Advanced sensors) these can be specified via the `-Value` parameter.
+For more information on how `-First` and `-Second` are used for each sensor type, see `Get-Help about_SensorParameters`
 
 ```powershell
 # Create a new set of sensor parameters, specifying the script name as a cmdlet parameter
@@ -302,8 +328,10 @@ $params = New-SensorParameters ExeXml "Awesome Sensor" "testScript.ps1"
 
 # Create a new set of sensor parameters, specifying the script name at a later point in time
 $params = New-SensorParameters ExeXml "Awesome Sensor"
-$params.ExeName = "testScript.ps1"
+$params.ExeFile = "testScript.ps1"
 ```
+
+PrtgAPI is capable of querying PRTG for certain sensor types for a list of all supported *sensor targets* that can be used with that sensor (such as a list of EXE/Script files present on a device's probe, or a list of WMI Services that are installed on a device). For more information, see [Sensor Targets](#sensor-targets-1) below.
 
 Once a set of sensor parameters have been constructed, sensors can be added to one or more objects via the `Add-Sensor` cmdlet.
 
@@ -314,11 +342,84 @@ $params = New-SensorParameters ExeXml "Test" "test.ps1"
 Get-Device -Id 1001 | Add-Sensor $params
 ```
 
-Parameters that are required by the sensor (such as the `ExeName` of an EXE/Script Advanced sensor) are validated by `Add-Sensor` when the sensor is added. If a required field is missing a value, PrtgAPI will throw an `InvalidOperationException` specifying the property whose value was invalid.
+Parameters that are required by the sensor (such as the `ExeFile` of an EXE/Script Advanced sensor) are validated by `Add-Sensor` when the sensor is added. If a required field is missing a value, PrtgAPI will throw an InvalidOperationException` specifying the property whose value was invalid.
 
----
 
-#### Unsupported
+### Sensor Targets
+
+
+***From PrtgAPI 0.7.4***
+
+Many sensors within PRTG can apply to dynamic resources, based on the capabilities of a PRTG Probe or target device. PrtgAPI is capable of enumerating certain sensor targets via the `Get-SensorTarget` cmdlet to assist in the creation of object parameters for creating new sensors.
+
+```powershell
+# List all EXE/Script files that can be used for creating EXE/Script Advanced sensors
+# on the device with ID 2002
+C:\> Get-Device -Id 2002 | Get-SensorTarget ExeXml
+
+Name                       Type
+----                       ---
+Get-VeeamBackupStatus.ps1  Script
+PagerDutyAlertCount.exe    Application
+...
+```
+
+These parameters can then be filtered and passed to `New-SensorParameters`
+
+```powershell
+C:\> $files = Get-Device -Id 2002 | Get-SensorTarget ExeXml
+C:\> $veeamFile = $files|where name -like "*veeam*"
+C:\> $params = New-SensorParameters "Servers" $veeamFile
+C:\> $params.ExeParameters = "veeam-1 Servers"
+```
+
+`Get-SensorTarget` is also capable of filtering by the name of the sensor target by specifying a wildcard pattern for the `-Name` parameter.
+
+```powershell
+C:\> Get-Device -Id 2002 | Get-SensorTarget *veeam*
+
+Name                       Type
+----                       ---
+Get-VeeamBackupStatus.ps1  Script
+```
+
+For added convenience, `Get-SensorTarget` can automatically create a set of sensor parameters for you by specifying the `-Parameters` parameter (alias: `-Params`)
+
+```powershell
+C:\> Get-Device -Id 2002 | Get-SensorTarget *veeam* -Params
+
+ExeFile                    : Get-VeeamBackupStatus.ps1
+ExeParameters              :
+SetExeEnvironmentVariables : False
+UseWindowsAuthentication   : False
+Mutex                      :
+Name                       : XML Custom EXE/Script Sensor
+...
+```
+
+When specifying `-Params`, if the sensor type supports specifying a name, the default sensor name will be used. You will most likely want to change this on the parameters object before attempting to add the sensor.
+
+Objects that are resolved from a device can be utilized for creating sensors on any device. In the event the sensor target is not valid for the specified device, PRTG create the sensor anyway, where it behave as if the target used to exist but has since been deleted, displaying an error on the sensor that the target cannot be found.
+
+For sensor targets whose internal string representation is simple (such as EXE/Script sensors), PrtgAPI supports implicit conversions from strings to these types.
+
+```powershell
+# Create an ExeFileTarget using the custom string "test.ps1"
+C:\> $params.ExeFile = "test.ps1"
+```
+
+For parameter types that support specifying a number of targets in a single request (such as WMI Service sensors), PRTG will fail to fully process the request in the event the request is of an excessive size (generally 60 items or greater). To prevent this from happening, PrtgAPI automatically splits your request into a series of smaller requests, however if you find yourself experiencing issues, this is something to be aware of.
+
+```powershell
+# Create a sensor for every WMI Service on the device with ID 2002. If the device
+# has 200 services, PrtgAPI will split this up into batches of 30 to ensure each request succeeds.
+
+C:\> $device = Get-Device -Id 2002
+C:\> $params = $device | Get-SensorTarget WmiService -Params
+C:\> $device | Add-Sensor $params
+```
+
+### Sensor Creation: Unsupported
 
 Sensor parameter types that are not yet supported by PrtgAPI can still be added to PRTG via the `-RawParameters` parameter of `New-SensorParameters`. When defining sensor parameters for a new sensor type, the first thing you must know is the parameters required to create the sensor. For information on how to determine this, please see the introduction of the [C# section](#unsupported) for creating unsupported sensor parameters.
 
