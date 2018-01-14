@@ -1,11 +1,16 @@
 ### Contents
 * [C#](#c)
     * [Sensor Creation](#sensor-creation)
-    * [Sensor Targets](#sensor-targets)
+        * [Sensor Targets](#sensor-targets)
+    * [Device Creation](#device-creation)
+    * [Group Creation](#group-creation)
     * [Cloning](#cloning)
     * [Auto-Discovery](#auto-discovery)
 * [PowerShell](#powershell)
     * [Sensor Creation](#sensor-creation-1)
+        * [Sensor Targets](#sensor-targets-1)
+    * [Device Creation](#device-creation-1)
+    * [Group Creation](#group-creation-1)
     * [Cloning](#cloning-1)
     * [Auto-Discovery](#auto-discovery-1)
 
@@ -77,6 +82,44 @@ client.AddSensor(deviceId, parameters);
 Objects that are resolved from a device can be utilized for creating sensors on any device. In the event the sensor target is not valid for the specified device, PRTG create the sensor anyway, where it behave as if the target used to exist but has since been deleted, displaying an error on the sensor that the target cannot be found.
 
 For sensor targets whose internal string representation is simple (such as EXE/Script sensors), PrtgAPI supports implicit conversions from strings to these types. For parameter types that support specifying a number of targets in a single request (such as WMI Service sensors), PRTG will fail to fully process the request in the event the request is of an excessive size (generally 60 items or greater). To prevent this from happening, PrtgAPI automatically splits your request into a series of smaller requests, however if you find yourself experiencing issues, this is something to be aware of.
+
+### Device Creation
+
+***From PrtgAPI 0.7.4***
+
+A brand new device can be created under an existing group or probe via the `AddDevice` method.
+
+In order to create a new device, a set of `NewDeviceParameters` must be created specifying the settings to use on the new device.
+
+```c#
+//Create a new device named "dc-1" under the object with ID 3001 targeting IP Address
+//192.168.0.1 specifying when the device is created it should automatically perform
+//an auto discovery (by default no auto discovery is performed)
+var parameters = new NewDeviceParameters("dc-1", "192.168.0.1")
+{
+    AutoDiscoveryMode = AutoDiscoveryMode.Automatic
+};
+
+client.AddDevice(3001, parameters);
+```
+While the PRTG UI allows specifying a vast array of properties on a device at the time of creation, for maintainability purposes PrtgAPI only supports the most critical properties pertinent to device objects. If you wish to modify any other properties of the device, this can be done so after the device is created via the [SetObjectProperty](https://github.com/lordmilko/PrtgAPI/wiki/Property-Manipulation#modifying-properties) method.
+
+### Group Creation
+
+***From PrtgAPI 0.7.4***
+
+A brand new group can be created under an existing group or probe via the `AddGroup` method.
+
+In order to create a new group, a set of `NewGroupParameters` must be created specifying the settings to use on the new group.
+
+```c#
+//Create a new group named "Servers" under the object with ID 3003
+var parameters = new NewGroupParameters("Servers");
+
+client.AddGroup(3003, parameters);
+```
+
+While the PRTG UI allows specifying a vast array of properties on a device at the time of creation, for maintainability purposes PrtgAPI only supports the most critical properties pertinent to group objects. If you wish to modify any other properties of the group, this can be done so after the groupis created via the [SetObjectProperty](https://github.com/lordmilko/PrtgAPI/wiki/Property-Manipulation#modifying-properties) method.
 
 ### Cloning
 
@@ -181,10 +224,15 @@ Once a set of sensor parameters have been constructed, sensors can be added to o
 
 ```powershell
 # Add a new EXE/Script Advanced sensor to the device with ID 1001
-$params = New-SensorParameters ExeXml "Test" "test.ps1"
+C:\> $params = New-SensorParameters ExeXml "Test" "test.ps1"
+C:\> Get-Device -Id 1001 | Add-Sensor $params
 
-Get-Device -Id 1001 | Add-Sensor $params
+Name               Id      Device      Group           Probe           Status
+----               --      ------      -----           -----           ------
+Test               2010    dc1         Servers         Local Probe     Up
 ```
+
+By default Add-Sensor will attempt to resolve the new sensor created under the parent device. As PRTG does not return the ID of the created object, PrtgAPI performs this by diffing the sensors present under the device before and after the sensor is created. While this is generally very reliable, in the event something or someone else creates another new sensor with the same name under the parent device in the time period between the first and second diff, that object will also be returned in objects returned by `Add-Sensor`. If you do not wish to resolve the created object, this can behavior can be disabled by specifying `-Resolve:$false`.
 
 Parameters that are required by the sensor (such as the `ExeFile` of an EXE/Script Advanced sensor) are validated by `Add-Sensor` when the sensor is added. If a required field is missing a value, PrtgAPI will throw an InvalidOperationException` specifying the property whose value was invalid.
 
@@ -263,6 +311,44 @@ C:\> $params = $device | Get-SensorTarget WmiService -Params
 C:\> $device | Add-Sensor $params
 ```
 
+### Device Creation
+
+A brand new device can be created under an existing group or probe via the `Add-Device` cmdlet.
+
+```powershell
+# Add a new device named "dc-1" with IP Address 192.168.0.1 under the
+# probe named "contoso", performing an auto-discovery when created
+C:\> Get-Probe contoso | Add-Device dc-1 192.168.0.1 -AutoDiscover
+
+Name                Id      Status            Group           Probe
+----                --      ------            -----           -----
+dc-1                2197    Up                Contoso         Contoso
+```
+
+If a `Host` is not specified, `Add-Device` will automatically use the `Name` of the device as the hostname. `Add-Device` does not support creating devices with IPv6 Addresses. If you wish to specify an IPv6 Address, this can be done via `Set-ObjectProperty`
+
+```powershell
+# Create a new device named "dc-1" and change its Host to an IPv6 Address
+Get-Probe contoso | Add-Device dc-1 -AutoDiscover | Set-ObjectProperty Hostv6 "2001:db8:85a3:0:0:8a2e:370:7334"
+```
+
+By default Add-Device will attempt to resolve the new device created under the parent object. As PRTG does not return the ID of the created object, PrtgAPI performs this by diffing the devices present under the parent before and after the device is created. While this is generally very reliable, in the event something or someone else creates another new device with the same name under the parent object in the time period between the first and second diff, that object will also be returned in objects returned by `Add-Device`. If you do not wish to resolve the created object, this can behavior can be disabled by specifying `-Resolve:$false`.
+
+### Group Creation
+
+A brand new device can be created under an existing group or probe via the `Add-Group` cmdlet.
+
+```powershell
+C:\> Get-Probe contoso | Add-Group Servers
+
+Name                Id      Status      Probe          Devices    Up        Down  Down   Warning  Paused
+                                                                  Sensors         (Ack)
+----                --      ------      -----          -------    --------  ----  -----  -------  ------
+Servers             2070    Up          Contoso        0          0         0     0      0        0
+```
+
+By default Add-Group will attempt to resolve the new group created under the parent object. As PRTG does not return the ID of the created object, PrtgAPI performs this by diffing the groups present under the parent before and after the group is created. While this is generally very reliable, in the event something or someone else creates another new group with the same name under the parent object in the time period between the first and second diff, that object will also be returned in objects returned by `Add-Group`. If you do not wish to resolve the created object, this can behavior can be disabled by specifying `-Resolve:$false`.
+
 ### Cloning
 
 Sensors, Devices and Groups can be cloned with PrtgAPI via the `Clone-Sensor`, `Clone-Device` and `Clone-Group` cmdlets respectively.
@@ -324,4 +410,5 @@ Depending on the size of your PRTG installation, auto-discovery operations can c
 * [[Sensors]]
 * [[Devices]]
 * [[Groups]]
+* [[Property Manipulation]]
 * [ScanningInterval Type](https://github.com/lordmilko/PrtgAPI/wiki/Property-Manipulation#wrapper-types)
