@@ -22,6 +22,7 @@ User Guide
 * [[State Manipulation]]
 * [[Property Manipulation]]
 * [[Object Creation]]
+    * [[Custom Sensor Parameters]]
 * [[Historical Information]]
 * [[Object Organization]]
 * [[Administrative Tools]]
