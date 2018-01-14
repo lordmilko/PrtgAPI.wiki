@@ -60,11 +60,10 @@ It is also worth noting that while it is good practice to specify all values req
 The easiest way to create an unsupported sensor is to instantiate a new `RawSensorParamaters` object, adding the required parameters to the underlying `Parameters` property
 
 ```c#
-var parameters = new RawSensorParameters("raw c# sensor", "exexml")
+var parameters = new RawSensorParameters("raw c# sensor", "exexml", Priority.Four)
 parameters.Parameters.AddRange(new List<CustomParameter>
 {
     new CustomParameter("tags_", "xmlexesensor"),
-    new CustomParameter("priority_", "4"),
     new CustomParameter("exefile_", "test.ps1|test.ps1||"),
     new CustomParameter("exeparams_", "arg1 arg2 arg3"),
     new CustomParameter("environment_", 1),
@@ -103,12 +102,12 @@ The following example shows a custom parameter type for adding EXE/Script Advanc
 ```c#
 public class ExeXmlRawSensorParameters : RawSensorParameters
 {
-    public ExeXmlRawSensorParameters(string sensorName, string sensorType, string exeFile) : base(sensorName, sensorType)
+    public ExeXmlRawSensorParameters(string sensorName, string sensorType, string exeFile, Priority priority)
+        : base(sensorName, sensorType, priority)
     {
         ExeFile = exeFile;
 
         Tags = new[] {"xmlexesensor"};
-        Priority = Priority.Three;
         InheritInterval = false;
 
         //Assign the other properties...
@@ -118,12 +117,6 @@ public class ExeXmlRawSensorParameters : RawSensorParameters
     {
         get { return GetCustomParameterArray("tags_", ' '); }
         set { SetCustomParameterArray("tags_", value, ' '); }
-    }
-
-    public Priority Priority
-    {
-        get { return (Priority)GetCustomParameterEnumXml<Priority>("priority_"); }
-        set { SetCustomParameterEnumXml("priority_", value); }
     }
 
     [RequireValue(true)]
