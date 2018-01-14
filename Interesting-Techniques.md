@@ -78,7 +78,7 @@ Before and after each test begins, a number of common tasks must be performed. F
 
 .NET tests perform common initialization/cleanup via `AssemblyInitialize`/`AssemblyCleanup`/`TestInitialize` methods defined in common base classes of all tests.
 
-Common startup/shutdown tasks can be defined in Pester via the `BeforeAll`/`AfterAll` functions, however PrtgAPI abstracts that a step further by completely impersonating the `Describw` function. When tests call the `Describe` function they trigger PrtgAPI's `Describe`, which in turn triggers the Pester `Describe` with our `BeforeAll`/`AfterAll` blocks pre-populated
+Common startup/shutdown tasks can be defined in Pester via the `BeforeAll`/`AfterAll` functions, however PrtgAPI abstracts that a step further by completely impersonating the `Describe` function. When tests call the `Describe` function they trigger PrtgAPI's `Describe`, which in turn triggers the Pester `Describe` with our `BeforeAll`/`AfterAll` blocks pre-populated
 
 ```powershell
 
