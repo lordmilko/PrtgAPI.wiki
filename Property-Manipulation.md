@@ -194,6 +194,12 @@ Get-Sensor -Id 1001 | Get-ObjectProperty -RawProperty name_
 Get-Sensor -Id 1001 | Set-ObjectProperty -RawProperty name_ -RawValue "a brand new name!"
 ```
 
+When modifying raw properties whose values are populated from dropdown lists, the raw value often has to be in the format `<value>|<value>||`
+
+```powershell
+Get-Sensor -Tags sqlsensor | Set-ObjectProperty -RawProperty sqlquery_ -RawValue "test.sql|test.sql||"
+```
+
 Care should be taken when interacting with raw properties (especially properties involving radio buttons), as specifying invalid values can cause minor corruption to PRTG (such as no item being selected). Any corruption that may occur can be easily rectified in the PRTG UI.
 
 Note: unsupported channel properties cannot be interacted with.
