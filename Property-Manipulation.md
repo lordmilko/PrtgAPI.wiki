@@ -98,6 +98,12 @@ var name = client.GetObjectPropertyRaw(1001, "name_");
 client.SetObjectPropertyRaw(1001, "name_", "New Name!");
 ```
 
+When modifying raw properties whose values are populated from dropdown lists, the raw value often has to be in the format `<value>|<value>||`
+
+```c#
+client.SetObjectPropertyRaw(1001, "sqlquery_", "test.sql|test.sql||")
+```
+
 Note: unsupported channel properties cannot be interacted with.
 
 ## PowerShell
