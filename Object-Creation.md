@@ -335,7 +335,9 @@ If a `Host` is not specified, `Add-Device` will automatically use the `Name` of 
 
 ```powershell
 # Create a new device named "dc-1" and change its Host to an IPv6 Address
-Get-Probe contoso | Add-Device dc-1 -AutoDiscover | Set-ObjectProperty Hostv6 "2001:db8:85a3:0:0:8a2e:370:7334"
+$device = Get-Probe contoso | Add-Device dc-1
+$device | Set-ObjectProperty Hostv6 "2001:db8:85a3:0:0:8a2e:370:7334"
+$device | Start-AutoDiscovery
 ```
 
 By default Add-Device will attempt to resolve the new device created under the parent object. As PRTG does not return the ID of the created object, PrtgAPI performs this by diffing the devices present under the parent before and after the device is created. While this is generally very reliable, in the event something or someone else creates another new device with the same name under the parent object in the time period between the first and second diff, that object will also be returned in objects returned by `Add-Device`. If you do not wish to resolve the created object, this behavior can be disabled by specifying `-Resolve:$false`.
