@@ -319,6 +319,8 @@ C:\> $device | Add-Sensor $params
 
 ### Device Creation
 
+***From PrtgAPI 0.7.4***
+
 A brand new device can be created under an existing group or probe via the `Add-Device` cmdlet.
 
 ```powershell
@@ -343,6 +345,8 @@ $device | Start-AutoDiscovery
 By default Add-Device will attempt to resolve the new device created under the parent object. As PRTG does not return the ID of the created object, PrtgAPI performs this by diffing the devices present under the parent before and after the device is created. While this is generally very reliable, in the event something or someone else creates another new device with the same name under the parent object in the time period between the first and second diff, that object will also be returned in objects returned by `Add-Device`. If you do not wish to resolve the created object, this behavior can be disabled by specifying `-Resolve:$false`.
 
 ### Group Creation
+
+***From PrtgAPI 0.7.4***
 
 A brand new device can be created under an existing group or probe via the `Add-Group` cmdlet.
 
