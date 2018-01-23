@@ -76,7 +76,7 @@ parameters.Parameters.AddRange(new List<CustomParameter>
     new CustomParameter("errorintervalsdown_", 2),
 });
 
-client.AddSensor(Settings.Device, parameters);
+client.AddSensor(1001, parameters);
 ```
 
 Appending to the underlying `Parameters` property is recommended over completely overwriting it, as overwriting will destroy any parameters that were assigned in the `RawSensorParameters` constructor, requiring these values to be included in the new list of parameters.
