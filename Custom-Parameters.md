@@ -9,7 +9,7 @@
 
 ## Overview
 
-PrtgAPI supports the [creation)(object-creation) of a variety different object types, through cloning existing objects, or creating new objects from scratch. For scenarios in which PrtgAPI's built-in sensors do not yet support the object you wish to create, a set of *custom* parameters may be created to assist in defining the changes to be made.
+PrtgAPI supports the [creation](Object-Creation) of a variety different object types, through cloning existing objects, or creating new objects from scratch. For scenarios in which PrtgAPI's built-in sensors do not yet support the object you wish to create, a set of *custom* parameters may be created to assist in defining the changes to be made.
 
 ## C&#35;
 
