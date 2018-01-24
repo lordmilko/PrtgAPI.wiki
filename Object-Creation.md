@@ -266,7 +266,7 @@ These parameters can then be filtered and passed to `New-SensorParameters`
 
 ```powershell
 C:\> $files = Get-Device -Id 2002 | Get-SensorTarget ExeXml
-C:\> $veeamFile = $files|where name -like "*veeam*"
+C:\> $veeamFile = $files | where name -like "*veeam*"
 C:\> $params = New-SensorParameters "Servers" $veeamFile
 C:\> $params.ExeParameters = "veeam-1 Servers"
 ```
