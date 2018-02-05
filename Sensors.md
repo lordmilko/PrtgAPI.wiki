@@ -1,8 +1,16 @@
 ### Contents
 * [C#](#c)
+    * [Basic Requests](#basic-requests)
+    * [Advanced Filtering](#advanced-filtering)
+    * [Sensor Totals](#sensor-totals)
 * [PowerShell](#powershell)
+    * [Basic Requests](#basic-requests-1)
+    * [Advanced Filtering](#advanced-filtering-1)
+    * [Sensor Totals](#sensor-totals-1)
 
 ## C&#35;
+
+### Basic Requests
 
 Sensors can be retrieved from a PRTG Server via the `GetSensors` method
 ```c#
@@ -24,6 +32,9 @@ var sensors = client.GetSensors(Property.Name, "Ping");
 //Get sensors whose device name contains "dc"
 var sensors = client.GetSensors(Property.Device, FilterOperator.Contains, "dc");
 ```
+
+### Advanced Filtering
+
 Filters are implemented internally via the `SearchFilter` class. One or more `SearchFilter` objects can be specified to filter on multiple properties
 ```c#
 //Get all Ping sensors for devices whose name contains "dc" on the Perth Office probe.
@@ -37,12 +48,18 @@ var filters = new[]
 var perthDCPingSensors = client.GetSensors(filters);
 ```
 
+Note that special traversal logic may be required when requesting child sensors belonging to group objects. For more information, see [Group Recursion](https://github.com/lordmilko/PrtgAPI/wiki/Groups#group-recursion).
+
+### Sensor Totals
+
 If you simply wish to retrieve the total number of each sensor type in the server, you can use the `GetSensorTotals` method
 ```c#
 var totals = client.GetSensorTotals();
 ```
 
 ## PowerShell
+
+### Basic Requests
 
 Sensors can be retrieved with PowerShell via the `Get-Sensor` cmdlet. (Note: for complete instructions on using `Get-Sensor`, please see `Get-Help Get-Sensor`)
 
@@ -102,6 +119,8 @@ Get-Probe micro* | Get-Sensor
 Get-Group | Select -First 1 | Get-Sensor -Status Warning
 ```
 
+### Advanced Filtering
+
 To filter by custom fields the `New-SearchFilter` cmdlet must be used.
 
 ```powershell
@@ -113,6 +132,16 @@ When chaining results, consider whether your results could be acquired quicker b
 For more information on `New-SearchFilter` see the [[Filters]] page.
 
 `Sensor` objects can also be used as the input to cmdlets (including cmdlets receiving channels and changing sensor states). For more information please see the _See Also_ section below.
+
+Note that PrtgAPI implements special traversal behavior when requesting child sensors belonging to group objects. For more information, see [Group Recursion](https://github.com/lordmilko/PrtgAPI/wiki/Groups#group-recursion-1).
+
+```powershell
+# Only retrieve the sensors from the devices directly under
+# the group with ID 1001
+Get-Group -Id 1001 | Get-Sensor -Recurse:$false
+```
+
+### Sensor Totals
 
 If you simply wish to retrieve the total number of each sensor type in the server, you can use the `Get-SensorTotals` cmdlet
 
