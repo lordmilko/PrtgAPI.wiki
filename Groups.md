@@ -1,8 +1,16 @@
 ### Contents
 * [C#](#c)
+    * [Basic Requests](#basic-requests)
+    * [Advanced Filtering](#advanced-filtering)
+    * [Group Recursion](#group-recursion)
 * [PowerShell](#powershell)
+    * [Basic Requests](#basic-requests-1)
+    * [Advanced Filtering](#advanced-filtering-1)
+    * [Group Recursion](#group-recursion-1)
 
 ## C&#35;
+
+### Basic Requests
 
 Groups can be retrieved from a PRTG Server via the `GetGroups` method
 
@@ -20,6 +28,8 @@ var groups = client.GetGroups(Property.Name, "Servers");
 //Get groups under probes whose name contains "office"
 var groups = client.GetGroups(Property.Probe, FilterOperator.Contains, "office");
 ```
+
+### Advanced Filtering
 
 Filters are implemented internally via the `SearchFilter` class. One or more `SearchFilter` objects can be specified to filter on multiple properties.
 
@@ -47,7 +57,13 @@ Care should be taken when attempting to filter for sensors based on the name of 
 
 When chaining results, consider whether your results could be acquired quicker by constructing an array of filters containing the criteria you are after; i.e. you do not need to ask for probes before groups if you know the name of the probe you'd like to find groups under.
 
+### Group Recursion
+
+When querying PRTG for the sensors that belong to a specified group, by default PRTG will only traverse the devices directly under the specified group. As such, any groups nested one or more levels deep will not return their child sensors. PrtgAPI does ***not*** automatically account for this via the C# API. This logic can easily be implemented however by analysing the `TotalSensors`, `TotalDevices` and `TotalGroups` properties of the specified parent group. For an example implementation of this, please see the method `GetDevices.GetAdditionalRecords`. (***from PrtgAPI 0.7.4***)
+
 ## PowerShell
+
+### Basic Requests
 
 Groups can be retrieved with PowerShell via the `Get-Group` cmdlet. (Note: for complete instructions on using `Get-Group`, please see `Get-Help Get-Group`)
 
@@ -106,6 +122,8 @@ Get-Probe micro* | Get-Group
 Get-Group | Select -First 1 | Get-Group *serv*
 ```
 
+### Advanced Filtering
+
 To filter by custom fields the `New-SearchFilter` cmdlet must be used (alias: `flt`)
 
 ```powershell
@@ -117,6 +135,18 @@ When chaining results, consider whether your results could be acquired quicker b
 For more information on `New-SearchFilter` see [[Filters]]
 
 `Group` objects can also be used as the input to cmdlets (including cmdlets retrieving sensors and manipulating state). For more information see the _See Also_ section below.
+
+### Group Recursion
+
+When querying PRTG for the sensors that belong to a specified group, by default PRTG will only traverse the devices directly under the specified group. As such, any groups nested one or more levels deep will not return their child sensors.
+
+To account for this, the `Get-Sensor`, `Get-Device` and `Get-Group` cmdlets will automatically recurse all child groups under the specified parent group until all sensors, devices or groups have been retrieved. If you do not wish to recurse child objects, this behavior can be disabled by specifying `-Recurse:$false` (***from PrtgAPI 0.7.4***)
+
+```powershell
+# Only retrieve the sensors from the devices directly under
+# the group with ID 1001
+Get-Group -Id 1001 | Get-Sensor -Recurse:$false
+```
 
 ## See Also
 
