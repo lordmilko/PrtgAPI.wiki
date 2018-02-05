@@ -1,6 +1,7 @@
 PrtgAPI supports three types of requests
 
 * Synchronous
+    * Batch
 * Asynchronous
 * Stream
 
@@ -13,6 +14,22 @@ client.GetSensors();
 ```
 
 Synchronous requests are ideal when writing a Console Application, or some other application where the PRTG processing has a thread to itself. Synchronous requests use an asynchronous HTTP Client internally, however return to synchronous methods as soon as the request has completed.
+
+### Batch
+
+Certain operations allow you to operate against multiple Object IDs in a single request. When operating against a large number of items, this can provide a substantial performance improvement. Care should be taken when processing multiple operations in a single request, as there will be a much shorter time frame during which execution can be aborted in the event you have made a mistake.
+
+```c#
+# Pause the objects with IDs 1001, 1002 and 1003 forever
+client.PauseObject(new[] {1001, 1002, 1003});
+```
+
+All cmdlets whose operations support specifying multiple IDs in a single request will operate in batch mode by default. This can be overridden by specifying `-Batch:$false`
+
+```powershell
+# Pause the sensors with IDs 1001, 1002 and 1003 forever, one at a time
+Get-Sensor -Id 1001,1002,1003 | Pause-Object -Forever -Batch:$false
+```
 
 ## Asynchronous
 
