@@ -1,9 +1,9 @@
 PrtgAPI supports three types of requests
 
-* Synchronous
-    * Batch
-* Asynchronous
-* Stream
+* [Synchronous](#synchronous)
+    * [Batch](#batch)
+* [Asynchronous](#asynchronous)
+* [Stream](#stream)
 
 ## Synchronous
 
@@ -54,6 +54,21 @@ foreach(var sensor in sensors)
     Console.WriteLine(sensor.Name);
 }
 
+```
+
+If you wish to reduce the load on your PRTG Server, you may optionally force specify that PRTG should stream serially. Sensor, Device, Group and Probe method overloads that support filtering do not support serial streaming.
+
+```c#
+// Serial stream all sensors
+var sensors = client.StreamSensors(true);
+
+// Serial stream a custom request, sorting all devices by their Object IDs ascending
+var parameters = new DeviceParameters
+{
+    SortBy = Property.Id
+};
+
+var devices = client.StreamDevices(parameters, true);
 ```
 
 Stream requests are supported on the following object types
