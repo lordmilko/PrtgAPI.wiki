@@ -135,12 +135,6 @@ For more information on `New-SearchFilter` see the [[Filters]] page.
 
 Note that PrtgAPI implements special traversal behavior when requesting child sensors belonging to group objects. For more information, see [Group Recursion](https://github.com/lordmilko/PrtgAPI/wiki/Groups#group-recursion-1).
 
-```powershell
-# Only retrieve the sensors from the devices directly under
-# the group with ID 1001
-Get-Group -Id 1001 | Get-Sensor -Recurse:$false
-```
-
 ### Sensor Totals
 
 If you simply wish to retrieve the total number of each sensor type in the server, you can use the `Get-SensorTotals` cmdlet
