@@ -112,6 +112,8 @@ Get-Device *exch* | Pause-Object -Until (Get-Date).AddDays(1)
 Get-Sensor ping | Pause-Object -Forever -Message "Nobody needs ping sensors anyway"
 ```
 
+By default, `Pause-Object` operates in batch mode. For information on batch mode, please see [Batch Requests](https://github.com/lordmilko/PrtgAPI/wiki/Requests#batch).
+
 ### Acknowledge
 
 Sensors can be acknowledged via the `Acknowledge-Sensor` cmdlet
