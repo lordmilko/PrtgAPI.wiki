@@ -65,17 +65,20 @@ For information on creating custom sensor parameter objects for creating sensor 
 
 Many sensors within PRTG can apply to dynamic resources, based on the capabilities of a PRTG Probe or target device. PrtgAPI is capable of enumerating certain sensor targets, to assist in the creation of object parameters for creating new sensors.
 
-| Method         | Sensor Type | Description                                     |
-| -------------- | ----------- | ----------------------------------------------- |
-| GetExeXmlFiles | ExeXml      | Retrieve EXE/Script files from a device's probe |
-| GetWmiServices | WmiService  | Retrieve WMI Services installed on a device     |
+| Method              | Sensor Type | Description                                     |
+| ------------------- | ----------- | ----------------------------------------------- |
+| GetExeXmlFiles      | ExeXml      | Retrieve EXE/Script files from a device's probe |
+| GetWmiServices      | WmiService  | Retrieve WMI Services installed on a device     |
+| GetSqlServerQueries | SqlServerDB | Retrieve SQL query files from a device's probe  |
+
+All target resolution methods can be accessed via the PrtgClient's `Targets` property.
 
 ```c#
 //Create new WMI Service sensors for all services whose name contains "PRTG"
 //on the device with ID 1001
 var deviceId = 1001;
 
-var services = client.GetWmiServices(deviceId).Where(s => s.Name.Contains("PRTG")).ToArray();
+var services = client.Targets.GetWmiServices(deviceId).Where(s => s.Name.Contains("PRTG")).ToArray();
 var parameters = new WmiServiceSensorParameters(services);
 
 client.AddSensor(deviceId, parameters);
