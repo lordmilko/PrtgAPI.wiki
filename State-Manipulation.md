@@ -76,8 +76,9 @@ When a sensor has been put into a simulated error state, it will remain in that 
 Monitoring of an object that has been paused or put into a simulated error state can be resumed via the `ResumeObject` method
 
 ```c#
-//Resume monitoring of all sensors that may have been directly paused (i.e. not by having paused their parent
-//object going down). If the parent object was manually paused, any child objects will be PausedByUser as well
+//Resume monitoring of all sensors that may have been directly paused (i.e. not by having
+//paused their parent object going down). If the parent object was manually paused, any
+//child objects will be PausedByUser as well
 var pausedSensors = client.GetSensors(Status.PausedByUser);
 
 foreach(var sensor in pausedSensors)
@@ -87,6 +88,9 @@ foreach(var sensor in pausedSensors)
 ```
 
 ## PowerShell
+
+By default, all state manipulation cmdlets operate in batch mode. For information on batch mode, please see [Batch Requests](https://github.com/lordmilko/PrtgAPI/wiki/Requests#batch).
+
 
 ### Pause
 
@@ -111,8 +115,6 @@ Get-Device *exch* | Pause-Object -Until (Get-Date).AddDays(1)
 # Pause all ping sensors forever
 Get-Sensor ping | Pause-Object -Forever -Message "Nobody needs ping sensors anyway"
 ```
-
-By default, `Pause-Object` operates in batch mode. For information on batch mode, please see [Batch Requests](https://github.com/lordmilko/PrtgAPI/wiki/Requests#batch).
 
 ### Acknowledge
 
