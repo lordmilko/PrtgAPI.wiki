@@ -209,10 +209,15 @@ Based on the type of notification trigger specified, `New-NotificationTriggerPar
 ```powershell
 # Set the OnNotificationAction to the "Ticket Notification" action, then add the trigger
 
-$params.OnNotificationAction = Get-NotificationAction "Ticket Notification"
+C:\> $params.OnNotificationAction = Get-NotificationAction "Ticket Notification"
+C:\> $params | Add-Trigger
 
-$params | Add-Trigger
+Type        ObjectId SubId Inherited ParentId Latency Condition Threshold Units      OnNotificationAction
+----        -------- ----- --------- -------- ------- --------- --------- -----      --------------------
+Change      1        8     False     1                Change                         Ticket Notification
 ```
+
+By default, `Add-NotificationTrigger` will attempt to resolve the created trigger to its resultant `NotificationTrigger` object. If you do not wish to retrieve the created trigger, you can disable this functionality by specifying `-Resolve:$false`. (***from PrtgAPI 0.7.4***)
 
 ### Modify
 
