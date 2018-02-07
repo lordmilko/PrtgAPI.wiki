@@ -136,8 +136,8 @@ Devices and Groups can be moved to other Probes or Groups using the `Move-Object
 
 ```powershell
 # Move the device with ID 1003 to under the "Servers" group
-$group = Get-Group Servers
-Get-Device -Id 1003 | Move-Object $group.Id
+C:\> $group = Get-Group Servers
+C:\> Get-Device -Id 1003 | Move-Object $group.Id
 ```
 
 ## See Also
