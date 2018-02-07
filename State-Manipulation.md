@@ -89,7 +89,7 @@ foreach(var sensor in pausedSensors)
 
 ## PowerShell
 
-By default, all state manipulation cmdlets operate in *batch mode*. For information on batch mode, please see [Batch Requests](https://github.com/lordmilko/PrtgAPI/wiki/Requests#batch).
+By default, all state manipulation cmdlets operate in *batch mode*. For information on batch mode, please see [Batch Requests](Requests#batch).
 
 
 ### Pause
