@@ -85,6 +85,8 @@ Sensors, Devices, Groups and Probes can be renamed with the `Rename-Object` cmdl
 Get-Device -Tags wmimem* | Rename-Object "Memory Free"
 ```
 
+By default, these `Rename-Object` operates in *batch mode*. For information on batch mode, please see [Batch Requests](Requests#batch).
+
 ### Deleting
 
 Sensors, Devices, Groups and Probes can be removed from PRTG using the `Remove-Object` cmdlet. When attempting to remove an object, PrtgAPI will prompt you for each individual object you wish to remove to confirm you are sure you want to remove the specified object. Once an object has been deleted, this cannot be undone
@@ -105,6 +107,8 @@ What if: Performing the operation "Remove-Object" on target "'SSL Security Check
 ```powershell
 C:\> Get-Sensor -Tags sslsensor | Remove-Object -Force
 ```
+
+By default, these `Rename-Object` **does not** in *batch mode*. However, if not otherwise specified (via `-Batch:$false`) batch mode will automatically be enabled when specifying `-Force` for maximum performance. For information on batch mode, please see [Batch Requests](Requests#batch).
 
 ### Positioning
 
