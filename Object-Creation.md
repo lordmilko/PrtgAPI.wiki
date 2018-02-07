@@ -107,7 +107,7 @@ var parameters = new NewDeviceParameters("dc-1", "192.168.0.1")
 
 client.AddDevice(3001, parameters);
 ```
-While the PRTG UI allows specifying a vast array of properties on a device at the time of creation, for maintainability purposes PrtgAPI only supports the most critical properties pertinent to device objects. If you wish to modify any other properties of the device, this can be done so after the device is created via the [SetObjectProperty](https://github.com/lordmilko/PrtgAPI/wiki/Property-Manipulation#modifying-properties) method.
+While the PRTG UI allows specifying a vast array of properties on a device at the time of creation, for maintainability purposes PrtgAPI only supports the most critical properties pertinent to device objects. If you wish to modify any other properties of the device, this can be done so after the device is created via the [SetObjectProperty](Property-Manipulation#modifying-properties) method.
 
 Note that PRTG does not return any information as to the newly created device. As such, you will manually need to retrieve the new device yourself, based on its name and where you created it.
 
