@@ -167,7 +167,8 @@ Properties for Sensors, Devices, Groups and Probes can be modified using the `Se
 
 
 ```powershell
-# Set the default scanning interval of sensors under the device with ID 1001 to 30 seconds
+# Set the default scanning interval of sensors under the device with ID 1001
+# to 30 seconds
 Get-Device -Id 1001 | Set-ObjectProperty Interval 00:00:30
 ```
 ```powershell
