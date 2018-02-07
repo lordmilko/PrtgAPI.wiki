@@ -321,7 +321,8 @@ For parameter types that support specifying a number of targets in a single requ
 
 ```powershell
 # Create a sensor for every WMI Service on the device with ID 2002. If the device
-# has 200 services, PrtgAPI will split this up into batches of 30 to ensure each request succeeds.
+# has 200 services, PrtgAPI will split this up into batches of 30 to ensure each
+# request succeeds.
 
 C:\> $device = Get-Device -Id 2002
 C:\> $params = $device | Get-SensorTarget WmiService -Params
