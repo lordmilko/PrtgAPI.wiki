@@ -46,9 +46,14 @@ var probes = client.GetProbes(filters);
 
 ```c#
 //Get all sensors for all probes whose name contains "office"
-var sensors = client.GetProbes(Property.Name, FilterOperator.Contains, "infrastructure").SelectMany(
+var sensors = client.GetProbes(Property.Name, FilterOperator.Contains, "office").SelectMany(
     probe => client.GetSensors(Property.Probe, probe.Name)
 );
+```
+Depending on your goal however, it may be faster to skip retrieving parent objects and target the child objects immediately.
+```c#
+//Get all sensors for all probes whose name contains "office"
+var sensors = client.GetSensors(Property.Probe, FilterOperator.Contains, "office");
 ```
 
 ## PowerShell
