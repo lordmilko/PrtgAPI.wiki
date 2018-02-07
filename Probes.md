@@ -1,8 +1,14 @@
 ### Contents
 * [C#](#c)
+    * [Basic Requests](#basic-requests)
+    * [Advanced Filtering](#advanced-filtering)
 * [PowerShell](#powershell)
+    * [Basic Requests](#basic-requests-1)
+    * [Advanced Filtering](#advanced-filtering-1)
 
 ## C&#35;
+
+### Basic Requests
 
 Probes can be retrieved from a PRTG Server via the `GetProbes` method
 
@@ -20,6 +26,8 @@ var groups = client.GetGroups(Property.Name, "Contoso (Head Office)");
 //Get probes containing more than 20 devices
 var groups = client.GetGroups(Property.TotalDevices, FilterOperator.GreaterThan, 20);
 ```
+
+### Advanced Filtering
 
 Filters are implemented internally via the `SearchFilter` class. One or more `SearchFilter` objects can be specified to filter on multiple properties.
 
@@ -44,6 +52,8 @@ var sensors = client.GetProbes(Property.Name, FilterOperator.Contains, "infrastr
 ```
 
 ## PowerShell
+
+### Basic Requests
 
 Probes can be retrieved with PowerShell via the `Get-Probe` cmdlet. (Note: for complete instructions on using `Get-Probe`, please see `Get-Help Get-Probe`)
 
@@ -99,6 +109,8 @@ Get-Probe -Tags Remote_Branch
 # Get all sensors under all probes containing "contoso"
 Get-Probe *contoso* | Get-Sensor
 ```
+
+### Advanced Filtering
 
 To filter by custom fields the `New-SearchFilter` cmdlet must be used (alias: `flt`)
 
