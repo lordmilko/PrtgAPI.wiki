@@ -1,8 +1,14 @@
 ### Contents
 * [C#](#c)
+    * [Basic Requests](#basic-requests)
+    * [Advanced Filtering](#advanced-filtering)
 * [PowerShell](#powershell)
+    * [Basic Requests](#basic-requests-1)
+    * [Advanced Filtering](#advanced-filtering-1)
 
 ## C&#35;
+
+### Basic Requests
 
 Devices can be retrieved from a PRTG Server via the `GetDevices` method
 
@@ -21,10 +27,13 @@ var devices = client.GetDevices(Property.Name, "dc-1");
 var devices = client.GetDevices(Property.Probe, FilterOperator.Contains, "office");
 ```
 
+### Advanced Filtering
+
 Filters are implemented internally via the `SearchFilter` class. One or more `SearchFilter` objects can be specified to filter on multiple properties.
 
 ```c#
-//Get all devices with more than 10 sensors in New York whose host address contains "192.168"
+//Get all devices with more than 10 sensors in New York whose host address
+//contains "192.168"
 var filters = new[]
 {
     new SearchFilter(Property.TotalSensors, FilterOperator.GreaterThan, 10),
@@ -46,7 +55,11 @@ var sensors = client.GetDevices(Property.Name, FilterOperator.Contains, "exch").
 
 When chaining results, consider whether your results could be acquired quicker by constructing an array of filters containing the criteria you are after; i.e. you do not need to ask for probe and group objects before devices if you know the name of the probes and groups you'd like to find devices under.
 
+Note that PrtgAPI implements special traversal behavior when requesting child devices belonging to group objects. For more information, see [Group Recursion](Groups#group-recursion-1).
+
 ## PowerShell
+
+### Basic Requests
 
 Devices can be retrieved with PowerShell via the `Get-Device` cmdlet. (Note: for complete instructions on using `Get-Device`, please see `Get-Help Get-Device`)
 
@@ -102,10 +115,12 @@ Get-Probe micro* | Get-Device
 Get-Group | Select -First 1 | Get-Device *dc*
 ```
 
-To filter by custom fields the `New-SearchFilter` cmdlet must be used.
+### Advanced Filtering
+
+To filter by custom fields the `New-SearchFilter` cmdlet must be used (alias: `flt`).
 
 ```powershell
-New-SearchFilter location contains "new york" | Get-Device
+flt location contains "new york" | Get-Device
 ```
 
 When chaining results, consider whether your results could be acquired quicker by constructing an array of filters containing the criteria you are after; i.e. you do not need to ask for probe and group objects before devices if you know the name of the probes and groups you'd like to find devices under.
@@ -113,6 +128,8 @@ When chaining results, consider whether your results could be acquired quicker b
 For more information on `New-SearchFilter` see [[Filters]]
 
 `Device` objects can also be used as the input to cmdlets (including cmdlets retrieving sensors and manipulating state). For more information see the _See Also_ section below.
+
+Note that PrtgAPI implements special traversal behavior when requesting child devices belonging to group objects. For more information, see [Group Recursion](Groups#group-recursion-1).
 
 ## See Also
 
