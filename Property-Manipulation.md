@@ -101,7 +101,7 @@ var properties = client.GetObjectPropertiesRaw(3002, ObjectType.Probe);
 Console.WriteLine($"Hello, my name is {properties["name"]}");
 ```
 
-`GetObjectProperties` returns a dictionary containing all properties present on an object. Object properties can be referred to by their raw property names (with trailing underscores removed). `GetObjectProperties` can also be used for identifying raw property names to potentially use with `SetObjectPropertyRaw` (see below). Typically, all raw property names (with the exception of Inheritance related properties) returned by `GetObjectProperties` will require a trailing underscore in order to directly manipulate them.
+`GetObjectProperties` returns a dictionary containing all properties present on an object. Object properties can be referred to by their raw property names (with trailing underscores removed). `GetObjectProperties` can also be used for identifying raw property names to potentially use with `SetObjectPropertyRaw` (see below). Typically, all raw property names (with the exception of inheritance related properties) returned by `GetObjectProperties` will require a trailing underscore in order to directly manipulate them.
 
 Raw properties can also be retrieved via the `GetObjectPropertyRaw` method. Properties returned by `GetObjectPropertyRaw` will always be returned as strings, leaving it up to the programmer to parse them.
 
