@@ -29,6 +29,15 @@ var sensorSettings = client.GetSensorProperties();
 var deviceProperties = client.GetDeviceProperties();
 ```
 
+Certain properties (often fields considered "read-only") can only be retrieved by directly asking for them, and will not be returned in the general queries for all properties present on an object.
+
+```c#
+//Retrieve the SQL Server Query file of a Microsoft SQL v2 sensor
+var query = client.GetObjectProperty(1001, ObjectProperty.SqlServerQuery);
+```
+
+Values returned by `GetObjectProperty` will always be of their true type, as defined by the `SensorSettings`/`DeviceSettings`/`GroupSettings`/`ProbeSettings` objects returned by `Get<object>Properties`. If you know the true type of the value you are retrieving, you can instead call `GetObjectProperty<T>` to have PrtgAPI cast the returned value for you. Attempting to cast a value to anything other than its true type will generate an exception stating the actual type that was expected.
+
 Channel objects do not have a separate method for retrieving their properties, as these details are included in the standard channel response. For more information on retrieving channels, please see [[Channels]].
 
 To view a list of all properties currently supported by PrtgAPI, please [install](https://github.com/lordmilko/PrtgAPI/wiki/Installation) the PowerShell version of PrtgAPI and run one of the following commands
@@ -83,21 +92,33 @@ Note: if a custom scanning interval is specified that is not supported by PRTG, 
 
 ### Unsupported Properties
 
-Properties not yet supported by PrtgAPI can still be interacted with via the `GetObjectPropertyRaw` and `SetObjectPropertyRaw` methods respectively.
+For properties not yet supported by PrtgAPI's type system, it is still possible to retrieve such properties via the `GetObjectPropertiesRaw` method.
 
-In order to interact with a raw property, you must first identify the raw name of the property used by PRTG. This can typically be done by inspecting the "name" attribute of the properties `<input>` tag on the Settings page of PRTG.
+```c#
+//Retrieve all properties present on the settings page of the probe with ID 3002
+var properties = client.GetObjectPropertiesRaw(3002, ObjectType.Probe);
+
+Console.WriteLine($"Hello, my name is {properties["name"]}");
+```
+
+`GetObjectProperties` returns a dictionary containing all properties present on an object. Object properties can be referred to by their raw property names (with trailing underscores removed). `GetObjectProperties` can also be used for identifying raw property names to potentially use with `SetObjectPropertyRaw` (see below). Typically, all raw property names (with the exception of Inheritance related properties) returned by `GetObjectProperties` will require a trailing underscore in order to directly manipulate them.
+
+Raw properties can also be retrieved via the `GetObjectPropertyRaw` method. Properties returned by `GetObjectPropertyRaw` will always be returned as strings, leaving it up to the programmer to parse them.
+
+```c#
+var name = client.GetObjectPropertyRaw(1001, "name_");
+```
+Properties can be modified using their raw names via the `SetObjectPropertyRaw` method.
+```c#
+client.SetObjectPropertyRaw(1001, "name_", "New Name!");
+```
+
+If you prefer to extract raw property names straight from PRTG, this can typically be done by inspecting the "name" attribute of the properties `<input>` tag on the Settings page of PRTG.
 
 ```html
 <input class="text valid" data-rule-required="true" type="text" name="name_"
 id="name_" value="dc-1">
 ```
-```c#
-var name = client.GetObjectPropertyRaw(1001, "name_");
-```
-```c#
-client.SetObjectPropertyRaw(1001, "name_", "New Name!");
-```
-
 When modifying raw properties whose values are populated from dropdown lists, the raw value often has to be in the format `<value>|<value>||`
 
 ```c#
@@ -126,6 +147,13 @@ DebugMode          : Discard
 ```
 
 Based on the type of object requested (sensor, device, group or probe) different properties will be returned. `Get-ObjectProperty` is not required for retrieving Channel settings, as these are automatically included in `Channel` objects. For more information on retrieving channels, please see [[Channels]].
+
+Certain properties (often fields considered "read-only") can only be retrieved by directly asking for them, and will not be returned in the general queries for all properties present on an object.
+
+```powershell
+C:\> Get-Sensor -Id 1001 | Get-ObjectProperty SqlServerQuery
+CalculateUptime.sql
+```
 
 Object properties currently supported by PrtgAPI are documented across several PowerShell help articles. For more information, please see the following documents
 
@@ -185,20 +213,33 @@ When entering decimal numbers with `Set-ChannelProperty` it is important the num
 
 ### Unsupported Properties
 
-Properties not yet supported by PrtgAPI can still be interacted with via the *Raw Parameter Set* of the `Get-ObjectProperty` and `Set-ObjectProperty` cmdlets.
+Properties not yet supported by PrtgAPI can still be interacted with via the *Raw* Parameter Sets of the `Get-ObjectProperty` and `Set-ObjectProperty` cmdlets.
 
-In order to interact with a raw property, you must first identify the raw name of the property used by PRTG. This can typically be done by inspecting the "name" attribute of the properties `<input>` tag on the Settings page of PRTG.
+```powershell
+# Retrieve all properties present on the settings page of the probe with ID 2002
+Get-Probe -Id 2002 | Get-ObjectProperty -Raw
+```
+
+`Get-ObjectProperty -Raw` returns a `PSObject` containing all raw properties present on an object (with trailing underscores removed from all property names). Properties that are not included in the output from `GetObjectProperty -Raw` can be directly requested by specifying one or more `-RawProperty` values. If a single `-RawProperty` is requested, PrtgAPI will simply return the string response from PRTG. If multiple properties are specified however, PrtgAPI will wrap the values of these properties in a `PSObject` for easier access
+
+```powershell
+C:\> Get-Sensor *sql* | Get-ObjectProperty -RawProperty name_,sqlquery_
+
+name     : Microsoft SQL
+sqlquery : test.sql
+```
+
+Property values can be modified via their raw names by passing the `-RawProperty` and `-RawValue` parameters to `Set-ObjectProperty
+
+```powershell
+Get-Sensor ping | Set-ObjectProperty -RawProperty name_ -RawValue "Ping"
+```
+
+If you prefer to extract raw property names straight from PRTG, this can typically be done by inspecting the "name" attribute of the properties `<input>` tag on the Settings page of PRTG.
 
 ```html
 <input class="text valid" data-rule-required="true" type="text" name="name_"
 id="name_" value="dc-1">
-```
-
-```powershell
-Get-Sensor -Id 1001 | Get-ObjectProperty -RawProperty name_
-```
-```powershell
-Get-Sensor -Id 1001 | Set-ObjectProperty -RawProperty name_ -RawValue "a brand new name!"
 ```
 
 When modifying raw properties whose values are populated from dropdown lists, the raw value often has to be in the format `<value>|<value>||`
