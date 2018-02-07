@@ -48,7 +48,7 @@ var filters = new[]
 var perthDCPingSensors = client.GetSensors(filters);
 ```
 
-Note that special traversal logic may be required when requesting child sensors belonging to group objects. For more information, see [Group Recursion](https://github.com/lordmilko/PrtgAPI/wiki/Groups#group-recursion).
+Note that special traversal logic may be required when requesting child sensors belonging to group objects. For more information, see [Group Recursion](Groups#group-recursion).
 
 ### Sensor Totals
 
@@ -133,7 +133,7 @@ For more information on `New-SearchFilter` see the [[Filters]] page.
 
 `Sensor` objects can also be used as the input to cmdlets (including cmdlets receiving channels and changing sensor states). For more information please see the _See Also_ section below.
 
-Note that PrtgAPI implements special traversal behavior when requesting child sensors belonging to group objects. For more information, see [Group Recursion](https://github.com/lordmilko/PrtgAPI/wiki/Groups#group-recursion-1).
+Note that PrtgAPI implements special traversal behavior when requesting child sensors belonging to group objects. For more information, see [Group Recursion](Groups#group-recursion-1).
 
 ### Sensor Totals
 
