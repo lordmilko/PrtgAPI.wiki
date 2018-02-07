@@ -40,7 +40,7 @@ Values returned by `GetObjectProperty` will always be of their true type, as def
 
 Channel objects do not have a separate method for retrieving their properties, as these details are included in the standard channel response. For more information on retrieving channels, please see [[Channels]].
 
-To view a list of all properties currently supported by PrtgAPI, please [install](https://github.com/lordmilko/PrtgAPI/wiki/Installation) the PowerShell version of PrtgAPI and run one of the following commands
+To view a list of all properties currently supported by PrtgAPI, please [install](Installation) the PowerShell version of PrtgAPI and run one of the following commands
 
 * `Get-Help about_ObjectSettings`
 * `Get-Help about_SensorSettings`
