@@ -143,6 +143,8 @@ var types = client.GetNotificationTriggerTypes(1001);
 
 ## PowerShell
 
+PrtgAPI provides a variety of cmdlets for interacting with notification triggers. All cmdlets whose names begin with *NotificationTrigger* can also be referred to via a shortened name, simply containing *Trigger*; i.e. `Get-NotificationTrigger` can also be invoked as simply `Get-Trigger`
+
 ### Get
 
 Notification triggers that have been applied to an object can be retrieved via the `Get-NotificationTrigger` cmdlet
@@ -175,7 +177,7 @@ Get-Probe | Get-Trigger *ticket*
 
 ### Add
 
-Notification triggers can be applied to new objects using the `Add-NotificationTrigger` cmdlet. Due to the number of fields that can be defined on notification triggers across the variety of notification trigger types, in order to add (or modify) a notification trigger a `TriggerParameters` object must be defined. `TriggerParameters` objects can be created with the `New-NotificationTriggerParameter` cmdlet.
+Notification triggers can be applied to new objects using the `Add-NotificationTrigger` cmdlet. Due to the number of fields that can be defined on notification triggers across the variety of notification trigger types, in order to add (or modify) a notification trigger a `TriggerParameters` object must be defined. `TriggerParameters` objects can be created with the `New-NotificationTriggerParameters` cmdlet.
 
 ```powershell
 # Create a set of trigger parameters for creating a state trigger on the Object with ID 1001
@@ -196,7 +198,7 @@ Action                       : Add
 Type                         : State
 OnNotificationAction         : None
 ```
-Based on the type of notification trigger specified, `New-NotificationTriggerParameter` will return a `TriggerParameters` object specific to the trigger type. The following trigger types are supported
+Based on the type of notification trigger specified, `New-NotificationTriggerParameters` will return a `TriggerParameters` object specific to the trigger type. The following trigger types are supported
 
 * Change
 * State
@@ -218,6 +220,19 @@ Change      1        8     False     1                Change                    
 ```
 
 By default, `Add-NotificationTrigger` will attempt to resolve the created trigger to its resultant `NotificationTrigger` object. If you do not wish to retrieve the created trigger, you can disable this functionality by specifying `-Resolve:$false`. (***from PrtgAPI 0.7.4***)
+
+`TriggerParameters` can also be created from existing `NotificationTrigger` objects, for scenarios in which you either wish to directly clone an existing trigger to another object, or scenarios in which you wish to use an existing trigger as a "template" for a new trigger you are trying to create.
+
+```powershell
+# Clone all state triggers from the sensor with ID 1001 to the object with ID 1234
+Get-Sensor -Id 1001 | Get-Trigger -Type State -Inherited $false | New-TriggerParameters 1234 | Add-Trigger
+```
+
+For scenarios in which you don't wish to modify the `TriggerParameters` created from an existing trigger, you can also use the `Clone-Object` cmdlet to automatically create the required `TriggerParameters` and add the object for you.
+
+```powershell
+Get-Sensor -Id 1001 | Get-Trigger -Type State -Inherited $false | Clone-Object 1234
+```
 
 ### Modify
 
