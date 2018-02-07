@@ -136,7 +136,7 @@ Properties can be retrieved from Sensors, Devices, Groups and Probes using the `
 ```powershell
 C:\> Get-Sensor -Id 1001 | Get-ObjectProperty
 
-Inherit Access     : True
+InheritAccess      : True
 Name               : Service: Microsoft Exchange Information Store
 ParentTags         : {B_Server_Mail}
 Tags               : {wmiservicesensor, servicesensor}
