@@ -284,7 +284,7 @@ C:\> $params.ExeParameters = "veeam-1 Servers"
 `Get-SensorTarget` is also capable of filtering by the name of the sensor target by specifying a wildcard pattern for the `-Name` parameter.
 
 ```powershell
-C:\> Get-Device -Id 2002 | Get-SensorTarget *veeam*
+C:\> Get-Device -Id 2002 | Get-SensorTarget ExeXml *veeam*
 
 Name                       Type
 ----                       ---
@@ -295,7 +295,7 @@ For added convenience, `Get-SensorTarget` can automatically create a set of sens
 
 ```powershell
 # Using Get-SensorTarget the slightly faster way
-C:\> Get-Device -Id 2002 | Get-SensorTarget *veeam* -Params
+C:\> Get-Device -Id 2002 | Get-SensorTarget ExeXml *veeam* -Params
 
 ExeFile                    : Get-VeeamBackupStatus.ps1
 ExeParameters              :
