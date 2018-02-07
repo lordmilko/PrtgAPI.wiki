@@ -75,7 +75,7 @@ PrtgAPI understands any dependent properties a property may have, and updates th
 //set to False
 client.SetObjectProperty(1001, ObjectProperty.DBPort, 8080);
 ```
-When using `Set-ObjectProperty` on channels that use custom units, take into account the unit when specifying your value. e.g. a sensor may have a `LastValue` in megabytes, however its actual value may be in *bytes*. You can confirm the numeric value of a channel by referring to the `LastValueNumeric` property.
+When using `SetObjectProperty` on channels that use custom units, take into account the unit when specifying your value. e.g. a sensor may have a `LastValue` in megabytes, however its actual value may be in *bytes*. You can confirm the numeric value of a channel by referring to the `LastValueNumeric` property.
 
 ### Wrapper Types
 
