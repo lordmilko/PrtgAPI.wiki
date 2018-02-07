@@ -251,7 +251,7 @@ For information on creating custom sensor parameter objects for creating sensor 
 
 ***From PrtgAPI 0.7.4***
 
-Many sensors within PRTG can apply to dynamic resources, based on the capabilities of a PRTG Probe or target device. PrtgAPI is capable of enumerating certain sensor targets via the `Get-SensorTarget` cmdlet to assist in the creation of object parameters for creating new sensors.
+Many sensors within PRTG can apply to dynamic resources, based on the capabilities of a PRTG Probe or target device. PrtgAPI is capable of enumerating certain sensor targets via the `Get-SensorTarget` cmdlet, assisting in the creation of object parameters for creating new sensors.
 
 `Get-SensorTarget` can be used in three different ways to assist in creating new sensors
 
