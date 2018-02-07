@@ -42,9 +42,9 @@ Channel objects do not have a separate method for retrieving their properties, a
 
 To view a list of all properties currently supported by PrtgAPI, please [install](https://github.com/lordmilko/PrtgAPI/wiki/Installation) the PowerShell version of PrtgAPI and run one of the following commands
 
-* Get-Help about_ObjectSettings
-* Get-Help about_SensorSettings
-* Get-Help about_ChannelSettings
+* `Get-Help about_ObjectSettings`
+* `Get-Help about_SensorSettings`
+* `Get-Help about_ChannelSettings`
 
 ### Modifying Properties
 
@@ -157,9 +157,9 @@ CalculateUptime.sql
 
 Object properties currently supported by PrtgAPI are documented across several PowerShell help articles. For more information, please see the following documents
 
-* Get-Help about_SensorSettings - Sensors
-* Get-Help about_ObjectSettings - Devices, Groups and Probes
-* Get-Help about_ChannelSettings - Channels
+* `Get-Help about_SensorSettings` - Sensors
+* `Get-Help about_ObjectSettings` - Devices, Groups and Probes
+* `Get-Help about_ChannelSettings` - Channels
 
 ### Modifying Properties
 
@@ -180,7 +180,7 @@ Even properties that appear as "read-only" in PRTG can be modified by `Set-Objec
 
 ```powershell
 # Modify the EXE/Script executed by an EXE/XML Advanced sensor
-Get-Sensor -Tags xmlexesensor -count 1 | Set-ObjectProperty ExeName newScript.ps1
+Get-Sensor -Tags xmlexesensor -count 1 | Set-ObjectProperty ExeFile newScript.ps1
 ```
 
 When modifying a property with `SetObjectProperty`, PrtgAPI performs a type lookup of the specified property and verifies that the specified value is convertable to the target type. Type information is derived from the corresponding property returned from `Get-ObjectProperty` (or in the case of Channels, the type of the property found on the `Channel` object returned from `Get-Channel`).
@@ -196,6 +196,8 @@ Get-Device -Id 1001 | Set-ObjectProperty DBPort 8080
 
 PrtgAPI will automatically attempt to coerce the specified value to the property's target type. If the specified value cannot be parsed, PrtgAPI will throw an exception alerting you of the specified and expected type.
 
+When using `Set-ChannelProperty` on channels that use custom units, take into account the unit when specifying your value. e.g. a sensor may have a "display value" in megabytes, however its actual value may be in *bytes*. You can confirm the numeric value of a channel by referring to the `LastValueNumeric` property.
+
 ```powershell
 C:\> Get-Sensor *mem* | Get-Channel *mem* | fl Name,Last*
 
@@ -208,9 +210,7 @@ LastValue        : 1,116 MByte
 LastValueNumeric : 1169711104
 ```
 
-When using `Set-ChannelProperty` on channels that use custom units, take into account the unit when specifying your value. e.g. a sensor may have a "display value" in megabytes, however its actual value may be in *bytes*. You can confirm the numeric value of a channel by referring to the `LastValueNumeric` property.
-
-When entering decimal numbers with `Set-ChannelProperty` it is important the number format matches that of the PRTG Server; i.e. if PRTG uses commas to represent decimal places, you too must use commas to represent decimal places. If the correct number format is not used, PRTG will likely truncate the specified value, leading to undesirable results. As PowerShell treats commas as arrays, it is important to indicate to PowerShell your value is not an array, such as by representing it as a string.
+When entering decimal numbers with `Set-ChannelProperty` it is important the number format matches that of the PRTG Server (determined by your PRTG server language); i.e. if PRTG uses commas to represent decimal places, you too must use commas to represent decimal places. If the correct number format is not used, PRTG will likely truncate the specified value, leading to undesirable results. As PowerShell treats commas as arrays, it is important to indicate to PowerShell your value is not an array, such as by representing it as a string.
 
 ### Unsupported Properties
 
