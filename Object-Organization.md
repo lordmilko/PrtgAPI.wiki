@@ -108,7 +108,7 @@ What if: Performing the operation "Remove-Object" on target "'SSL Security Check
 C:\> Get-Sensor -Tags sslsensor | Remove-Object -Force
 ```
 
-By default, these `Rename-Object` **does not** in *batch mode*. However, if not otherwise specified (via `-Batch:$false`) batch mode will automatically be enabled when specifying `-Force` for maximum performance. For information on batch mode, please see [Batch Requests](Requests#batch).
+By default, these `Rename-Object` **does not** in *batch mode*. However, if not otherwise specified (via `-Batch:$false`) for maximum performance batch mode will automatically be enabled when specifying `-Force`. For information on batch mode, please see [Batch Requests](Requests#batch).
 
 ### Positioning
 
