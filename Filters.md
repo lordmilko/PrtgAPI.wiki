@@ -93,7 +93,7 @@ Get-Sensor -Filter ($a,$b)
 ,($a,$b) | Get-Sensor
 ```
 
-PrtgAPI internally uses SearchFilter objects for all specifiable parameters (such as `-Name`, `-Id` and `-Tags`) as well as when piping between cmdlets. As a result of this, limitations arise when attempting to filter using grandchild like relationships, such as in the following scenario:
+PrtgAPI internally uses `SearchFilter` objects for all specifiable parameters (such as `-Name`, `-Id` and `-Tags`) as well as when piping between cmdlets. As a result of this, limitations arise when attempting to filter using grandchild like relationships, such as in the following scenario:
 
 1. You have group with ID 1234 ("Servers")
 2. Other groups named "Servers" exist in the system
