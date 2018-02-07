@@ -26,12 +26,14 @@ Certain operations allow you to operate against multiple Object IDs in a single 
 client.PauseObject(new[] {1001, 1002, 1003});
 ```
 
-All cmdlets whose operations support specifying multiple IDs in a single request will operate in batch mode by default. This can be overridden by specifying `-Batch:$false`
+All [State](State-Manipulation) and [[Property Manipulation]] cmdlets as well as `Rename-Object` operate in batch mode by defaultThis can be overridden by specifying `-Batch:$false`
 
 ```powershell
 # Pause the sensors with IDs 1001, 1002 and 1003 forever, one at a time
 Get-Sensor -Id 1001,1002,1003 | Pause-Object -Forever -Batch:$false
 ```
+
+If `Remove-Object` is invoked with `-Force` and `-Batch:$false` has not otherwise been specified, `Remove-Object` will automatically enable batch mode to speed up the request. If `Remove-Object` is invoked without any parameters, PrtgAPI will prompt for confirmation and execute removal one by one.
 
 ## Asynchronous
 
