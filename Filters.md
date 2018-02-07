@@ -7,6 +7,10 @@
 
 When requesting data from PRTG, often you wish to limit your results to items that match one or more *search filters*. PrtgAPI represents these filters using the `SearchFilter` object.
 
+Search filters can be combined to create logical operations, according to the following rules
+* Filtering on a property multiple times specifies a logical `OR`
+* Filtering between multiple properties specifies a logical `AND`
+
 A SearchFilter consists of three components
 
 * The property to filter on
@@ -41,6 +45,7 @@ var sensors = client.GetSensors(Property.Id, FilterOperator.GreaterThan, 1234);
 ```
 ```c#
 //Get all Ping sensors for devices whose name contains "dc" on the Perth Office probe.
+//(Type equals "ping") AND (Device contains "dc") AND (Probe equals "Perth Office")
 var filters = new[]
 {
     new SearchFilter(Property.Type, "ping"),
@@ -50,13 +55,23 @@ var filters = new[]
 
 var perthDCPingSensors = client.GetSensors(filters);
 ```
+```c#
+//Get all ping sensors that belong to the devices with IDs 1001, 1002 and 1003
+//(Parent ID equals 1001 OR 1002 OR 1003) AND (Name equals "ping")
+var filters = new[]
+{
+    new SearchFilter(Property.ParentId, new[]{1001, 1002}),
+    new SearchFilter(Property.ParentId, 1003),
+    new SearchFilter(Property.Name, "ping")
+}
+```
 
 When filtering based on relationship of an object to other objects, the `ParentId` property can be used to uniquely identify an objects parent (i.e. the device of a probe, the group of a device, etc). Note that `Device`, `Group` and `Probe` properties *do not* uniquely identify an object. These properties allow specifying the *name* of an object. As such, the following command
 
 ```c#
 client.GetSensors(Property.Group, "Servers");
 ```
-Will return any sensor under any group named servers. This is fairly obvious in C#, however is much less obvious when piping with PowerShell (see below).
+Will return any sensor under any group named "servers" (which could be an issue if multiple groups exist with the same name). This is fairly obvious in C#, however is much less obvious when piping with PowerShell (see below).
 
 ## PowerShell
 
@@ -85,4 +100,4 @@ PrtgAPI internally uses SearchFilter objects for all specifiable parameters (suc
 3. You request all sensors of group with ID 1234
 4. In response, you get all the sensors of every group named Servers
 
-These limitations do not exist when performing parent-child queries (get the sensors of the device, the devices of the probe, etc) as the `ParentId` property can be specified explicitly.
+PrtgAPI overcomes this issue via the `-Recurse` parameter (enabled by default). If not disabled (via `-Recurse:$false`) PrtgAPI will automatically retrieve all `Device` objects in between the `Group` and desired sensors, and then execute a request for all sensors belonging to the parent device IDs. These issues are not present when performing parent-child queries (get the sensors of the device, the devices of the probe, etc) as the `ParentId` property can be specified explicitly.
