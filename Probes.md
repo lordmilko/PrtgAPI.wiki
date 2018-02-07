@@ -77,7 +77,7 @@ PrtgAPI automatically formats `Probes` objects in a table, displaying the most r
 Get all probesnamed "Local Probe" (case insensitive)
 
 ```powershell
-C:\> Get-Group "local probe"
+C:\> Get-Probe "local probe"
 
 Name                Id      Status      Devices    Groups    Up       Down  Down   Warning  Paused
                                                              Sensors        (Ack)
