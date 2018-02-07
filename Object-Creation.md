@@ -333,7 +333,7 @@ Sensor Parameters created by `Get-SensorTarget` have a special internal property
 
 ```powershell
 # The fastest way to use Get-SensorTarget
-C:\ Get-Device -Id 2002 | Get-SensorTarget WmiService -Params *prtg* | Add-Sensor
+C:\ Get-Device -Id 2002 | Get-SensorTarget WmiService *prtg* -Params| Add-Sensor
 ```
 
 Parameters created normally through `New-SensorParameters` cannot be piped to `Add-Sensor` in this way, and instead should be specified as argument to an `Add-Sensor` call that has piped from one or more devices (for usage examples see section *Sensor Creation* above).
