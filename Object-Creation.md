@@ -253,6 +253,12 @@ For information on creating custom sensor parameter objects for creating sensor 
 
 Many sensors within PRTG can apply to dynamic resources, based on the capabilities of a PRTG Probe or target device. PrtgAPI is capable of enumerating certain sensor targets via the `Get-SensorTarget` cmdlet to assist in the creation of object parameters for creating new sensors.
 
+`Get-SensorTarget` can be used in three different ways to assist in creating new sensors
+
+* The slow way
+* The fast way
+* *420 blaze it*
+
 ```powershell
 # List all EXE/Script files that can be used for creating EXE/Script Advanced sensors
 # on the device with ID 2002
@@ -268,6 +274,7 @@ PagerDutyAlertCount.exe    Application
 These parameters can then be filtered and passed to `New-SensorParameters`
 
 ```powershell
+# Using Get-SensorTarget the slow way
 C:\> $files = Get-Device -Id 2002 | Get-SensorTarget ExeXml
 C:\> $veeamFile = $files | where name -like "*veeam*"
 C:\> $params = New-SensorParameters "Servers" $veeamFile
@@ -287,6 +294,7 @@ Get-VeeamBackupStatus.ps1  Script
 For added convenience, `Get-SensorTarget` can automatically create a set of sensor parameters for you by specifying the `-Parameters` parameter (alias: `-Params`)
 
 ```powershell
+# Using Get-SensorTarget the slightly faster way
 C:\> Get-Device -Id 2002 | Get-SensorTarget *veeam* -Params
 
 ExeFile                    : Get-VeeamBackupStatus.ps1
@@ -319,6 +327,15 @@ C:\> $device = Get-Device -Id 2002
 C:\> $params = $device | Get-SensorTarget WmiService -Params
 C:\> $device | Add-Sensor $params
 ```
+
+Sensor Parameters created by `Get-SensorTarget` have a special internal property that records the `Device` the parameters were originally created for. If you don't wish to modify your parameters created by `Get-SensorTarget` before applying them to your device, you can pass these parameters directly to `Add-Sensor`
+
+```powershell
+# The fastest way to use Get-SensorTarget
+C:\ Get-Device -Id 2002 | Get-SensorTarget WmiService -Params | Add-Sensor
+```
+
+Parameters created normally through `New-SensorParameters` cannot be piped to `Add-Sensor` in this way, and instead should be specified as argument to an `Add-Sensor` call that has piped from one or more devices (for usage examples see section *Sensor Creation* above).
 
 ### Device Creation
 
