@@ -11,7 +11,7 @@ Search filters can be combined to create logical operations, according to the fo
 * Filtering on a property multiple times specifies a logical `OR`
 * Filtering between multiple properties specifies a logical `AND`
 
-A SearchFilter consists of three components
+A `SearchFilter` consists of three components
 
 * The property to filter on
 * The operator to filter with
