@@ -23,7 +23,7 @@ Sensors, Devices, Groups and Probes can be renamed with the `RenameObject` metho
 client.RenameObject(1001, "New Device");
 ```
 
-###
+### Removing
 
 Sensors, Devices and Groups and Probes can be removed from PRTG using the `RemoveObject` method.
 
