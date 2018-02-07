@@ -1,13 +1,13 @@
 ### Contents
 * [C#](#c)
     * [Renaming](#renaming)
-    * [Deleting](#deleting)
+    * [Removing](#removing)
     * [Positioning](#positioning)
     * [Sorting](#sorting)
     * [Moving](#moving)
 * [PowerShell](#powershell)
     * [Renaming](#renaming-1)
-    * [Deleting](#deleting-1)
+    * [Removing](#removing-1)
     * [Positioning](#positioning-1)
     * [Sorting](#sorting-1)
     * [Moving](#moving-1)
@@ -25,11 +25,11 @@ client.RenameObject(1001, "New Device");
 
 ###
 
-Sensors, Devices and Groups and Probes can be deleted from PRTG using the `DeleteObject` method.
+Sensors, Devices and Groups and Probes can be removed from PRTG using the `RemoveObject` method.
 
 ```c#
-//Permanently delete the object with ID 1001
-client.DeleteObject(1001);
+//Permanently remove the object with ID 1001
+client.RemoveObject(1001);
 ```
 
 Once an object has been deleted, this cannot be undone. As such, you should be sure you want to delete the specified object before executing this method.
@@ -87,7 +87,7 @@ Get-Device -Tags wmimem* | Rename-Object "Memory Free"
 
 By default, these `Rename-Object` operates in *batch mode*. For information on batch mode, please see [Batch Requests](Requests#batch).
 
-### Deleting
+### Removing
 
 Sensors, Devices, Groups and Probes can be removed from PRTG using the `Remove-Object` cmdlet. When attempting to remove an object, PrtgAPI will prompt you for each individual object you wish to remove to confirm you are sure you want to remove the specified object. Once an object has been deleted, this cannot be undone
 
