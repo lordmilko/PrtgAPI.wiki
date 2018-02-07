@@ -20,11 +20,11 @@ If you wish to filter for probes that meet certain search criteria you can speci
 
 ```c#
 //Get probes whose name match "Contoso (Head Office)"
-var groups = client.GetGroups(Property.Name, "Contoso (Head Office)");
+var groups = client.GetProbes(Property.Name, "Contoso (Head Office)");
 ```
 ```c#
 //Get probes containing more than 20 devices
-var groups = client.GetGroups(Property.TotalDevices, FilterOperator.GreaterThan, 20);
+var groups = client.GetProbes(Property.TotalDevices, FilterOperator.GreaterThan, 20);
 ```
 
 ### Advanced Filtering
