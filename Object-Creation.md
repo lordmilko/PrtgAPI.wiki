@@ -126,7 +126,7 @@ var parameters = new NewGroupParameters("Servers");
 client.AddGroup(3003, parameters);
 ```
 
-While the PRTG UI allows specifying a vast array of properties on a device at the time of creation, for maintainability purposes PrtgAPI only supports the most critical properties pertinent to group objects. If you wish to modify any other properties of the group, this can be done so after the group is created via the [SetObjectProperty](https://github.com/lordmilko/PrtgAPI/wiki/Property-Manipulation#modifying-properties) method.
+While the PRTG UI allows specifying a vast array of properties on a device at the time of creation, for maintainability purposes PrtgAPI only supports the most critical properties pertinent to group objects. If you wish to modify any other properties of the group, this can be done so after the group is created via the [SetObjectProperty](Property-Manipulation#modifying-properties) method.
 
 Note that PRTG does not return any information as to the newly created group. As such, you will manually need to retrieve the new group yourself, based on its name and where you created it.
 
@@ -444,4 +444,4 @@ Depending on the size of your PRTG installation, auto-discovery operations can c
 * [[Devices]]
 * [[Groups]]
 * [[Property Manipulation]]
-* [ScanningInterval Type](https://github.com/lordmilko/PrtgAPI/wiki/Property-Manipulation#wrapper-types)
+* [ScanningInterval Type](Property-Manipulation#wrapper-types)
