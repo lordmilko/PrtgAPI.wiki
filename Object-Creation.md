@@ -412,6 +412,13 @@ $newDevice = Get-Device -Id 1000 | Clone-Device 2001 "dc-2" "dc-2.contoso.local"
 ```
 If a hostname is not specified for a device, PrtgAPI will automatically use the `Host` property of the input object.
 
+For scenarios in which you simply wish to copy a `NotificationTrigger` from one object to another, the `Clone-Object` cmdlet provides a convenience parameter set to save you from first having to wrap the trigger up in a set of `TriggerParameters` *then* add the trigger to the new object ***(from PrtgAPI 0.7.4)***
+
+```powershell
+# Copy all triggers from the contoso probe to the object with ID 5678
+Get-Probe contoso | Get-Trigger | Clone-Object 5678
+```
+
 When an object has been cloned, by default it will be paused, requiring the object be unpaused either via the PRTG UI or via a call to `Resume-Object`. As such, all `Clone-*` cmdlets will automatically attempt to resolve the object ID of the object created by PRTG into its resultant object that would typically be returned from either `Get-Sensor`, `Get-Device` or `Get-Probe` to use in further processing.
 
 Depending on the speed of your PRTG install, it may take several seconds for the object to be fully created. In the event the object is not created by the time PrtgAPI asks for it, PrtgAPI will send a message to the PowerShell Warning Stream indicating the request failed, as well as the number of further attempts it will make to resolve the object (up to a maximum of 4). PrtgAPI will double the time it waits between each successive retry to give PRTG a chance to fully complete the object. Resolving an object can be cancelled at any time by pressing `Ctrl+C` on your keyboard.
