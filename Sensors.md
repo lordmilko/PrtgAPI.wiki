@@ -121,10 +121,10 @@ Get-Group | Select -First 1 | Get-Sensor -Status Warning
 
 ### Advanced Filtering
 
-To filter by custom fields the `New-SearchFilter` cmdlet must be used.
+To filter by custom fields the `New-SearchFilter` cmdlet must be used (alias: `flt`).
 
 ```powershell
-New-SearchFilter type contains deprecated | Get-Sensor
+flt type contains deprecated | Get-Sensor
 ```
 
 When chaining results, consider whether your results could be acquired quicker by constructing an array of filters containing the criteria you are after; i.e. you do not need to ask for probe, group and device objects before sensors if you know the name of the probes, groups and devices you'd like to find sensors under.
