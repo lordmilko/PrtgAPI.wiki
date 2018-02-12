@@ -52,6 +52,12 @@ ErrorLimitMessage   : PANIC!!
 WarningLimitMessage : PANIC!
 ```
 
+`Channel` objects returned by `Get-Channel` only contain the ID of the sensor they belong to. If you wish to include the sensor name in your query, this can easily be achieved via the `Add-Member` cmdlet
+
+```powershell
+Get-Sensor | foreach { $_ | Get-Channel | Add-Member NoteProperty SensorName $_.Name -PassThru }
+```
+
 ## See Also
 
 * [[Property Manipulation]]
