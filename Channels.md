@@ -32,7 +32,7 @@ Total               3001         0       0.32 %          True              95   
 Processor 1         3001         1         <1 %         False
 ```
 
-Channels can be filtered from output by specifying a name filter. Channel filters have no effect on the speed of executing requests.
+Channels can be filtered from output by specifying a name filter.
 
 ```powershell
 C:\> Get-Sensor | Get-Channel *total*
