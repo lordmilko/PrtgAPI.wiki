@@ -163,7 +163,7 @@ Object properties currently supported by PrtgAPI are documented across several P
 
 ### Modifying Properties
 
-Properties for Sensors, Devices, Groups and Probes can be modified using the `Set-ObjectProperty` cmdlet, while Channel properties can be modified using the `Set-ChannelProperty` cmdlet. By default, these cmdlets operate in *batch mode*. For information on batch mode, please see [Batch Requests](Requests#batch).
+Properties for Sensors, Devices, Groups and Probes can be modified using the `Set-ObjectProperty` cmdlet, while Channel properties can be modified using the `Set-ChannelProperty` cmdlet. By default, these cmdlets operate in *batch mode* and are also capable of executing in *PassThru Mode*. For information on batch mode and PassThru Mode, please see [Batch Requests](Requests#batch) and [PassThru Requests](Requests#passthru) respectively.
 
 
 ```powershell
