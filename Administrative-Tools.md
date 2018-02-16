@@ -162,6 +162,8 @@ The timeout duration can also be adjusted by specifying a custom value to the `-
 Get-Probe -Id 2004 | Restart-Probe -Timeout 600
 ```
 
+The `Restart-Probe` cmdlet is capable of executing in *PassThru Mode*. For more information on PassThru Mode, see [PassThru Requests](Requests#passthru).
+
 ### Backup Config Database
 
 PRTG periodically creates backups of the PRTG Configuration Database (*PRTG Configuration.dat*) under the *Configuration Auto-Backups* folder (default path: *C:\ProgramData\Paessler\PRTG Network Monitor\Configuration Auto-Backups*).
