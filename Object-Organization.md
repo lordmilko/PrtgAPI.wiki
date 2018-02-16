@@ -76,6 +76,8 @@ Certain objects such as the *Probe Device* device and the *Root* group cannot be
 
 ## PowerShell
 
+All Object Organization cmdlets are capable of operating in *PassThru Mode*. For more information on PassThru Mode, see [PassThru Requests](Requests#passthru)
+
 ### Renaming
 
 Sensors, Devices, Groups and Probes can be renamed with the `Rename-Object` cmdlet.
