@@ -261,6 +261,8 @@ Any trigger parameter property that has been assigned a value can be assigned `$
 
 As notification action properties treat explicit assignment of `$null` differently to other properties, once a notification action has been assigned `$null` it is not possible to remove a value from this property without creating a new `TriggerParameters` object.
 
+`Edit-NotificationTriggerProperty` is capable of executing in *PassThru Mode*. For more information on PassThru Mode, see [PassThru Requests](Requests#passthru)
+
 ### Remove
 
 Notification triggers can be removed from objects using the `Remove-NotificationTrigger` cmdlet
