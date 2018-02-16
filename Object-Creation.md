@@ -444,6 +444,8 @@ Get-Device | Start-AutoDiscovery
 
 Depending on the size of your PRTG installation, auto-discovery operations can cause significant issues on your core server. As such care should be taken when programmatically initiating multiple auto-discovery operations. PRTG will only execute a maximum of 10 auto-discovery operations at once. If more than 10 auto-discovery operations are requested, PRTG will queue all operations and initiate them as slots become available.
 
+The `Start-AutoDiscovery` cmdlet is capable of executing in *PassThru Mode*. For more information on PassThru Mode, see [PassThru Requests](Requests#passthru).
+
 ## See Also
 
 * [[Custom Parameters]]
