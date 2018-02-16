@@ -50,7 +50,7 @@ Get-Sensor -Tags wmicpu* -Status Paused | Resume-Object -PassThru | Refresh-Obje
 ```
 Objects are output from operation cmdlets as they are processed. As such, when operating in Batch Mode, objects will be output to the next cmdlet only after all input objects have been read.
 
-Note that when executing in `-PassThru` mode, PrtgAPI always outputs the *original* object that was piped into the cmdlet. This is due to the fact that API requests are handled asynchronously by PRTG; as such, by the time a request has completed, there is no guarantee that the target object has updated by the time you try to re-retrieve it.
+Note that when executing in `-PassThru` mode, PrtgAPI always outputs the *original* `object` that was piped into the cmdlet. This is due to the fact that API requests are handled asynchronously by PRTG; as such, by the time a request has completed, there is no guarantee that the target object has updated by the time you try to re-retrieve it.
 
 ## Asynchronous
 
