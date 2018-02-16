@@ -35,6 +35,22 @@ Get-Sensor -Id 1001,1002,1003 | Pause-Object -Forever -Batch:$false
 
 If `Remove-Object` is invoked with `-Force` and `-Batch:$false` has not otherwise been specified, `Remove-Object` will automatically enable batch mode to speed up the request. If `Remove-Object` is invoked without any parameters, PrtgAPI will prompt for confirmation and execute removal one by one.
 
+### PassThru
+
+***From PrtgAPI 0.7.4***
+
+When piping commands together in PowerShell, it is sometimes desirable to perform *multiple operations* against a single source object (for example, unpausing an object and then refreshing it). While this can be achieved by executing multiple separate commands, it is also possible to perform multiple operations in a *single command* via the `-PassThru` parameter.
+
+When `-PassThru` is specified, PrtgAPI will output the input object of a cmdlet for use in the next cmdlet in the pipeline.
+
+```powershell
+# Resume and refresh all paused WMI CPU Load sensors
+Get-Sensor -Tags wmicpu* -Status Paused | Resume-Object -PassThru | Refresh-Object
+```
+Objects are output from operation cmdlets as they are processed. As such, when operating in Batch Mode, objects will be output to the next cmdlet only after all input objects have been read.
+
+Note that when executing in PassThru mode, PrtgAPI always outputs the *original* object that was piped into the cmdlet. This is due to the fact that API requests are handled asynchronously by PRTG; as such, by the time a request has completed, there is no guarantee that the target object has updated by the time you try to re-retrieve it.
+
 ## Asynchronous
 
 Asynchronous requests are implemented using `await`/`async`. All internal async calls are configured with `ConfigureAwait(false)`, and so are safe to use in Synchronization Contexts (such as WinForms and ASP.NET)
