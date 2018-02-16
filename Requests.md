@@ -2,6 +2,7 @@ PrtgAPI supports three types of requests
 
 * [Synchronous](#synchronous)
     * [Batch](#batch)
+    * [PassThru](#passthru)
 * [Asynchronous](#asynchronous)
 * [Stream](#stream)
 
