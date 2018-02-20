@@ -36,6 +36,8 @@ Get-Sensor -Id 1001,1002,1003 | Pause-Object -Forever -Batch:$false
 
 If `Remove-Object` is invoked with `-Force` and `-Batch:$false` has not otherwise been specified, `Remove-Object` will automatically enable batch mode to speed up the request. If `Remove-Object` is invoked without any parameters, PrtgAPI will prompt for confirmation and execute removal one by one.
 
+PrtgAPI will process up to 1500 objects per request. If more than 1500 objects are detected, PrtgAPI will split the request into multiple batches (1501 objects = 2 requests, 3001 objects = 3 requests, etc)
+
 ### PassThru
 
 ***From PrtgAPI 0.7.4***
