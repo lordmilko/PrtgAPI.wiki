@@ -55,10 +55,10 @@ When creating your sensor factory it is often ideal to sort your sensors before 
 Get-Sensor -Tags wmicpuloadsensor | sort Device | New-SensorFactoryDefinition ...
 ```
 
-If you wish to start at a channel index higher than 1 (for example if you have an aggregation sensor you'll want to insert above) you can specify the `-StartIndex` parameter
+If you wish to start at a channel index higher than 1 (for example if you have an aggregation sensor you'll want to insert above) you can specify the `-StartId` parameter
 
 ```powershell
-C:\> Get-Sensor -Tags wmicpuloadsensor { $_.Device} 0 -StartIndex 2
+C:\> Get-Sensor -Tags wmicpuloadsensor { $_.Device} 0 -StartId 2
 
 #2:dc1
 channel(1001,0)
@@ -123,11 +123,11 @@ When specifying an aggregator, `New-SensorFactoryDefinition` defines three autom
 * `$expr` - the default channel definition/expression of the current sensor
 * `$acc` - the accumulator, containing the entire channel definition so far.
 
-When operating in aggregation mode, PrtgAPI will only create a single channel definition for all sensors piped into the cmdlet. To create an aggregation definition as well as definitions for each individual sensor, you can re-run `New-SensorFactoryDefinition` specifying the `StartIndex` parameter
+When operating in aggregation mode, PrtgAPI will only create a single channel definition for all sensors piped into the cmdlet. To create an aggregation definition as well as definitions for each individual sensor, you can re-run `New-SensorFactoryDefinition` specifying the `StartId` parameter
 
 ```powershell
 C:\> $sensors = Get-Sensor -Tags wmiterminalservice* 
-C:\> $sensors | New-SensorFactoryDefinition { $_.Device } 1 -StartIndex 2
+C:\> $sensors | New-SensorFactoryDefinition { $_.Device } 1 -StartId 2
 
 #2:ts1
 channel(1001,1)
