@@ -238,10 +238,12 @@ When creating sensor parameters, at a minimum the sensor type must be specified.
 For more information on how `-First` and `-Second` are used for each sensor type, see `Get-Help about_SensorParameters`
 
 ```powershell
-# Create a new set of sensor parameters, specifying the script name as a cmdlet parameter
+# Create a new set of sensor parameters, specifying the script name as a
+# cmdlet parameter
 $params = New-SensorParameters ExeXml "Awesome Sensor" "testScript.ps1"
 
-# Create a new set of sensor parameters, specifying the script name at a later point in time
+# Create a new set of sensor parameters, specifying the script name at a
+# later point in time
 $params = New-SensorParameters ExeXml "Awesome Sensor"
 $params.ExeFile = "testScript.ps1"
 ```
