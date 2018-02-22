@@ -114,7 +114,6 @@ For scenarios in which you don't wish to specify most properties, PrtgAPI provid
 //Create a new device named "dc-1" under the object with ID 3001 targeting IP Address
 //192.168.0.1 specifying when the device is created it should automatically perform
 //an auto discovery (by default no auto discovery is performed)
-
 client.AddDevice(3001, "dc-1", "192.168.0.1", AutoDiscoveryMode.Automatic);
 ```
 
@@ -141,7 +140,6 @@ For scenarios in which you only wish to specify the group name and leave all oth
 
 ```c#
 //Create a new group named "Servers" under the object with ID 3003
-
 client.AddGroup(3003, "Servers");
 ```
 
