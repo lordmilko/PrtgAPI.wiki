@@ -55,7 +55,7 @@ When creating your sensor factory it is often ideal to sort your sensors before 
 Get-Sensor -Tags wmicpuloadsensor | sort Device | New-SensorFactoryDefinition ...
 ```
 
-If you wish to start at a channel index higher than 1 (for example if you have an aggregation sensor you'll want to insert above) you can specify the `-StartId` parameter
+If you wish to start at a channel ID higher than 1 (for example if you have an aggregation sensor you'll want to insert above) you can specify the `-StartId` parameter
 
 ```powershell
 C:\> Get-Sensor -Tags wmicpuloadsensor { $_.Device} 0 -StartId 2
