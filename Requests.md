@@ -18,8 +18,6 @@ Synchronous requests are ideal when writing a Console Application, or some other
 
 ### Batch
 
-***From PrtgAPI 0.7.4***
-
 Certain operations allow you to operate against multiple Object IDs in a single request. When operating against a large number of items, this can provide a substantial performance improvement. Care should be taken when processing multiple operations in a single request, as there will be a much shorter time frame during which execution can be aborted in the event you have made a mistake.
 
 ```c#
@@ -39,8 +37,6 @@ If `Remove-Object` is invoked with `-Force` and `-Batch:$false` has not otherwis
 PrtgAPI will process up to 1500 objects per request. If more than 1500 objects are detected, PrtgAPI will split the request into multiple batches (1501 objects = 2 requests, 3001 objects = 3 requests, etc)
 
 ### PassThru
-
-***From PrtgAPI 0.7.4***
 
 When piping commands together in PowerShell, it is sometimes desirable to perform *multiple operations* against a single source object (for example, unpausing an object and then refreshing it). While this can be achieved by executing multiple separate commands, it is also possible to perform multiple operations in a *single command* via the `-PassThru` parameter.
 
@@ -79,7 +75,7 @@ foreach(var sensor in sensors)
 
 ```
 
-If you wish to reduce the load on your PRTG Server, you may optionally force specify that PRTG should stream serially. Sensor, Device, Group and Probe method overloads that support filtering do not support serial streaming. (***from PrtgAPI 0.7.4***)
+If you wish to reduce the load on your PRTG Server, you may optionally force specify that PRTG should stream serially. Sensor, Device, Group and Probe method overloads that support filtering do not support serial streaming.
 
 ```c#
 // Serial stream all sensors
