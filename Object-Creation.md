@@ -423,7 +423,7 @@ In *Clone To* mode, one or more source objects are cloned to a specified destina
 
 ```powershell
 # Clone a ping sensor into the device with ID 1001
-$newSensor = Get-Sensor ping -count 1 | Clone-Sensor 1001
+$newSensor = Get-Sensor ping -count 1 | Clone-Object 1001
 ```
 
 When cloning sensors and groups, typically you want the new object to be the same as the old (just present under a new parent). As such, if a custom name is not specified PrtgAPI will automatically use the name of the input object. When cloning devices however you typically wish to modify the device to point to a new system; as such, if a custom device name is not specified PrtgAPI will automatically name the new object *Clone of &lt;device name&gt;*
@@ -431,19 +431,19 @@ When cloning sensors and groups, typically you want the new object to be the sam
 ```powershell
 # Clone all WMI CPU Load sensors to under the device with ID 1001, naming each
 # sensor "CPU"
-$newSensors = Get-Sensor -Tags wmicpu* | Clone-Sensor 1001 "CPU"
+$newSensors = Get-Sensor -Tags wmicpu* | Clone-Object 1001 "CPU"
 ```
 ```powershell
 # Clone all WMI CPU Load sensors to under the device with ID 1001, naming each
 # sensor "CPU (<deviceName>)"
 $newSensors = Get-Sensor -Tags wmicpu* | foreach {
-    $_ | Clone-Sensor 1001 "CPU ($($_.Device))"
+    $_ | Object-Sensor 1001 "CPU ($($_.Device))"
 }
 ```
 ```powershell
 # Clone the device with ID 1000 into the group or probe with ID 2001 naming the
 # device "dc-2" and setting its hostname to "dc-2.contoso.local"
-$newDevice = Get-Device -Id 1000 | Clone-Device 2001 "dc-2" "dc-2.contoso.local"
+$newDevice = Get-Device -Id 1000 | Clone-Object 2001 "dc-2" "dc-2.contoso.local"
 ```
 If a host is not specified for a device, PrtgAPI will automatically use the `Host` property of the input object.
 
@@ -475,14 +475,14 @@ PrtgAPI will validate that the specified object ID refers to a valid sensor, dev
 
 #### Object Resolution
 
-When an object has been cloned, by default it will be paused, requiring the object be unpaused either via the PRTG UI or via a call to `Resume-Object`. As such, all `Clone-*` cmdlets will automatically attempt to resolve the object ID of the object created by PRTG into its resultant object that would typically be returned from either `Get-Sensor`, `Get-Device` or `Get-Probe` to use in further processing.
+When an object has been cloned, by default it will be paused, requiring the object be unpaused either via the PRTG UI or via a call to `Resume-Object`. As such, `Clone-Object` will automatically attempt to resolve the object ID of the object created by PRTG into its resultant object that would typically be returned from either `Get-Sensor`, `Get-Device` or `Get-Probe` to use in further processing.
 
 Depending on the speed of your PRTG install, it may take several seconds for the object to be fully created. In the event the object is not created by the time PrtgAPI asks for it, PrtgAPI will send a message to the PowerShell Warning Stream indicating the request failed, as well as the number of further attempts it will make to resolve the object (up to a maximum of 4). PrtgAPI will double the time it waits between each successive retry to give PRTG a chance to fully complete the object. Resolving an object can be cancelled at any time by pressing `Ctrl+C` on your keyboard.
 
 If you wish to disable object resolution, you can specify `-Resolve:$false`. This will cause PrtgAPI to provide a general overview of the cloned object using the information already available to it.
 
 ```powershell
-C:\> Get-Sensor -Id 1001 | Clone-Sensor 2001 "New Sensor" -Resolve:$false
+C:\> Get-Sensor -Id 1001 | Clone-Object 2001 "New Sensor" -Resolve:$false
 
 Id    Name
 --    ----
