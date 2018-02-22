@@ -107,6 +107,17 @@ var parameters = new NewDeviceParameters("dc-1", "192.168.0.1")
 
 client.AddDevice(3001, parameters);
 ```
+
+For scenarios in which you don't wish to specify most properties, PrtgAPI provides an overload of `AddDevice` that takes a name, host and optional auto-discovery mode.
+
+```c#
+//Create a new device named "dc-1" under the object with ID 3001 targeting IP Address
+//192.168.0.1 specifying when the device is created it should automatically perform
+//an auto discovery (by default no auto discovery is performed)
+
+client.AddDevice(3001, "dc-1", "192.168.0.1", AutoDiscoveryMode.Automatic);
+```
+
 While the PRTG UI allows specifying a vast array of properties on a device at the time of creation, for maintainability purposes PrtgAPI only supports the most critical properties pertinent to device objects. If you wish to modify any other properties of the device, this can be done so after the device is created via the [SetObjectProperty](Property-Manipulation#modifying-properties) method.
 
 Note that PRTG does not return any information as to the newly created device. As such, you will manually need to retrieve the new device yourself, based on its name and where you created it.
@@ -124,6 +135,14 @@ In order to create a new group, a set of `NewGroupParameters` must be created sp
 var parameters = new NewGroupParameters("Servers");
 
 client.AddGroup(3003, parameters);
+```
+
+For scenarios in which you only wish to specify the group name and leave all other properties as their defaults, PrtgAPI provides an overload of `AddGroup` that takes just a parent ID and a name.
+
+```c#
+//Create a new group named "Servers" under the object with ID 3003
+
+client.AddGroup(3003, "Servers");
 ```
 
 While the PRTG UI allows specifying a vast array of properties on a device at the time of creation, for maintainability purposes PrtgAPI only supports the most critical properties pertinent to group objects. If you wish to modify any other properties of the group, this can be done so after the group is created via the [SetObjectProperty](Property-Manipulation#modifying-properties) method.
@@ -361,8 +380,16 @@ If a `Host` is not specified, `Add-Device` will automatically use the `Name` of 
 ```powershell
 # Create a new device named "dc-1" and change its Host to an IPv6 Address
 $device = Get-Probe contoso | Add-Device dc-1
-$device | Set-ObjectProperty Hostv6 "2001:db8:85a3:0:0:8a2e:370:7334"
-$device | Start-AutoDiscovery
+$device | Set-ObjectProperty Hostv6 "2001:db8:370:7334" -PassThru | Start-AutoDiscovery
+```
+
+For scenarios in which you wish to specify advanced properties of an advanced at the time of device creation (such as the auto-discovery schedule) this can be performed by creating a set of `NewDeviceParameters` via the `New-DeviceParameters` cmdlet.
+
+```powershell
+# Create a new device named "dc-1" with an IPv6 Address
+$params = New-DeviceParameters dc-1 "2001:db8:370:7334"
+$params.IPVersion = "IPv6"
+Get-Probe contoso | Add-Device $params
 ```
 
 By default Add-Device will attempt to resolve the new device created under the parent object. As PRTG does not return the ID of the created object, PrtgAPI performs this by diffing the devices present under the parent before and after the device is created. While this is generally very reliable, in the event something or someone else creates another new device with the same name under the parent object in the time period between the first and second diff, that object will also be returned in objects returned by `Add-Device`. If you do not wish to resolve the created object, this behavior can be disabled by specifying `-Resolve:$false`.
@@ -380,6 +407,16 @@ Name                Id      Status      Probe          Devices    Up        Down
                                                                   Sensors         (Ack)
 ----                --      ------      -----          -------    --------  ----  -----  -------  ------
 Servers             2070    Up          Contoso        0          0         0     0      0        0
+```
+
+For scenarios in which you wish to specify advanced properties of an advanced at the time of group creation this can be performed by creating a set of `NewGroupParameters` via the `New-GroupParameters` cmdlet.
+
+```powershell
+# Add a new group called "Servers" to the Contoso probe with a custom
+# tag "awesomeGroup"
+$params = New-GroupParameters Servers
+$params.Tags = "awesomeGroup"
+Get-Probe contoso | Add-Group $params
 ```
 
 By default Add-Group will attempt to resolve the new group created under the parent object. As PRTG does not return the ID of the created object, PrtgAPI performs this by diffing the groups present under the parent before and after the group is created. While this is generally very reliable, in the event something or someone else creates another new group with the same name under the parent object in the time period between the first and second diff, that object will also be returned in objects returned by `Add-Group`. If you do not wish to resolve the created object, this behavior can be disabled by specifying `-Resolve:$false`.
