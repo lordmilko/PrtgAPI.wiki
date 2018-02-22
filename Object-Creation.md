@@ -403,10 +403,10 @@ A brand new device can be created under an existing group or probe via the `Add-
 ```powershell
 C:\> Get-Probe contoso | Add-Group Servers
 
-Name                Id      Status      Probe          Devices    Up        Down  Down   Warning  Paused
+Name       Id      Status    Probe      Devices    Up        Down  Down   Warning  Paused
                                                                   Sensors         (Ack)
-----                --      ------      -----          -------    --------  ----  -----  -------  ------
-Servers             2070    Up          Contoso        0          0         0     0      0        0
+----       --      ------    -----      -------    --------  ----  -----  -------  ------
+Servers    2070    Up        Contoso    0          0         0     0      0        0
 ```
 
 For scenarios in which you wish to specify advanced properties of an advanced at the time of group creation this can be performed by creating a set of `NewGroupParameters` via the `New-GroupParameters` cmdlet.
