@@ -61,8 +61,6 @@ For information on creating custom sensor parameter objects for creating sensor 
 
 ### Sensor Targets
 
-***From PrtgAPI 0.7.4***
-
 Many sensors within PRTG can apply to dynamic resources, based on the capabilities of a PRTG Probe or target device. PrtgAPI is capable of enumerating certain sensor targets, to assist in the creation of object parameters for creating new sensors.
 
 | Method              | Sensor Type | Description                                     |
@@ -89,8 +87,6 @@ Objects that are resolved from a device can be utilized for creating sensors on 
 For sensor targets whose internal string representation is simple (such as EXE/Script sensors), PrtgAPI supports implicit conversions from strings to these types. For parameter types that support specifying a number of targets in a single request (such as WMI Service sensors), PRTG will fail to fully process the request in the event the request is of an excessive size (generally 60 items or greater). To prevent this from happening, PrtgAPI automatically splits your request into a series of smaller requests, however if you find yourself experiencing issues, this is something to be aware of.
 
 ### Device Creation
-
-***From PrtgAPI 0.7.4***
 
 A brand new device can be created under an existing group or probe via the `AddDevice` method.
 
@@ -122,8 +118,6 @@ While the PRTG UI allows specifying a vast array of properties on a device at th
 Note that PRTG does not return any information as to the newly created device. As such, you will manually need to retrieve the new device yourself, based on its name and where you created it.
 
 ### Group Creation
-
-***From PrtgAPI 0.7.4***
 
 A brand new group can be created under an existing group or probe via the `AddGroup` method.
 
@@ -226,7 +220,7 @@ Sensor parameters can be created with the `New-SensorParameters` cmdlet.
 
 PrtgAPI supports the creation of the following sensor types:
 * EXE/Script Advanced
-* WMI Service ***(from PrtgAPI 0.7.4)***
+* WMI Service
 
 ```powershell
 # Create a new set of parameters for creating a new EXE/Script Advanced sensor
@@ -269,8 +263,6 @@ Parameters that are required by the sensor (such as the `ExeFile` of an EXE/Scri
 For information on creating custom sensor parameter objects for creating sensor types not currently supported by PrtgAPI, see [[Custom Parameters]].
 
 ### Sensor Targets
-
-***From PrtgAPI 0.7.4***
 
 Many sensors within PRTG can apply to dynamic resources, based on the capabilities of a PRTG Probe or target device. PrtgAPI is capable of enumerating certain sensor targets via the `Get-SensorTarget` cmdlet, assisting in the creation of object parameters for creating new sensors.
 
@@ -361,8 +353,6 @@ Parameters created normally through `New-SensorParameters` cannot be piped to `A
 
 ### Device Creation
 
-***From PrtgAPI 0.7.4***
-
 A brand new device can be created under an existing group or probe via the `Add-Device` cmdlet.
 
 ```powershell
@@ -395,8 +385,6 @@ Get-Probe contoso | Add-Device $params
 By default Add-Device will attempt to resolve the new device created under the parent object. As PRTG does not return the ID of the created object, PrtgAPI performs this by diffing the devices present under the parent before and after the device is created. While this is generally very reliable, in the event something or someone else creates another new device with the same name under the parent object in the time period between the first and second diff, that object will also be returned in objects returned by `Add-Device`. If you do not wish to resolve the created object, this behavior can be disabled by specifying `-Resolve:$false`.
 
 ### Group Creation
-
-***From PrtgAPI 0.7.4***
 
 A brand new device can be created under an existing group or probe via the `Add-Group` cmdlet.
 
@@ -453,7 +441,7 @@ If a host is not specified for a device, PrtgAPI will automatically use the `Hos
 
 **Note: when a device is cloned, [PRTG will automatically perform an auto-discovery](https://www.paessler.com/manuals/prtg/clone_object) of the cloned device based on the auto-discovery mode of the device. This property can be modified in bulk by setting the `AutoDiscoveryMode` property to `Manual`. For more information, see [[Property Manipulation]].**
 
-For scenarios in which you simply wish to copy a `NotificationTrigger` from one object to another, the `Clone-Object` cmdlet provides a convenience parameter set to save you from first having to wrap the trigger up in a set of `TriggerParameters` *then* add the trigger to the new object ***(from PrtgAPI 0.7.4)***
+For scenarios in which you simply wish to copy a `NotificationTrigger` from one object to another, the `Clone-Object` cmdlet provides a convenience parameter set to save you from first having to wrap the trigger up in a set of `TriggerParameters` *then* add the trigger to the new object
 
 ```powershell
 # Copy all triggers from the contoso probe to the object with ID 5678
