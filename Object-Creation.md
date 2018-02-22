@@ -461,7 +461,7 @@ Get-Probe contoso | Get-Trigger | Clone-Object 5678
 In *Clone From* mode, a single sensor, device or group is cloned to one or more probes, groups or devices.
 
 ```powershell
-# Clone the object with ID 2002 to all of your Exchange Servers
+# Clone the sensor with ID 2002 to all of your Exchange Servers
 Get-Device *exch* | Clone-Object -SourceId 2002
 ```
 
@@ -471,6 +471,7 @@ When operating in *Clone From* mode, you'll typically be cloning your source obj
 # Clone the sensor with ID 2002 from the Exchange Server named exch-1
 Get-Device *exch* | where name -ne exch-1 | Clone-Object -SourceId 2002
 ```
+PrtgAPI will validate that the specified object ID refers to a valid sensor, device or group, however will not validate that the specified object ID is a valid child of the specified parent. Attempting to clone an object into an invalid parent (such as cloning a group into a device) will generate an error from PRTG, resulting in a `PrtgRequestException`
 
 #### Object Resolution
 
