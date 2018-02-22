@@ -411,7 +411,15 @@ By default Add-Group will attempt to resolve the new group created under the par
 
 ### Cloning
 
-Sensors, Devices and Groups can be cloned with PrtgAPI via the `Clone-Sensor`, `Clone-Device` and `Clone-Group` cmdlets respectively.
+Sensors, Devices, Groups and Triggers can be cloned with PrtgAPI via the `Clone-Object` cmdlet.
+
+`Clone-Object` supports two modes of cloning
+* *Clone To*: `<source> | Clone-Object <destination>`
+* *Clone From*: `<destination> | Clone-Object -SourceId <source>`
+
+#### Clone To
+
+In *Clone To* mode, one or more source objects are cloned to a specified destination ID
 
 ```powershell
 # Clone a ping sensor into the device with ID 1001
@@ -447,6 +455,24 @@ For scenarios in which you simply wish to copy a `NotificationTrigger` from one 
 # Copy all triggers from the contoso probe to the object with ID 5678
 Get-Probe contoso | Get-Trigger | Clone-Object 5678
 ```
+
+#### Clone From
+
+In *Clone From* mode, a single sensor, device or group is cloned to one or more probes, groups or devices.
+
+```powershell
+# Clone the object with ID 2002 to all of your Exchange Servers
+Get-Device *exch* | Clone-Object -SourceId 2002
+```
+
+When operating in *Clone From* mode, you'll typically be cloning your source object similar to those you'll be cloning to (i.e. you created a sensor on one Exchange Server, now want to copy it to all the others). To avoid creating duplicate sensors, you should filter out the parent of the object you're cloning from
+
+```powershell
+# Clone the sensor with ID 2002 from the Exchange Server named exch-1
+Get-Device *exch* | where name -ne exch-1 | Clone-Object -SourceId 2002
+```
+
+#### Object Resolution
 
 When an object has been cloned, by default it will be paused, requiring the object be unpaused either via the PRTG UI or via a call to `Resume-Object`. As such, all `Clone-*` cmdlets will automatically attempt to resolve the object ID of the object created by PRTG into its resultant object that would typically be returned from either `Get-Sensor`, `Get-Device` or `Get-Probe` to use in further processing.
 
