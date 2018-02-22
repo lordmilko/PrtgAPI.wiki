@@ -219,7 +219,7 @@ Type        ObjectId SubId Inherited ParentId Latency Condition Threshold Units 
 Change      1        8     False     1                Change                         Ticket Notification
 ```
 
-By default, `Add-NotificationTrigger` will attempt to resolve the created trigger to its resultant `NotificationTrigger` object. If you do not wish to retrieve the created trigger, you can disable this functionality by specifying `-Resolve:$false`. (***from PrtgAPI 0.7.4***)
+By default, `Add-NotificationTrigger` will attempt to resolve the created trigger to its resultant `NotificationTrigger` object. If you do not wish to retrieve the created trigger, you can disable this functionality by specifying `-Resolve:$false`.
 
 `TriggerParameters` can also be created from existing `NotificationTrigger` objects, for scenarios in which you either wish to directly clone an existing trigger to another object, or scenarios in which you wish to use an existing trigger as a "template" for a new trigger you are trying to create.
 
