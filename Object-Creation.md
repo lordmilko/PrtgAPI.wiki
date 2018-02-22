@@ -278,7 +278,7 @@ Many sensors within PRTG can apply to dynamic resources, based on the capabiliti
 
 * The slow way
 * The fast way
-* *420 blaze it*
+* *420 blaze it!*
 
 ```powershell
 # List all EXE/Script files that can be used for creating EXE/Script Advanced sensors
