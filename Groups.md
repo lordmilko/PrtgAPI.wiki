@@ -59,7 +59,7 @@ When chaining results, consider whether your results could be acquired quicker b
 
 ### Group Recursion
 
-When querying PRTG for the sensors that belong to a specified group, by default PRTG will only traverse the devices directly under the specified group. As such, any groups nested one or more levels deep will not return their child sensors. PrtgAPI does ***not*** automatically account for this via the C# API. This logic can easily be implemented however by analysing the `TotalSensors`, `TotalDevices` and `TotalGroups` properties of the specified parent group. For an example implementation of this, please see the method `GetDevices.GetAdditionalRecords`. (***from PrtgAPI 0.7.4***)
+When querying PRTG for the sensors that belong to a specified group, by default PRTG will only traverse the devices directly under the specified group. As such, any groups nested one or more levels deep will not return their child sensors. PrtgAPI does ***not*** automatically account for this via the C# API. This logic can easily be implemented however by analysing the `TotalSensors`, `TotalDevices` and `TotalGroups` properties of the specified parent group. For an example implementation of this, please see the method `GetDevices.GetAdditionalRecords`.
 
 ## PowerShell
 
@@ -140,7 +140,7 @@ For more information on `New-SearchFilter` see [[Filters]]
 
 When querying PRTG for the sensors that belong to a specified group, by default PRTG will only traverse the devices directly under the specified group. As such, any groups nested one or more levels deep will not return their child sensors.
 
-To account for this, the `Get-Sensor`, `Get-Device` and `Get-Group` cmdlets will automatically recurse all child groups under the specified parent group until all sensors, devices or groups have been retrieved. If you do not wish to recurse child objects, this behavior can be disabled by specifying `-Recurse:$false` (***from PrtgAPI 0.7.4***)
+To account for this, the `Get-Sensor`, `Get-Device` and `Get-Group` cmdlets will automatically recurse all child groups under the specified parent group until all sensors, devices or groups have been retrieved. If you do not wish to recurse child objects, this behavior can be disabled by specifying `-Recurse:$false`
 
 ```powershell
 # Only retrieve the sensors from the devices directly under
