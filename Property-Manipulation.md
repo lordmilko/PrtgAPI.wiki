@@ -42,9 +42,9 @@ Channel objects do not have a separate method for retrieving their properties, a
 
 To view a list of all properties currently supported by PrtgAPI, please [install](Installation) the PowerShell version of PrtgAPI and run one of the following commands
 
-* `Get-Help about_ObjectSettings`
-* `Get-Help about_SensorSettings`
-* `Get-Help about_ChannelSettings`
+* `Get-Help ObjectSettings`
+* `Get-Help SensorSettings`
+* `Get-Help ChannelSettings`
 
 ### Modifying Properties
 
@@ -157,9 +157,9 @@ CalculateUptime.sql
 
 Object properties currently supported by PrtgAPI are documented across several PowerShell help articles. For more information, please see the following documents
 
-* `Get-Help about_SensorSettings` - Sensors
-* `Get-Help about_ObjectSettings` - Devices, Groups and Probes
-* `Get-Help about_ChannelSettings` - Channels
+* `Get-Help SensorSettings` - Sensors
+* `Get-Help ObjectSettings` - Devices, Groups and Probes
+* `Get-Help ChannelSettings` - Channels
 
 ### Modifying Properties
 
