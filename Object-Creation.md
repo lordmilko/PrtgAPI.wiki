@@ -229,7 +229,7 @@ $params = New-SensorParameters ExeXml "Awesome Sensor"
 
 When creating sensor parameters, at a minimum the sensor type must be specified. `New-SensorParameters` supports specifying two values (`-First` and `-Second`) for populating the most critical fields of the sensor (typically its *name* and *target*). If a name is required and `-First` is not specified, the parameters will use the default name PRTG would use for the specified sensor type.
 
-For more information on how `-First` and `-Second` are used for each sensor type, see `Get-Help about_SensorParameters`
+For more information on how `-First` and `-Second` are used for each sensor type, see `Get-Help SensorParameters`
 
 ```powershell
 # Create a new set of sensor parameters, specifying the script name as a
