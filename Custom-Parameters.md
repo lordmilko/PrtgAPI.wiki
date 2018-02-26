@@ -187,7 +187,7 @@ Get-Device -Id 1001 | Add-Sensor $params
 
 When constructing unsupported sensor parameters, PrtgAPI will validate that at a minimum the `name_` and `sensortype` parameters have been specified. If either of these is not specified, PrtgAPI will throw an `InvalidOperationException` specifying the value that was missing.
 
-Note that unlike C#, PowerShell's sensors will always completely overwrite the underlying set of custom parameters that would have been created from the `RawSensorParameters` constructor. As such, all values should be included in the parameters hashtable.
+Note that unlike C#, PowerShell's method of initializing sensor parameters will always completely overwrite the underlying set of custom parameters that would have been created from the `RawSensorParameters` constructor. As such, all values should be included in the parameters hashtable.
 
 In practice however, it is only necessary to specify values that absolutely require values (such as the name, sensor type and EXE file). If any optional fields are not specified, PRTG will assign these their default values.
 
