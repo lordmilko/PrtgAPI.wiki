@@ -31,7 +31,7 @@ PrtgAPI supports the creation of the following sensor types:
 var parameters = new ExeXmlSensorParameters("testScript.ps1");
 ```
 
-All properties of a sensor parameters can object can be specified in the object's constructor. Any values that are not specified will be instantiated with their default values (shown via IntelliSense). PrtgAPI is capable of querying PRTG for certain sensor types for a list of all supported *sensor targets* that can be used with that sensor (such as a list of EXE/Script files present on a device's probe, or a list of WMI Services that are installed on a device). For more information, see [Sensor Targets](#sensor-targets) below.
+All properties of a sensor parameters object can be specified in the object's constructor. Any values that are not specified will be instantiated with their default values (shown via IntelliSense). PrtgAPI is capable of querying PRTG for certain sensor types for a list of all supported *sensor targets* that can be used with that sensor (such as a list of EXE/Script files present on a device's probe, or a list of WMI Services that are installed on a device). For more information, see [Sensor Targets](#sensor-targets) below.
 
 In order to add a sensor, call the `AddSensor` method with the ID of the device the sensor will apply to, as well as the parameters that define the sensor to create.
 
