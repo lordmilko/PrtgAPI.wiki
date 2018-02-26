@@ -163,7 +163,7 @@ var sensor = client.GetSensors(Property.Id, 1001).First();
 var newSensorId = client.CloneObject(sensor.Id, $"Clone of {sensor}", sensor.ParentId);
 ```
 
-**Note: when a device is cloned, [PRTG will automatically perform an auto-discovery](https://www.paessler.com/manuals/prtg/clone_object) of the cloned device based on the auto-discovery mode of the device. This property can be modified in bulk by setting the `AutoDiscoveryMode` property to `Manual`. For more information, see [[Property Manipulation]].**
+**Note: when a device is cloned, [PRTG may automatically perform an auto-discovery](https://www.paessler.com/manuals/prtg/clone_object) of the cloned device depending on the auto-discovery mode of the device. This property can be modified in bulk by setting the `AutoDiscoveryMode` property to `Manual`. For more information, see [[Property Manipulation]].**
 
 When an object is cloned PRTG will return the object ID of the resultant object. As cloned objects are paused by default, you will likely want to execute a *Resume* request via the `ResumeObject` method
 
@@ -448,7 +448,7 @@ $newDevice = Get-Device -Id 1000 | Clone-Object 2001 "dc-2" "dc-2.contoso.local"
 ```
 If a host is not specified for a device, PrtgAPI will automatically use the `Host` property of the input object.
 
-**Note: when a device is cloned, [PRTG will automatically perform an auto-discovery](https://www.paessler.com/manuals/prtg/clone_object) of the cloned device based on the auto-discovery mode of the device. This property can be modified in bulk by setting the `AutoDiscoveryMode` property to `Manual`. For more information, see [[Property Manipulation]].**
+**Note: when a device is cloned, [PRTG may automatically perform an auto-discovery](https://www.paessler.com/manuals/prtg/clone_object) of the cloned device depending on the auto-discovery mode of the device. This property can be modified in bulk by setting the `AutoDiscoveryMode` property to `Manual`. For more information, see [[Property Manipulation]].**
 
 For scenarios in which you simply wish to copy a `NotificationTrigger` from one object to another, the `Clone-Object` cmdlet provides a convenience parameter set to save you from first having to wrap the trigger up in a set of `TriggerParameters` *then* add the trigger to the new object
 
