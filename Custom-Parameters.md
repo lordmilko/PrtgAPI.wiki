@@ -151,7 +151,7 @@ internal class ScriptName
 }
 ```
 
-For complete examples on defining sensor parameter types, see [ExeXmlSensorParameters](https://github.com/lordmilko/PrtgAPI/tree/master/PrtgAPI/Parameters/ObjectManipulation/Sensors/ExeXmlSensorParameters.cs) and [ExeXmlRawSensorParameters](https://github.com/lordmilko/PrtgAPI/tree/master/PrtgAPI.Tests.IntegrationTests/ActionTests/Types/ExeXmlRawSensorParameters.cs).
+For complete examples on defining sensor parameter types, see [ExeXmlSensorParameters](https://github.com/lordmilko/PrtgAPI/blob/master/PrtgAPI/Parameters/ObjectManipulation/NewObjectParameters/ExeXmlSensorParameters.cs) and [ExeXmlRawSensorParameters](https://github.com/lordmilko/PrtgAPI/tree/master/PrtgAPI.Tests.IntegrationTests/ActionTests/Types/ExeXmlRawSensorParameters.cs).
 
 ## PowerShell
 
