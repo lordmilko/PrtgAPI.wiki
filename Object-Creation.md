@@ -375,7 +375,7 @@ $device = Get-Probe contoso | Add-Device dc-1
 $device | Set-ObjectProperty Hostv6 "2001:db8:370:7334" -PassThru | Start-AutoDiscovery
 ```
 
-For scenarios in which you wish to specify advanced properties of an advanced at the time of device creation (such as the auto-discovery schedule) this can be performed by creating a set of `NewDeviceParameters` via the `New-DeviceParameters` cmdlet.
+For scenarios in which you wish to specify advanced properties of an advanced at the time of device creation (such as the auto-discovery schedule or use IPv6 without having to call `Set-ObjectProperty`) this can be performed by creating a set of `NewDeviceParameters` via the `New-DeviceParameters` cmdlet.
 
 ```powershell
 # Create a new device named "dc-1" with an IPv6 Address
