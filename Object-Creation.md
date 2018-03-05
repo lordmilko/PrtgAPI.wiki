@@ -375,7 +375,7 @@ $device = Get-Probe contoso | Add-Device dc-1
 $device | Set-ObjectProperty Hostv6 "2001:db8:370:7334" -PassThru | Start-AutoDiscovery
 ```
 
-For scenarios in which you wish to specify advanced properties of an advanced at the time of device creation (such as the auto-discovery schedule or use IPv6 without having to call `Set-ObjectProperty`) this can be performed by creating a set of `NewDeviceParameters` via the `New-DeviceParameters` cmdlet.
+For scenarios in which you wish to specify advanced properties of a device at the time of device creation (such as the auto-discovery schedule or use IPv6 without having to call `Set-ObjectProperty`) this can be performed by creating a set of `NewDeviceParameters` via the `New-DeviceParameters` cmdlet.
 
 ```powershell
 # Create a new device named "dc-1" with an IPv6 Address
@@ -399,7 +399,7 @@ Name       Id      Status    Probe      Devices    Up        Down  Down   Warnin
 Servers    2070    Up        Contoso    0          0         0     0      0        0
 ```
 
-For scenarios in which you wish to specify advanced properties of an advanced at the time of group creation this can be performed by creating a set of `NewGroupParameters` via the `New-GroupParameters` cmdlet.
+For scenarios in which you wish to specify advanced properties of a group at the time of group creation this can be performed by creating a set of `NewGroupParameters` via the `New-GroupParameters` cmdlet.
 
 ```powershell
 # Add a new group called "Servers" to the Contoso probe with a custom
