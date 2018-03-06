@@ -64,6 +64,8 @@ var filters = new[]
     new SearchFilter(Property.ParentId, 1003),
     new SearchFilter(Property.Name, "ping")
 }
+
+var sensors = client.GetSensors(filters);
 ```
 If a comma is specified in the string specified with `FilterOperator.Contains`, PRTG will perform a logical AND on all specified substrings
 ```c#
