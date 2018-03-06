@@ -26,6 +26,7 @@ User Guide
 * [[Historical Information]]
 * [[Object Organization]]
 * [[Administrative Tools]]
+* [[Troubleshooting]]
 * [[Store Credentials]]
 * [[Examples]]
 
