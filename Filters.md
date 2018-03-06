@@ -65,6 +65,11 @@ var filters = new[]
     new SearchFilter(Property.Name, "ping")
 }
 ```
+If a comma is specified in the string specified with `FilterOperator.Contains`, PRTG will perform a logical AND on all specified substrings
+```c#
+//Get all devices whose name contains both "xap" and "dc"
+var devices = GetDevices(Property.Name, FilterOperator.Contains, "xap,dc");
+```
 
 When filtering based on relationship of an object to other objects, the `ParentId` property can be used to uniquely identify an objects parent (i.e. the device of a probe, the group of a device, etc). Note that `Device`, `Group` and `Probe` properties *do not* uniquely identify an object. These properties allow specifying the *name* of an object. As such, the following command
 
