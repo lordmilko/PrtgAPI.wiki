@@ -5,11 +5,13 @@
     * [Acknowledge](#acknowledge)
     * [Simulate Error](#simulate-error)
     * [Resume](#resume)
+    * [Refresh](#refresh)
 * [PowerShell](#powershell)
     * [Pause](#pause-1)
     * [Acknowledge](#acknowledge-1)
     * [Simulate Error](#simulate-error-1)
     * [Resume](#resume-1)
+    * [Refresh](#refresh-1)
 
 ## Overview
 
@@ -85,6 +87,15 @@ foreach(var sensor in pausedSensors)
 {
     client.ResumeObject(sensor.Id);
 }
+```
+
+### Refresh
+
+Sensor objects will automatically periodically refresh themselves according to their defined `Interval`. If you wish to manually force a refresh of a sensor however (or on all child sensors of a parent object) this can be performed via the `RefreshObject` method
+
+```c#
+//Refresh the object with ID 3002
+client.RefreshObject(3002);
 ```
 
 ## PowerShell
@@ -163,3 +174,18 @@ Get-Sensor -Status PausedByUser | Resume-Object
 ```powershell
 # Resume all objects in a simulated error state
 flt message contains simulated | Get-Sensor | Resume-Object
+
+### Refresh
+
+Sensor objects will automatically periodically refresh themselves according to their defined `Interval`. If you wish to manually force a refresh of a sensor however (or on all child sensors of a parent object) this can be performed via the `Refresh-Object` cmdlet
+
+```c#
+# Refresh the sensor with ID 3002
+Get-Sensor -Id 3002 | Refresh-Object
+```
+## See Also
+
+* [[Sensors]]
+* [[Devices]]
+* [[Groups]]
+* [[Probes]]
