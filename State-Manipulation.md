@@ -174,12 +174,13 @@ Get-Sensor -Status PausedByUser | Resume-Object
 ```powershell
 # Resume all objects in a simulated error state
 flt message contains simulated | Get-Sensor | Resume-Object
+```
 
 ### Refresh
 
 Sensor objects will automatically periodically refresh themselves according to their defined `Interval`. If you wish to manually force a refresh of a sensor however (or on all child sensors of a parent object) this can be performed via the `Refresh-Object` cmdlet
 
-```c#
+```powershell
 # Refresh the sensor with ID 3002
 Get-Sensor -Id 3002 | Refresh-Object
 ```
