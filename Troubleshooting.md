@@ -19,5 +19,6 @@ The most common type of logging used by PrtgAPI is emitting the HTTP URL that wa
 PrtgAPI cmdlets are capable of emitting verbose logging information, including the HTTP URL they are executing, based on the value of the *Verbose Action Preference*, controlled via `$VerboseActionPreference` or by specifying `-Verbose` to the cmdlet you wish to analyze
 
 ```powershell
-Get-Device -Verbose | Get-Sensor | Pause-Object -Verbose
-```
+C:\> Get-Device -Verbose | Get-Sensor | Pause-Object -Forever -Verbose
+
+VERBOSE: Get-Device: Synchronously executing request http://prtg.example.com/api/table.xml?content=devices...
