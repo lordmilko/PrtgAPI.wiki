@@ -167,8 +167,9 @@ When a sensor has been put into a simulated error state, it will remain in that 
 Monitoring of an object that has been paused or put into a simulated error state can be resumed via the `Resume-Object` cmdlet
 
 ```powershell
-# Resume monitoring of all sensors that may have been directly paused (i.e. not by having paused their parent
-# object going down). If the parent object was manually paused, any child objects will be PausedByUser as well
+# Resume monitoring of all sensors that may have been directly paused (i.e. not by having
+# paused their parent object going down). If the parent object was manually paused, any
+# child objects will be PausedByUser as well
 Get-Sensor -Status PausedByUser | Resume-Object
 ```
 ```powershell
