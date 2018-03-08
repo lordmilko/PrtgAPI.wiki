@@ -50,12 +50,17 @@ var parameters = new ExeXmlSensorParameters("super important.ps1", "Super Import
 };
 
 //Add the sensor to the device with ID 2001
-client.AddSensor(2001, parameters);
+var sensors = client.AddSensor(2001, parameters);
 ```
 
 Parameters that are required by a sensor (such as the ExeFile of an EXE/Script Advanced sensor) are validated by `AddSensor` when the sensor is added. If a required field is missing a value, PrtgAPI will throw an `InvalidOperationException` specifying the property whose value was invalid.
 
-Note that PRTG does not return any information as to the newly created sensor. As such, you will manually need to retrieve the new sensor yourself, based on its name and where you created it.
+By default PrtgAPI will resolve any new sensors to their resultant `Sensor` objects. Based on the type of sensor parameters specified, one or more sensors will be returned. If you do not wish to perform object resolution, this behavior can be disabled by setting the optional parameter `resolve` to `false`. If object resolution is disabled, `AddSensor` will return `null`.
+
+```c#
+//Add new sensors to the object with ID 2001 without resolving them
+client.AddSensor(2001, parameters, false);
+```
 
 For information on creating custom sensor parameter objects for creating sensor types not currently supported by PrtgAPI, see [[Custom Parameters]].
 
@@ -79,10 +84,10 @@ var deviceId = 1001;
 var services = client.Targets.GetWmiServices(deviceId).Where(s => s.Name.Contains("PRTG")).ToArray();
 var parameters = new WmiServiceSensorParameters(services);
 
-client.AddSensor(deviceId, parameters);
+var sensors = client.AddSensor(deviceId, parameters);
 ```
 
-Objects that are resolved from a device can be utilized for creating sensors on any device. In the event the sensor target is not valid for the specified device, PRTG create the sensor anyway, where it will behave as if the target used to exist but has since been deleted, displaying an error on the sensor that the target cannot be found.
+Targets that are resolved from a device can be utilized for creating sensors on any device. In the event the sensor target is not valid for the specified device, PRTG create the sensor anyway, where it will behave as if the target used to exist but has since been deleted, displaying an error on the sensor that the target cannot be found.
 
 For sensor targets whose internal string representation is simple (such as EXE/Script sensors), PrtgAPI supports implicit conversions from strings to these types. For parameter types that support specifying a number of targets in a single request (such as WMI Service sensors), PRTG will fail to fully process the request in the event the request is of an excessive size (generally 60 items or greater). To prevent this from happening, PrtgAPI automatically splits your request into a series of smaller requests, however if you find yourself experiencing issues, this is something to be aware of.
 
@@ -96,7 +101,7 @@ The easiest way to create a new device is to call `AddDevice` with a parent ID, 
 //Create a new device named "dc-1" under the object with ID 3001 targeting IP Address
 //192.168.0.1 specifying when the device is created it should automatically perform
 //an auto discovery (by default no auto discovery is performed)
-client.AddDevice(3001, "dc-1", "192.168.0.1", AutoDiscoveryMode.Automatic);
+var device = client.AddDevice(3001, "dc-1", "192.168.0.1", AutoDiscoveryMode.Automatic);
 ```
 
 For scenarios in which you wish to specify more advanced properties at the time of object creation, a set of `NewDeviceParameters` must be created specifying the settings to use on the new device.
@@ -111,12 +116,17 @@ var parameters = new NewDeviceParameters("dc-1", "192.168.0.1")
     AutoDiscoverySchedule = AutoDiscoverySchedule.Weekly
 };
 
-client.AddDevice(3001, parameters);
+var device = client.AddDevice(3001, parameters);
 ```
 
 While the PRTG UI allows specifying a vast array of properties on a device at the time of creation, for maintainability purposes PrtgAPI only supports the most critical properties pertinent to device objects. If you wish to modify any other properties of the device, this can be done so after the device is created via the [SetObjectProperty](Property-Manipulation#modifying-properties) method.
 
-Note that PRTG does not return any information as to the newly created device. As such, you will manually need to retrieve the new device yourself, based on its name and where you created it.
+By default PrtgAPI will resolve any new devices to their resultant `Device` objects. As PRTG does not return any information about the created devices, PrtgAPI uses a *diff based resolution mechanism* to identify the newly created object. In the event an identical device is created under the specified parent object while resolution is occurring, PrtgAPI will throw an `ObjectResolutionException` specifying the Object IDs of the devices found. If you do not wish to perform object resolution, this behavior can be disabled by setting the optional parameter `resolve` to `false`. If object resolution is disabled, `AddDevice` will return `null`.
+
+```c#
+//Add a new device without resolving it
+client.AddDevice(1001, "dc-1", "192.168.0.1", resolve: false);
+```
 
 ### Group Creation
 
@@ -126,7 +136,7 @@ The easiest way to create a new group is to call `AddGroup` with just a parent I
 
 ```c#
 //Create a new group named "Servers" under the object with ID 3003
-client.AddGroup(3003, "Servers");
+var group = client.AddGroup(3003, "Servers");
 ```
 
 For scenarios in which you wish to specify more advanced properties at the time of object creation, a set of `NewGroupParameters` must be created specifying the settings to use on the new group.
@@ -135,12 +145,17 @@ For scenarios in which you wish to specify more advanced properties at the time 
 //Create a new group named "Servers" under the object with ID 3003
 var parameters = new NewGroupParameters("Servers");
 
-client.AddGroup(3003, parameters);
+var group = client.AddGroup(3003, parameters);
 ```
 
 While the PRTG UI allows specifying a vast array of properties on a group at the time of creation, for maintainability purposes PrtgAPI only supports the most critical properties pertinent to group objects. If you wish to modify any other properties of the group, this can be done so after the group is created via the [SetObjectProperty](Property-Manipulation#modifying-properties) method.
 
-Note that PRTG does not return any information as to the newly created group. As such, you will manually need to retrieve the new group yourself, based on its name and where you created it.
+By default PrtgAPI will resolve any new groups to their resultant `Group` objects. As PRTG does not return any information about the created group, PrtgAPI uses a *diff based resolution mechanism* to identify the newly created object. In the event an identical group is created under the specified parent object while resolution is occurring, PrtgAPI will throw an `ObjectResolutionException` specifying the Object IDs of the groups found. If you do not wish to perform object resolution, this behavior can be disabled by setting the optional parameter `resolve` to `false`. If object resolution is disabled, `AddGroup` will return `null`.
+
+```c#
+//Create a new group named "Servers" under the object with ID 3003 without resolving it
+client.AddGroup(3003, "Servers", false);
+```
 
 ### Cloning
 
