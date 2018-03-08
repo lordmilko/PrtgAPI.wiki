@@ -525,5 +525,6 @@ The `Start-AutoDiscovery` cmdlet is capable of executing in *PassThru Mode*. For
 * [[Sensors]]
 * [[Devices]]
 * [[Groups]]
+* [[Notification Triggers]]
 * [[Property Manipulation]]
 * [ScanningInterval Type](Property-Manipulation#wrapper-types)
