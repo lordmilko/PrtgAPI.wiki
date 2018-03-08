@@ -108,6 +108,18 @@ Contoso (New York)  2001    Up          20         2         30       2     3   
 Get-Probe -Tags Remote_Branch
 ```
 
+When filtering by tags, PrtgAPI provides two parameters that can be used
+* `-Tags`: Filter for objects that contain *all* specified tags
+* `-Tag`: Filter for objects that contain *any* specified tags
+
+```powershell
+# Get all probes in Manhattan, New York
+Get-Probe -Tags ny,manhattan
+
+# Get all Manhattan and Queens probes
+Get-Probe -Tag manhattan,queens
+```
+
 `Get-Probe` can be used as the input to `Get-Sensor`, `Get-Device` and `Get-Group` cmdlets, allowing you to easily filter based on a set of specified criteria
 
 ```powershell
