@@ -106,6 +106,18 @@ app1                2197    PausedByUser      Servers         Local Probe
 Get-Device -Tags C_OS_WIN
 ```
 
+When filtering by tags, PrtgAPI provides two parameters that can be used
+* `-Tags`: Filter for objects that contain *all* specified tags
+* `-Tag`: Filter for objects that contain *any* specified tags
+
+```powershell
+# Get all devices in Manhattan, New York
+Get-Device -Tags ny,manhattan
+
+# Get all Manhattan and Queens devices
+Get-Device -Tag manhattan,queens
+```
+
 `Get-Device` accepts a both `Group` and `Probe` objects via the pipeline. When an object is piped to `Get-Device`, the object is used as a filter in conjunction with any other filters that may be specified
 
 ```powershell
