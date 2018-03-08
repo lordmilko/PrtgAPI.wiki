@@ -113,6 +113,18 @@ Servers             2070    PausedByUser  Local Probe    8          14        8 
 Get-Group -Tags C_OS_VMware
 ```
 
+When filtering by tags, PrtgAPI provides two parameters that can be used
+* `-Tags`: Filter for objects that contain *all* specified tags
+* `-Tag`: Filter for objects that contain *any* specified tags
+
+```powershell
+# Get all groups in Manhattan, New York
+Get-Groups -Tags ny,manhattan
+
+# Get all Manhattan and Queens groups
+Get-Groups -Tag manhattan,queens
+```
+
 `Get-Group` accepts both `Group` and `Probe` objects via the pipeline. When an object is piped to `Get-Group`, the object is used as a filter in conjunction with any other filters that may be specified
 
 ```powershell
