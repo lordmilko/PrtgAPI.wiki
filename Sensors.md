@@ -110,6 +110,18 @@ CPU                2015    exch1       Servers         Remote Probe    Up
 Get-Sensor -Tags wmipagefilesensor
 ```
 
+When filtering by tags, PrtgAPI provides two parameters that can be used
+* `-Tags`: Filter for objects that contain *all* specified tags
+* `-Tag`: Filter for objects that contain *any* specified tags
+
+```powershell
+# Get all New York WMI CPU Load Sensors
+Get-Sensor -Tags ny,wmicpu*
+
+# Get all WMI CPU Load and WMI Memory Sensors
+Get-Sensor -Tag wmicpu*,wmimem*
+```
+
 `Get-Sensor` accepts a variety of objects via the pipeline. This allows you to chain cmdlets together to filter down results
 
 ```powershell
