@@ -30,7 +30,7 @@ All notification trigger types (state, volume, threshold, etc) share a common `N
 
 ### Add
 
-Brand new triggers can be defined on objects using the `AddNotificationTriggers` method. Due to the number of fields that can be defined on notification triggers across the variety of notification trigger types, in order to add (or modify) a notification trigger a `TriggerParameters` object must be defined.
+Brand new triggers can be defined on objects using the `AddNotificationTrigger` method. Due to the number of fields that can be defined on notification triggers across the variety of notification trigger types, in order to add (or modify) a notification trigger a `TriggerParameters` object must be defined.
 
 PrtgAPI defines the following trigger parameter types for each type of notification trigger supported by PRTG
 
@@ -53,7 +53,7 @@ var params = new StateTriggerParameters(1001)
     Latency = 40
 };
 
-client.AddNotificationTrigger(params);
+var trigger = client.AddNotificationTrigger(params);
 ```
 Or can be based on an existing trigger
 ```c#
@@ -74,10 +74,17 @@ var params = new ThresholdTriggerParameters(2002, trigger)
 };
 
 //Add the trigger to the target object
-client.AddNotificationTrigger(params);
+var newTrigger = client.AddNotificationTrigger(params);
 ```
 
 Not all objects support all notification trigger types. When a new notification trigger is added, PrtgAPI will automatically perform a lookup against the target object to determine the notification trigger types that are supported. If the specified trigger type is not applicable, an `InvalidTriggerTypeException` will be thrown listing the types that are supported.
+
+By default PrtgAPI will resolve any new triggers to their resultant `NotificationTrigger` objects. As PRTG does not return any information about the created trigger, PrtgAPI uses a *diff based resolution mechanism* to identify the newly created object. In the event an identical trigger is created under the specified parent object while resolution is occurring, PrtgAPI will throw an `ObjectResolutionException` specifying the `OnNotificationAction` of the triggers found. If you do not wish to perform object resolution, this behavior can be disabled by setting the optional parameter `resolve` to `false`. If object resolution is disabled, `AddNotificationTrigger` will return `null`.
+
+```c#
+//Add a new trigger without resolving it
+client.AddNotificationTrigger(params, false);
+```
 
 ### Modify
 
