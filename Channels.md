@@ -74,4 +74,5 @@ Get-Sensor | foreach { $_ | Get-Channel | Add-Member NoteProperty SensorName $_.
 
 ## See Also
 
+* [[Sensors]]
 * [[Property Manipulation]]
