@@ -38,7 +38,7 @@ To begin retrieving data from PRTG, please see [[Sensors]]
 To connect to a PRTG Server, call the `Connect-PrtgServer` cmdlet.
 
 ```powershell
-Connect-PrtgServer prtg.mycoolsite.com (Get-Credential)
+Connect-PrtgServer prtg.mycoolsite.com
 ```
 
 You will be prompted to enter your credentials. If you wish to use PrtgAPI in a script you can use the `New-Credential` cmdlet to create a `PSCredential` for you
