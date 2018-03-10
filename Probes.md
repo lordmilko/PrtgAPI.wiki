@@ -65,11 +65,11 @@ Probes can be retrieved with PowerShell via the `Get-Probe` cmdlet. (Note: for c
 ```powershell
 C:\> Get-Probe
 
-Name                Id      Status      Devices    Groups    Up       Down  Down   Warning  Paused
+Name                Id      Condition   Devices    Groups    Up       Down  Down   Warning  Paused
                                                              Sensors        (Ack)
-----                --      ------      -------    ------    -------  ----  -----  -------  ------
-Local Probe         1       Up          30         3         11       20    10     2        100
-Contoso (New York)  2001    Up          20         2         30       2     3      1        0
+----                --      ---------   -------    ------    -------  ----  -----  -------  ------
+Local Probe         1       Connected   30         3         11       20    10     2        100
+Contoso (New York)  2001    Connected   20         2         30       2     3      1        0
 ```
 
 PrtgAPI automatically formats `Probes` objects in a table, displaying the most relevant properties. To view all properties of probes, pipe your probesto `Format-List`
@@ -79,10 +79,10 @@ Get all probesnamed "Local Probe" (case insensitive)
 ```powershell
 C:\> Get-Probe "local probe"
 
-Name                Id      Status      Devices    Groups    Up       Down  Down   Warning  Paused
+Name                Id      Condition     Devices    Groups    Up       Down  Down   Warning  Paused
                                                              Sensors        (Ack)
-----                --      ------      -------    ------    -------  ----  -----  -------  ------
-Local Probe         1       Up          30         3         11       20    10     2        100
+----                --      ------        -------    ------    -------  ----  -----  -------  ------
+Local Probe         1       Connected     30         3         11       20    10     2        100
 ```
 
 Wildcards can also be used
@@ -96,11 +96,11 @@ Get-Probe *local*,*conto*
 ```powershell
 C:\> Get-Probe -Id 0,2001
 
-Name                Id      Status      Devices    Groups    Up       Down  Down   Warning  Paused
+Name                Id      Condition      Devices    Groups    Up       Down  Down   Warning  Paused
                                                              Sensors        (Ack)
-----                --      ------      -------    ------    -------  ----  -----  -------  ------
-Local Probe         1       Up          30         3         11       20    10     2        100
-Contoso (New York)  2001    Up          20         2         30       2     3      1        0
+----                --      ---------      -------    ------    -------  ----  -----  -------  ------
+Local Probe         1       Connected      30         3         11       20    10     2        100
+Contoso (New York)  2001    Connected      20         2         30       2     3      1        0
 ```
 
 ```powershell
