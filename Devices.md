@@ -80,9 +80,9 @@ Get all devices named "dc1" (case insensitive)
 ```powershell
 C:\> Get-Device dc1
 
-Name                Id      Status      Group           Probe
-----                --      ------      -----           -----
-dc1                 2001    Up          Servers         Local Probe
+Name                Id      Status    Host      Group           Probe
+----                --      ------    ----      -----           -----
+dc1                 2001    Up        10.0.0.1  Servers         Local Probe
 ```
 
 Wildcards can also be used
@@ -96,9 +96,9 @@ Get-Device *dc*
 ```powershell
 C:\> Get-Device -Id 2197
 
-Name                Id      Status            Group           Probe
-----                --      ------            -----           -----
-app1                2197    PausedByUser      Servers         Local Probe
+Name                Id      Status    Host      Group           Probe
+----                --      ------    ----      -----           -----
+app1                2197    Up        app1      Servers         Local Probe
 ```
 
 ```powershell
