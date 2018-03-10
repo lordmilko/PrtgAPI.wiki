@@ -96,11 +96,11 @@ Get-Probe *local*,*conto*
 ```powershell
 C:\> Get-Probe -Id 0,2001
 
-Name                Id      Condition      Devices    Groups    Up       Down  Down   Warning  Paused
-                                                             Sensors        (Ack)
-----                --      ---------      -------    ------    -------  ----  -----  -------  ------
-Local Probe         1       Connected      30         3         11       20    10     2        100
-Contoso (New York)  2001    Connected      20         2         30       2     3      1        0
+Name               Id    Condition  Devices  Groups  Up       Down  Down   Warning  Paused
+                                                     Sensors        (Ack)
+----               --    ---------  -------  ------  -------  ----  -----  -------  ------
+Local Probe        1     Connected  30       3       11       20    10     2        100
+Contoso (New York) 2001  Connected  20       2       30       2     3      1        0
 ```
 
 ```powershell
