@@ -96,9 +96,9 @@ Get-Device *dc*
 ```powershell
 C:\> Get-Device -Id 2197
 
-Name                Id      Status    Host      Group           Probe
-----                --      ------    ----      -----           -----
-app1                2197    Up        app1      Servers         Local Probe
+Name                Id      Status    Host            Group           Probe
+----                --      ------    ----            -----           -----
+app1                2197    Up        app1.lab.local  Servers         Local Probe
 ```
 
 ```powershell
