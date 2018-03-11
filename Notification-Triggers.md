@@ -176,6 +176,8 @@ When retrieving Notification Actions, one or more `SearchFilter` objects can be 
 var action = client.GetNotificationActions(Property.Id, 301);
 ```
 
+When retrieving `NotificationAction` objects via the `GetNotificationActions` method, PrtgAPI will automatically populate all *enhanced* object properties (including the details of each notification type - i.e. `Email`, `SMS`, `Ticket`, etc). When retrieving actions via any other method (for example `GetNotificationTriggers`) PrtgAPI will defer loading these properties (and invoking a web request) until these properties are actually accessed.
+
 ## PowerShell
 
 PrtgAPI provides a variety of cmdlets for interacting with notification triggers. All cmdlets whose names begin with *NotificationTrigger* can also be referred to via a shortened name, simply containing *Trigger*; i.e. `Get-NotificationTrigger` can also be invoked as simply `Get-Trigger`
@@ -364,6 +366,8 @@ AutoClose   : True
 Enabled     : True
 ```
 `Get-NotificationAction` allows filtering by `-Name`, `-Id` and `-Tags`. While `Get-NotificationAction` also supports the use of advanced [[Filters]], note however that not all `Property` values supported by PRTG are compatible with notification action queries. As such, if you find your specified filter does not work, you may want to filter within your script instead of within PRTG.
+
+When retrieving `NotificationAction` objects via the `GetNotificationActions` method, PrtgAPI will automatically populate all *enhanced* object properties (including the details of each notification type - i.e. `Email`, `SMS`, `Ticket`, etc). When retrieving actions via any other method (for example `GetNotificationTriggers`) PrtgAPI will defer loading these properties (and invoking a web request) until these properties are actually accessed.
 
 ## Trigger Channels
 
