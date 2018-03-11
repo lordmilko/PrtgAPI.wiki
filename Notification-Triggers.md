@@ -325,6 +325,46 @@ Disk IO _Total    2001      True   False  False   True       False
 
 Notification Actions supported by PRTG can be retrieved via the `Get-NotificationAction` method
 
+```powershell
+C:\> Get-NotificationAction
+
+Name                                            Id       Active     Email
+----                                            --       ------     -----
+Ticket Notification                             302      True       None (Disabled)
+Email to all members of group PRTG Users Group  301      True       PRTG Users Group
+Email and push notification to admin            300      True       PRTG System Administrator
+```
+
+By default, `Get-NotificationAction` will display all contacts of the `Email` notification action. Additional actions can be viewed by inspecting a specific object
+
+```powershell
+C:\> Get-NotificationAction ticket*
+
+Name           : Ticket Notification
+Id             : 302
+Ticket         : PRTG System Administrator, PRTG Administrators
+Email          : None (Disabled)
+Push           : None (Disabled)
+SMS            : None (Disabled)
+...
+```
+
+Individual action properties can be inspected to gain a bigger picture of that action's configuration
+
+```powershell
+C:\> (Get-NotificationAction ticket*).ticket
+
+IsUserGroup : True
+UserAccount : PRTG System Administrator
+UserGroup   : PRTG Administrators
+Subject     : %device %name %status %down (%message)
+Message     : Sensor: %name went down!
+              Crisis alert!
+AutoClose   : True
+Enabled     : True
+```
+`Get-NotificationAction` allows filtering by `-Name`, `-Id` and `-Tags`. While `Get-NotificationAction` also supports the use of advanced [[Filters]], note however that not all `Property` values supported by PRTG are compatible with notification action queries. As such, if you find your specified filter does not work, you may want to filter within your script instead of within PRTG.
+
 ## Trigger Channels
 
 Certain trigger types (including Threshold, Speed and Volume triggers) support specifying specific channels that should be used to alert on. When a trigger is defined on a container object (Device, Group or Probe) PRTG supports specifying high level identifiers, including the following
