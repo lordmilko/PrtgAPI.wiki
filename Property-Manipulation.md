@@ -77,6 +77,8 @@ client.SetObjectProperty(1001, ObjectProperty.DBPort, 8080);
 ```
 When using `SetObjectProperty` on channels that use custom units, take into account the unit when specifying your value. e.g. a sensor may have a `LastValue` in megabytes, however its actual value may be in *bytes*. You can confirm the numeric value of a channel by referring to the `LastValueNumeric` property.
 
+Note: from PRTG 18.1.38 it is no longer possible to enable channel limits or set an error or warning message without having first set a limit value on at least one limit field (`UpperErrorLimit`, `LowerErrorLimit`, `UpperWarningLimit` or `LowerWarningLimit`). If PrtgAPI detects you are using version 18.1 or higher it will automatically validate all target channels have an existing limit value when trying to modify the `ErrorLimitMessage`, `WarningLimitMessage` or set `LimitsEnabled` to true. If any channels do not contain a limit value, an `InvalidOperationException` will be thrown, specifying the IDs of the sensors whose channel was missing a value.
+
 ### Wrapper Types
 
 Certain properties, such as Scanning Interval, support a range of valid values that can also be customized by the administrator. PrtgAPI defines custom types for representing these values, allowing static values to be accessed via predefined constants, or dynamic values to be used via a cast.
@@ -211,6 +213,8 @@ LastValueNumeric : 1169711104
 ```
 
 When entering decimal numbers with `Set-ChannelProperty` it is important the number format matches that of the PRTG Server (determined by your PRTG server language); i.e. if PRTG uses commas to represent decimal places, you too must use commas to represent decimal places. If the correct number format is not used, PRTG will likely truncate the specified value, leading to undesirable results. As PowerShell treats commas as arrays, it is important to indicate to PowerShell your value is not an array, such as by representing it as a string.
+
+Note: from PRTG 18.1.38 it is no longer possible to enable channel limits or set an error or warning message without having first set a limit value on at least one limit field (`UpperErrorLimit`, `LowerErrorLimit`, `UpperWarningLimit` or `LowerWarningLimit`). If PrtgAPI detects you are using version 18.1 or higher it will automatically validate all target channels have an existing limit value when trying to modify the `ErrorLimitMessage`, `WarningLimitMessage` or set `LimitsEnabled` to true. If any channels do not contain a limit value, an `InvalidOperationException` will be thrown, specifying the IDs of the sensors whose channel was missing a value.
 
 ### Unsupported Properties
 
