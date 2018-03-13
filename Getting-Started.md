@@ -53,6 +53,8 @@ If you wish to connect using your PassHash instead of your password, you can spe
 Connect-PrtgServer prtg.mycoolsite.com (New-Credential username 1234567890) -PassHash
 ```
 
+Once connected to a PRTG Server, you can optionally [store your credentials](Store-Credentials) for easier connection next time
+
 To view your current client, invoke the `Get-PrtgClient` cmdlet
 
 ```powershell
