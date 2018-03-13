@@ -129,7 +129,7 @@ Get-Group | Select -First 1 | Get-Device *dc*
 
 ### Advanced Filtering
 
-To filter by custom fields the `New-SearchFilter` cmdlet must be used (alias: `flt`).
+To filter by custom fields the `New-SearchFilter` cmdlet can be used (alias: `flt`).
 
 ```powershell
 flt location contains "new york" | Get-Device
