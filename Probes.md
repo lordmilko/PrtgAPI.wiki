@@ -129,7 +129,7 @@ Get-Probe *contoso* | Get-Sensor
 
 ### Advanced Filtering
 
-To filter by custom fields the `New-SearchFilter` cmdlet must be used (alias: `flt`)
+To filter by custom fields the `New-SearchFilter` cmdlet can be used (alias: `flt`)
 
 ```powershell
 flt totalsensors greaterthan 10 | Get-Probe
