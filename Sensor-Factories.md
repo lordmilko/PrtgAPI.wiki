@@ -25,7 +25,8 @@ C:\> Get-Sensor -Tags wmicpuloadsensor | New-SensorFactoryDefinition { $_.Device
 channel(1001,0)
 #2:exch1
 channel(2003,0)
-#3:dc2(1004,0)
+#3:dc2
+channel(1004,0)
 ...
 ```
 
