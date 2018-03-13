@@ -133,7 +133,7 @@ Get-Group | Select -First 1 | Get-Sensor -Status Warning
 
 ### Advanced Filtering
 
-To filter by custom fields the `New-SearchFilter` cmdlet must be used (alias: `flt`).
+To filter by custom fields the `New-SearchFilter` cmdlet can be used (alias: `flt`).
 
 ```powershell
 flt type contains deprecated | Get-Sensor
