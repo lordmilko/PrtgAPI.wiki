@@ -133,6 +133,8 @@ To output this to PowerShell, we simply need to construct a PSObject that contai
 ```c#
 class MyType
 {
+    public string SomeProp { get; set; } = "banana";
+
     private Dictionary<string, PSVariable> dictionary;
     private PSObject psObject;
 
