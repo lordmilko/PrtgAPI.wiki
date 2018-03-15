@@ -93,7 +93,7 @@ second : val2
 
 You effectively need to *bind* the `PSObject` properties to the dictionary members. In order to do this need to either redirect the getters and setters of the property, or somehow maintain a *reference* from within the property back to the original value.
 
-As it happens, PSObjects can contain properties that fit all of these scenarios
+As it happens, a `PSObject` can contain properties that fit all of these scenarios
 * `PSCodeProperty`
 * `PSScriptProperty`
 * `PSVariableProperty`
