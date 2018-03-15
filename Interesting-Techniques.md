@@ -68,6 +68,122 @@ Multiple scenarios exist which can cause a cmdlet to stop running. Even if an ex
 
 By placing this code in a base class, all derived classes can be forced to implement a `ProcessRecordEx` method, reducing the likelihood they will accidentally overwrite the `ProcessRecord` method, thereby breaking this functionality.
 
+### Redirected PowerShell Properties
+
+You have a type that stores a dictionary of objects, however you wish to represent those objects as properties in PowerShell, while still storing and retrieving their values from the dictionary.
+
+```c#
+class MyType
+{
+    private Dictionary<string, string> dictionary;
+
+    public MyType()
+    {
+        dictionary.Add("first", "val1");
+        dictionary.Add("second", "val2");
+    }
+}
+```
+```powershell
+C:\> Get-MyType
+
+first  : val1
+second : val2
+```
+
+You effectively need to *bind* the `PSObject` properties to the dictionary members. In order to do this need to either redirect the getters and setters of the property, or somehow maintain a *reference* from within the property back to the original value.
+
+As it happens, PSObjects can contain properties that fit all of these scenarios
+* `PSCodeProperty`
+* `PSScriptProperty`
+* `PSVariableProperty`
+
+`PSCodeProperty` and `PSScriptProperty` take a `MethodInfo` or `ScriptBlock` respectively that specifies the action to perform in each scenario. The issue with this however is that for `PSCodeProperty`, the MethodInfo must both be `public` and `static`, polluting our API and preventing us from accessing `this`, while with `PSScriptProperty` there's no clear way to convert a C# delegate to a `ScriptBlock`.
+
+`PSVariableProperty` however takes a `PSVariable`. A `PSVariable` takes a name and a value. Whenever the `PSVariableProperty` is updated, the `PSVariable` will be too. This is exactly what we need. All we need to do is maintain a reference to the original variable. As such, instead of storing our value in our dictionary, we'll store our `PSVariable`. We can then give `MyType` an indexer to provide normal access to the underlying value.
+
+```c#
+class MyType
+{
+    private Dictionary<string, PSVariable> dictionary;
+
+    public string SomeProp { get; set; } = "banana";
+
+    public MyType()
+    {
+        Add("first", "val1");
+        Add("second", "val2");
+    }
+
+    private void Add(string name, object value)
+    {
+        dictionary.Add(name, new PSVariable(name, value));
+    }
+
+    public object this[string key]
+    {
+        get { return dictionary[key].Value; }
+        set { dictionary[key].Value = value; }
+    }
+}
+```
+
+To output this to PowerShell, we simply need to construct a PSObject that contains all of the properties
+
+```c#
+class MyType
+{
+    private Dictionary<string, PSVariable> dictionary;
+    private PSObject psObject;
+
+    public MyType()
+    {
+        psObject = new PSObject(this);
+
+        Add("first", "val1");
+        Add("second", "val2");
+    }
+
+    private void Add(string name, object value)
+    {
+        var variable = new PSVariable(name, value);
+
+        dictionary.Add(name, variable);
+
+        psObject.Properties.Add(new PSVariableProperty(variable));
+    }
+}
+```
+```c#
+WriteObject(myType);
+```
+
+Wait a second, we just output `myType` instead of `psObject`! That's not going to work!
+
+The output however may surprise you
+
+```powershell
+C:\> Get-MyType
+
+SomeProp : banana
+first    : val1
+second   : val2
+```
+
+*How did the properties from the *internal* `PSObject` get there?* Did PowerShell perform some sort of lookup to find our internal PSObject?
+
+This technique abuses an implementation detail of the `PSObject` type, wherein PowerShell will cache all of the extended properties that belong to a specific type. Since when we created our internal `PSObject` we bound it to an instance of `MyType`
+
+```c#
+psObject = new PSObject(this);
+```
+
+Properties we add on *this* `PSObject` will also be appended to any *other* `PSObject` that consume a `MyType` in the future. Since every object sent to `WriteObject` is transformed into a `PSObject` as it travels through the pipeline, we can just output our *normal* object and PowerShell will append our properties to our new object. Since this is an implementation detail, you may want to consider having an internal getter for the `PSObject` instead
+
+```c#
+internal PSObject PSObject => psObject;
+```
+
 ### Inter-Cmdlet Progress
 
 ## PrtgAPI.Tests
