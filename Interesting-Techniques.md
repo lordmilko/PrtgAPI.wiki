@@ -68,7 +68,7 @@ Multiple scenarios exist which can cause a cmdlet to stop running. Even if an ex
 
 By placing this code in a base class, all derived classes can be forced to implement a `ProcessRecordEx` method, reducing the likelihood they will accidentally overwrite the `ProcessRecord` method, thereby breaking this functionality.
 
-### Redirected PowerShell Properties
+### PowerShell Property Binding
 
 You have a type that stores a dictionary of objects, however you wish to represent those objects as properties in PowerShell, while still storing and retrieving their values from the dictionary.
 
