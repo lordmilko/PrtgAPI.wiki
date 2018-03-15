@@ -105,9 +105,9 @@ As it happens, a `PSObject` can contain properties that fit all of these scenari
 ```c#
 class MyType
 {
-    private Dictionary<string, PSVariable> dictionary;
-
     public string SomeProp { get; set; } = "banana";
+
+    private Dictionary<string, PSVariable> dictionary;
 
     public MyType()
     {
