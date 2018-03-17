@@ -102,13 +102,12 @@ The following example shows a custom parameter type for adding EXE/Script Advanc
 ```c#
 public class ExeXmlRawSensorParameters : RawSensorParameters
 {
-    public ExeXmlRawSensorParameters(string sensorName, string sensorType, string exeFile, Priority priority)
-        : base(sensorName, sensorType, priority)
+    public ExeXmlRawSensorParameters(string sensorName, string sensorType, string exeFile)
+        : base(sensorName, sensorType)
     {
         ExeFile = exeFile;
 
         Tags = new[] {"xmlexesensor"};
-        InheritInterval = false;
 
         //Assign the other properties...
     }
@@ -124,12 +123,6 @@ public class ExeXmlRawSensorParameters : RawSensorParameters
     {
         get { return ((ScriptName)GetCustomParameterInternal("exefile_")).Name; }
         set { SetCustomParameterInternal("exefile_", new ScriptName(value)); }
-    }
-
-    public bool? InheritInterval
-    {
-        get { return GetCustomParameterBool("intervalgroup"); }
-        set { SetCustomParameterBool("intervalgroup", value); }
     }
 
     //Define the other properties...
