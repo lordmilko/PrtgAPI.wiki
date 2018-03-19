@@ -7,6 +7,7 @@ Project Overview
 * [[Version]]
 * [[CI]]
 * [[Interesting Techniques]]
+* [Roadmap](https://github.com/lordmilko/PrtgAPI/projects/1)
 
 User Guide
 ----------
