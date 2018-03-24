@@ -6,6 +6,7 @@
     * [Targets](#targets)
     * [Adding Parameters](#adding-parameters)
 * [PowerShell](#powershell)
+    * [Introduction](#introduction-1)
 
 ## Overview
 
@@ -145,6 +146,8 @@ if (parameters.Contains("NEWPARAM"))
 ```
 
 ## PowerShell
+
+### Introduction
 
 `DynamicSensorParameters` can be created within PowerShell via the `New-SensorParameters` cmdlet. To create a set of `DynamicSensorParameters`, you must specify a device to create the parameters from and the raw type name of the sensor parameters you wish to create
 
