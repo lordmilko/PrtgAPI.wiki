@@ -109,8 +109,17 @@ When a new parameter is added, its internal representation is stored exactly how
 
 ```c#
 parameters.Unlock();
+
 parameters["NEWPARAM"] = "hello";    //Add a new parameter
 parameters["newparam_"] = "goodbye"; //Set NEWPARAM to "goodbye"
+```
+
+The presence of a given parameter can be identified via the `Contains` method, while parameters can be removed via the `Remove` method. As removal is an explicit action, parameters can be removed regardless of whether the `DynamicSensorParameters` object `IsLocked` or not.
+
+```c#
+//Remove the "NEWPARAM" parameter (if it exists)
+if (parameters.Contains("NEWPARAM"))
+    parameters.Remove("NEWPARAM");
 ```
 
 ## PowerShell
