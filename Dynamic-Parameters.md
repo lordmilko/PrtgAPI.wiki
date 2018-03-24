@@ -90,6 +90,25 @@ Sensor sensor = client.AddSensor(2002, parameters)[0];
 
 ### Targets
 
+When construction a sensor type's `DynamicSensorParameters`, any [sensor targets](Object-Creation#sensor-targets) that were identified will be cached in a dictionary on the parameters object.
+
+```c#
+//Create a new set of parameters for adding one or more VMware Datastore sensors
+var parameters = client.GetDynamicSensorParameters(1001, "vmwaredatastoreextern");
+
+//Select all datastores supported by the device
+parameters["datafieldlist__check"] = parameters.Targets["datafieldlist__check"];
+
+//Create a sensor for each VMware Datastore
+var sensors = client.AddSensor(1001, parameters);
+```
+
+Note that since most sensor types have at most one sensor target field, it can often be simpler to use LINQ to access the first entry in the dictionary, rather than specifying the key name explicitly
+
+```c#
+parameters["datafieldlist__check"] = parameters.Targets.First();
+```
+
 ### Adding Parameters
 
 Unlike [RawSensorParameters](Custom-Parameters), `DynamicSensorParameters` represent a complete "set" of values required to create a new sensor. As such, by default PrtgAPI will attempt to protect you by throwing an exception when attempting to set the value of a property that does not exist
