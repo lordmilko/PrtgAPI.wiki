@@ -68,21 +68,24 @@ When stored as a `dynamic` it is possible to access all custom parameters of the
 ```c#
 dynamic parameters = client.GetDynamicSensorParameters(2002, "exchangepsdatabase");
 
-//The "sensors" variable will also be "dynamic"
+//AddSensor will return an object of type "dynamic"
 var sensors = client.AddSensor(2002, parameters);
+
+//Specifying the expected type however will prevent the dynamic "infection" spreading
+List<Sensor> sensors = client.AddSensor(2002, parameters);
 ```
 
 In addition, extension methods (such as LINQ) cannot be used, since the true return type of the method cannot be known at compile time. This can be circumvented by either calling the extension method directly, or by accessing the desired object using an indexer.
 
 ```c#
 //Will generate a run time exception that List<Sensor> does not have a method First()
-var sensors = client.AddSensor(2002, parameters).First();
+List<Sensor> sensors = client.AddSensor(2002, parameters).First();
 
 //No error
-var sensors = Enumerable.First(client.AddSensor(2002, parameters));
+IEnumerable<Sensor> sensors = Enumerable.First(client.AddSensor(2002, parameters));
 
 //No error
-var sensors = client.AddSensor(2002, parameters)[0];
+Sensor sensor = client.AddSensor(2002, parameters)[0];
 ```
 
 ### Targets
