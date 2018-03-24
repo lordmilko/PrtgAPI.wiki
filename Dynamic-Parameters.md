@@ -184,7 +184,7 @@ Native (and therefore type safe) properties can be identified as those containin
 
 ```powershell
 # Add all available VMware Datastores to the set of sensor parameters
-$params.datafieldlist__check = $params.Targets["datafieldlist__check"] | where name -like *primary*
+$params.datafieldlist__check = $params.Targets["datafieldlist__check"] | where Name -like *primary*
 ```
 
 For scenarios in which a sensor type only has a single sensor target field, the `-Target` parameter can be specified to `New-SensorParameters`, specifying a wildcard expression used to identify the sensor targets to use by default.
@@ -192,6 +192,11 @@ For scenarios in which a sensor type only has a single sensor target field, the 
 ```powershell
 # Create a new set of VMware Datastore parameters targeting all available datastores
 C:\> Get-Device esxi-1 | New-SensorParameters -RawType vmwaredatastoreextern -Target *
+
+datafieldlist        : 1
+datafieldlist__check : {Datastore1, Datastore2, Datastore3}
+datastoreid          :
+...
 ```
 
 ## See Also
