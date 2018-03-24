@@ -24,6 +24,7 @@ User Guide
 * [[Property Manipulation]]
 * [[Object Creation]]
     * [[Custom Parameters]]
+    * [[Dynamic Parameters]]
 * [[Historical Information]]
 * [[Object Organization]]
 * [[Administrative Tools]]
