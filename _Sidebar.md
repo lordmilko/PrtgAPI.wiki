@@ -23,6 +23,7 @@ User Guide
 * [[State Manipulation]]
 * [[Property Manipulation]]
 * [[Object Creation]]
+    * [[Sensor Targets]]
     * [[Dynamic Parameters]]
     * [[Custom Parameters]]
 * [[Historical Information]]
