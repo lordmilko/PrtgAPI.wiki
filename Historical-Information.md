@@ -77,7 +77,7 @@ By default, `GetSensorHistory` will average using 300 seconds (5 minutes), and r
 var history = client.GetSensorHistory(1041, 0, DateTime.Now.AddHours(-3), DateTime.Now.AddHours(-2));
 ```
 
-`GetSensorHistory` returns a `List<SensorHistoryData`. Each `SensorHistoryData` record contains a `ChannelRecords` property, listing all the values each channel of the sensor had at the specified time period.
+`GetSensorHistory` returns a `List<SensorHistoryData>`. Each `SensorHistoryData` record contains a `ChannelRecords` property, listing all the values each channel of the sensor had at the specified time period.
 
 ```c#
 // Display all values the "Total" channel had over the past 24 hours
