@@ -37,7 +37,7 @@ var vmwareTypes = client.GetSensorTypes().Where(t => t.Id.Contains("vmware") || 
 
 `DynamicSensorParameters` provide three ways to access the parameters stored within them
 * CLR properties
-* Indexer
+* Indexing
 * Dynamic properties
 
 Parameters common to all sensor types (`Name`, `Tags`, `Interval`, etc) are provided as well typed CLR properties
