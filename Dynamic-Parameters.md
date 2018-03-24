@@ -205,6 +205,8 @@ datastoreid          :
 ...
 ```
 
+If a `-Target` is not specified, by default the target field will use the first target from the list for that field.
+
 ## See Also
 
 * [[Object Creation]]
