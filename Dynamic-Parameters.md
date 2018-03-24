@@ -193,7 +193,7 @@ Native (and therefore type safe) properties can be identified as those containin
 $params.datafieldlist__check = $params.Targets["datafieldlist__check"] | where Name -like *primary*
 ```
 
-By default, any fields that represent sensor targets will store the first sensor target compatible with that field. For scenarios in which a sensor type only has a single sensor target property, the `-Target` parameter can be specified to `New-SensorParameters`, specifying a wildcard expression used to identify the sensor targets to use.
+By default, any fields that represent sensor targets will store the first sensor target compatible with that field. For scenarios in which a sensor type only has a single sensor target property, the `-Target` parameter can be specified to `New-SensorParameters`, specifying a wildcard expression used to identify the sensor targets to utilize.
 
 ```powershell
 # Create a new set of VMware Datastore parameters targeting all available datastores
