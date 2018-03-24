@@ -7,6 +7,7 @@
     * [Adding Parameters](#adding-parameters)
 * [PowerShell](#powershell)
     * [Introduction](#introduction-1)
+    * [Targets](#targets-1)
 
 ## Overview
 
@@ -182,6 +183,8 @@ InheritInterval      : True
 ```
 
 Native (and therefore type safe) properties can be identified as those containing uppercase letters, whereas those specific to a particular sensor type are all lowercase.
+
+### Targets
 
 [Sensor Targets](Sensor-Target) identified for the specified sensor type are stored in a dictionary accessible via the `Targets` parameter. Each dictionary key corresponds with the field its values belong to.
 
