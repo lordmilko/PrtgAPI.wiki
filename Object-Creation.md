@@ -60,7 +60,7 @@ By default PrtgAPI will resolve any new sensors to their resultant `Sensor` obje
 client.AddSensor(2001, parameters, false);
 ```
 
-For information on creating custom sensor parameter objects for creating sensor types not currently supported by PrtgAPI, see [[Custom Parameters]].
+For information on creating custom sensor parameter objects for creating sensor types not currently supported by PrtgAPI, see [[Dynamic Parameters]] and [[Custom Parameters]].
 
 ### Device Creation
 
@@ -248,7 +248,7 @@ By default Add-Sensor will attempt to resolve the new sensor created under the p
 
 Parameters that are required by the sensor (such as the `ExeFile` of an EXE/Script Advanced sensor) are validated by `Add-Sensor` when the sensor is added. If a required field is missing a value, PrtgAPI will throw an InvalidOperationException` specifying the property whose value was invalid.
 
-For information on creating custom sensor parameter objects for creating sensor types not currently supported by PrtgAPI, see [[Custom Parameters]].
+For information on creating custom sensor parameter objects for creating sensor types not currently supported by PrtgAPI, see [[Dynamic Parameters]] and [[Custom Parameters]].
 
 ### Device Creation
 
