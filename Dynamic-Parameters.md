@@ -146,6 +146,54 @@ if (parameters.Contains("NEWPARAM"))
 
 ## PowerShell
 
+`DynamicSensorParameters` can be created within PowerShell via the `New-SensorParameters` cmdlet. To create a set of `DynamicSensorParameters`, you must specify a device to create the parameters from and the raw type name of the sensor parameters you wish to create
+
+To identify the raw name of a sensor type, the `Get-SensorType` cmdlet can be used
+
+```powershell
+C:\> C:\> Get-SensorType *vmware*
+
+Id                          Name                               Description
+--                          ----                               -----------
+vmwaredatastoreextern       VMware Datastore (SOAP)            Monitors disk usage and...
+esxelementhealth            VMware Host Hardware (WBEM)        Monitors hardware infor...
+esxserverhealthsensorextern VMware Host Hardware Status (SOAP) Monitors the hardware h...
+esxserversensorextern       VMware Host Performance (SOAP)     Monitors the performanc...
+vcenterserverextern         VMware Virtual Machine (SOAP)      Monitors virtual machin...
+```
+
+```powershell
+C:\> Get-Device esxi-1 | New-SensorParameters -RawType vmwaredatastoreextern
+
+datafieldlist        : 1
+datafieldlist__check : Datastore1
+datastoreid          :
+vmwarewriteresult    : 0
+Targets              : {[datafieldlist__check, PrtgAPI.GenericSensorTarget[]]}
+Source               : esxi-2
+SensorType           : vmwaredatastoreextern
+Priority             : Three
+InheritTriggers      : True
+InheritInterval      : True
+...
+```
+
+Native (and therefore type safe) properties can be identified as those containing uppercase letters, whereas those specific to a particular sensor type are all lowercase.
+
+[Sensor Targets](Sensor-Target) identified for the specified sensor type are stored in a dictionary accessible via the `Targets` parameter. Each dictionary key corresponds with the field its values belong to.
+
+```powershell
+# Add all available VMware Datastores to the set of sensor parameters
+$params.datafieldlist__check = $params.Targets["datafieldlist__check"] | where name -like *primary*
+```
+
+For scenarios in which a sensor type only has a single sensor target field, the `-Target` parameter can be specified to `New-SensorParameters`, specifying a wildcard expression used to identify the sensor targets to use by default.
+
+```powershell
+# Create a new set of VMware Datastore parameters targeting all available datastores
+C:\> Get-Device esxi-1 | New-SensorParameters -RawType vmwaredatastoreextern -Target *
+```
+
 ## See Also
 
 * [[Object Creation]]
