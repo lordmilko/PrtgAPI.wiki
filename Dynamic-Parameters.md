@@ -152,7 +152,7 @@ if (parameters.Contains("NEWPARAM"))
 
 `DynamicSensorParameters` can be created within PowerShell via the `New-SensorParameters` cmdlet. To create a set of `DynamicSensorParameters`, you must specify a device to create the parameters from and the raw type name of the sensor parameters you wish to create
 
-To identify the raw name of a sensor type, the `Get-SensorType` cmdlet can be used
+To identify the raw identifier of a sensor type, the `Get-SensorType` cmdlet can be used
 
 ```powershell
 C:\> C:\> Get-SensorType *vmware*
