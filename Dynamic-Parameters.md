@@ -26,6 +26,9 @@ PrtgAPI provides the ability to dynamically create sensor parameters via the `Ge
 ```c#
 // Create a set of sensor parameters for creating a VMware Datastore sensor
 var parameters = client.GetDynamicSensorParameters(1001, "vmwaredatastoreextern");
+
+// Create a new sensor from the parameters without making any changes
+var sensors = client.AddSensor(1001, parameters);
 ```
 
 When creating a set of `DynamicSensorParameters`, two pieces of information must be provided: the ID of a device that supports the specified sensor, and the raw sensor type name. A list of all sensor types currently supported by PRTG can be retrieved via the `GetSensorTypes` method.
@@ -183,6 +186,23 @@ InheritInterval      : True
 ```
 
 Native (and therefore type safe) properties can be identified as those containing uppercase letters, whereas those specific to a particular sensor type are all lowercase.
+
+`DynamicSensorParameters` can be added by specifying them to the `Add-Sensor` cmdlet. If the parameters are piped to the `Add-Sensor` cmdlet, PrtgAPI will add the parameters to the device that was used to create the parameters in the first place (identified via the `Source` property).
+
+```powershell
+# Add a new Exchange Database sensor to device exch-1
+Get-Device exch-1 | New-SensorParameters -RawType -exchangepsdatabase | Add-Sensor
+```
+
+Parameters can also applied to multiple devices by piping multiple devices to `Add-Sensor` and specifying the parameters as an argument instead
+
+```powershell
+$params = Get-Device exch-1 | New-SensorParameters -RawType exchangepsdatabase
+
+Get-Device *exch* | Add-Sensor $params
+```
+
+The device that was used to create a set of `DynamicSensorParameters` can be identified via the `Source` parameter
 
 ### Targets
 
