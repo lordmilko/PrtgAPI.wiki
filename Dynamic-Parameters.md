@@ -1,12 +1,11 @@
 ### Contents
 * [Overview](#overview)
 * [C#](#c)
-    * Introduction
-    * Accessing Parameters
-    * Targets
-    * Adding Parameters
+    * [Introduction](#introduction)
+    * [Accessing Parameters](#accessing-parameters)
+    * [Targets](#targets)
+    * [Adding Parameters](#adding-parameters)
 * [PowerShell](#powershell)
-    * [Sensor Parameters](#sensor-parameters-1)
 
 ## Overview
 
@@ -91,5 +90,3 @@ var sensors = client.AddSensor(2002, parameters)[0];
 ### Adding Parameters
 
 ## PowerShell
-
-### Sensor Parameters
