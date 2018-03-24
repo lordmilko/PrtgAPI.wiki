@@ -1,10 +1,15 @@
 ### Contents
+* Overview
 * [C#](#c)
 * [PowerShell](#powershell)
 
-## C#
+## Overview
 
 Many sensors within PRTG can apply to dynamic resources, based on the capabilities of a PRTG Probe or target device. PrtgAPI is capable of enumerating certain sensor targets, to assist in the creation of object parameters for creating new sensors.
+
+## C#
+
+PrtgAPI provides several methods that can be used for retrieving sensor targets. For targets not currently supported by PrtgAPI, a general purpose *GetSensorTargets* method can be used to retrieve a *generic* set of sensor parameters that can still be used for creating new sensors.
 
 | Method              | Sensor Type | Description                                     |
 | ------------------- | ----------- | ----------------------------------------------- |
@@ -32,7 +37,7 @@ For sensor targets whose internal string representation is simple (such as EXE/S
 
 ## PowerShell
 
-Many sensors within PRTG can apply to dynamic resources, based on the capabilities of a PRTG Probe or target device. PrtgAPI is capable of enumerating certain sensor targets via the `Get-SensorTarget` cmdlet, assisting in the creation of object parameters for creating new sensors.
+Sensor Targets for use in creating new sensors can be identified in PowerShell via the the `Get-SensorTarget` cmdlet.
 
 `Get-SensorTarget` can be used in three different ways to assist in creating new sensors
 
