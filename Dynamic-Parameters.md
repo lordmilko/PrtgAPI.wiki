@@ -9,6 +9,7 @@
     * [Introduction](#introduction-1)
     * [Accessing Parameters](#accessing-parameters)
     * [Targets](#targets-1)
+    * [Adding Parameters](#adding-parameters-1)
 
 ## Overview
 
@@ -132,6 +133,7 @@ In the event you really do wish to add a new parameter however (for example, you
 parameters.Unlock();
 
 parameters["remoun"] = 2 //Will add a new parameter
+parameters.newParam = 3  //Will also add a new parameter
 ```
 The current lock status of a set of dynamic parameters can be queried via the `IsLocked` method. Parameters can be re-locked via the `Lock` method.
 
@@ -263,6 +265,42 @@ datafieldlist        : 1
 datafieldlist__check : {Datastore1, Datastore2, Datastore3}
 datastoreid          :
 ...
+```
+
+### Adding Parameters
+
+Unlike [RawSensorParameters](Custom-Parameters), `DynamicSensorParameters` represent a complete "set" of values required to create a new sensor. As such, by default PrtgAPI will attempt to protect you by throwing an exception when attempting to set the value of a property that does not exist
+
+```c#
+$params.remount = 1;
+$params.remoun = 2; # InvalidOperationException
+```
+
+In the event you really do wish to add a new parameter however (for example, you have determined PrtgAPI has not included a critical parameter required to create your desired sensor type) you may *unlock* your dynamic parameters object
+
+```c#
+$params.Unlock();
+
+$params["remoun"] = 2 # Will add a new parameter
+$params.newParam = 3  # Will also add a new parameter
+```
+The current lock status of a set of dynamic parameters can be queried via the `IsLocked` method. Parameters can be re-locked via the `Lock` method.
+
+When a new parameter is added, its internal representation is stored exactly how it was when it was first specified. As such, if the initial name was in uppercase, the name will be uppercase when sent to the PRTG server. If the name did not have a trailing underscore, PrtgAPI won't send it with a trailing underscore. It is not possible have a single parameter defined multiple times with differing cases, with and without underscores. Whenever a parameter is set, PrtgAPI will find the existing matching parameter and update its value accordingly.
+
+```c#
+$params.Unlock();
+
+$params.NEWPARAM = "hello"    # Add a new parameter
+$params.newparam_ = "goodbye" # Set NEWPARAM to "goodbye"
+```
+
+The presence of a given parameter can be identified via the `Contains` method, while parameters can be removed via the `Remove` method. As removal is an explicit action, parameters can be removed regardless of whether the `DynamicSensorParameters` object `IsLocked` or not.
+
+```c#
+//Remove the "NEWPARAM" parameter (if it exists)
+if ($params.Contains("NEWPARAM"))
+    $params.Remove("NEWPARAM")
 ```
 
 ## See Also
