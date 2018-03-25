@@ -16,13 +16,14 @@
 
 ### Sensor Creation
 
-PrtgAPI is capable of creating brand new instances of all sensor types supported by PRTG. Due to the sheer number of available sensor types however, PrtgAPI only includes native support for a limited subset of this range. For all other sensor types, PrtgAPI defines an interface that allows custom sensor parameters to be created.
+PrtgAPI is capable of creating brand new instances of all sensor types supported by PRTG. Due to the sheer number of available sensor types however, PrtgAPI only includes native support for a limited subset of this range. For all other sensor types, PrtgAPI defines an interface that allows custom sensor parameters to be [generated](Dynamic-Parameters) and [created](Custom-Parameters).
 
 In order to add a sensor you must first create a `NewSensorParameters` object of the sensor type you wish to add.
 
-PrtgAPI supports the creation of the following sensor types:
+PrtgAPI natively supports the creation of the following sensor types:
 * EXE/Script Advanced
 * WMI Service
+* HTTP ***(from PrtgAPI 0.8.2)***
 
 ```c#
 //Create a set of sensor parameters for creating an EXE/Script Advanced sensor
@@ -200,15 +201,16 @@ Depending on the size of your PRTG installation, auto-discovery operations can c
 
 ### Sensor Creation
 
-PrtgAPI is capable of creating brand new instances of all sensor types supported by PRTG. Due to the sheer number of available sensor types however, PrtgAPI only includes native support for a limited subset of this range. For all other sensor types, PrtgAPI defines an interface that allows custom sensor parameters to be created.
+PrtgAPI is capable of creating brand new instances of all sensor types supported by PRTG. Due to the sheer number of available sensor types however, PrtgAPI only includes native support for a limited subset of this range. For all other sensor types, PrtgAPI defines an interface that allows custom sensor parameters to be [generated](Dynamic-Parameters) and [created](Custom-Parameters).
 
 In order to add a sensor you must first create a `NewSensorParameters` object of the sensor type you wish to add.
 
 Sensor parameters can be created with the `New-SensorParameters` cmdlet.
 
-PrtgAPI supports the creation of the following sensor types:
+PrtgAPI natively supports the creation of the following sensor types:
 * EXE/Script Advanced
 * WMI Service
+* HTTP ***(from PrtgAPI 0.8.2)***
 
 ```powershell
 # Create a new set of parameters for creating a new EXE/Script Advanced sensor
