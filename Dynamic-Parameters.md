@@ -7,6 +7,7 @@
     * [Adding Parameters](#adding-parameters)
 * [PowerShell](#powershell)
     * [Introduction](#introduction-1)
+    * [Accessing Parameters](#accessing-parameters)
     * [Targets](#targets-1)
 
 ## Overview
@@ -203,6 +204,43 @@ Get-Device *exch* | Add-Sensor $params
 ```
 
 The device that was used to create a set of `DynamicSensorParameters` can be identified via the `Source` parameter
+
+## Accessing Parameters
+
+`DynamicSensorParameters` function as a hybrid `PSObject` / `Dictionary`. Custom parameters can be accessed via properties on the object as if they were native parameters, or via an indexer as if the object was a dictionary
+
+```powershell
+$params.mutex = "mutex1"
+
+$params["mutex"] = "mutex1"
+```
+
+Trailing underscores on parameter names are treated as an "implementation detail", and as such
+* A parameter name with and without an underscore (e.g. `mutex` and `mutex_`) are treated as *the same parameter*
+* trailing underscores do not need to be specified when accessing parameters
+
+Attempting to modify and retrieve a non-existent parameters via their *property names* will always generate an `InvalidOperationException`.
+
+```powershell
+$params.blah = 3    # InvalidOperationException
+$val = $params.blah # InvalidOperationException
+```
+
+When using an *indexer* however, by default PowerShell will actually suppress any exception thrown when trying to retrieve a value and instead return null
+
+```powershell
+$params["blah"] = 3    # InvalidOperationException
+$val = $params["blah"] # $val will be $null
+```
+
+This behavior occurs due to default *strict mode* of the PowerShell engine, which allows accessing non-existent properties from `Dictionary` like objects. In order to generate the expected exception, you must set the strict mode of your session to PowerShell 3 or higher
+
+```powershell
+Set-StrictMode -Version 3
+
+$params["blah"] = 3    # InvalidOperationException
+$val = $params["blah"] # InvalidOperationException
+```
 
 ### Targets
 
