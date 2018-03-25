@@ -300,7 +300,9 @@ The presence of a given parameter can be identified via the `Contains` method, w
 ```c#
 //Remove the "NEWPARAM" parameter (if it exists)
 if ($params.Contains("NEWPARAM"))
+{
     $params.Remove("NEWPARAM")
+}
 ```
 
 ## See Also
