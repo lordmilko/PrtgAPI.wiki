@@ -36,7 +36,9 @@ When creating a set of `DynamicSensorParameters`, two pieces of information must
 
 ```c#
 //Retrieve all sensor types whose name or ID contains "vmware"
-var vmwareTypes = client.GetSensorTypes().Where(t => t.Id.Contains("vmware") || t.Id.Contains("vmware"));
+var vmwareTypes = client.GetSensorTypes().Where(
+    t => t.Id.Contains("vmware") || t.Id.Contains("vmware")
+);
 ```
 
 ### Accessing Parameters
