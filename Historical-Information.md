@@ -237,7 +237,7 @@ Get-Sensor -Tags wmicpu* -count 1 | Get-SensorHistory -Average 300
 ```
 The start and end times for the period to retrieve data for can be additionally modified using the `-StartDate` and `-EndDate` parameters respectively.
 
-```
+```powershell
 # Retrieve the sensor history of the sensor with ID 1001 from between now and 3am earlier this morning
 # (PowerShell will coerce the string to a DateTime)
 Get-Sensor -Id 1001 | Get-SensorHistory -End "3am"
