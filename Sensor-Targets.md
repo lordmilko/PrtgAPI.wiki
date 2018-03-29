@@ -1,9 +1,11 @@
 ### Contents
 * [Overview](#overview)
 * [C#](#c)
+    * [Supported Types](#supported-types)
+    * [Unsupported Types](#unsupported-types)
 * [PowerShell](#powershell)
-    * [Supported Types](#supported-types]
-    * [Unsupported Types](#unsupported-types][
+    * [Supported Types](#supported-types-1)
+    * [Unsupported Types](#unsupported-types-1)
 
 ## Overview
 
@@ -22,6 +24,8 @@ PrtgAPI provides native support for a number of different sensor types. For type
 
 All target resolution methods can be accessed via the PrtgClient's `Targets` property.
 
+### Supported Types
+
 ```c#
 //Create new WMI Service sensors for all services whose name contains "PRTG"
 //on the device with ID 1001
@@ -36,6 +40,31 @@ var sensors = client.AddSensor(deviceId, parameters);
 Targets that are resolved from a device can be utilized for creating sensors on any device. In the event the sensor target is not valid for the specified device, PRTG create the sensor anyway, where it will behave as if the target used to exist but has since been deleted, displaying an error on the sensor that the target cannot be found.
 
 For sensor targets whose internal string representation is simple (such as EXE/Script sensors), PrtgAPI supports implicit conversions from strings to these types. For parameter types that support specifying a number of targets in a single request (such as WMI Service sensors), PRTG will fail to fully process the request in the event the request is of an excessive size (generally 60 items or greater). To prevent this from happening, PrtgAPI automatically splits your request into a series of smaller requests, however if you find yourself experiencing issues, this is something to be aware of.
+
+```c#
+//Implicitly convert the string "test.ps1" to an ExeFileTarget
+var parameters = new ExeXmlSensorParameters("test.ps1");
+```
+
+### Unsupported Types
+
+Sensor Targets for sensor types not currently supported by PrtgAPI can still be retrieved via the `GetSensorTargets` method. In order to use `GetSensorTargets`, a *raw sensor type name* must be specified. Raw sensor type names can be identified via the `GetSensorTypes` method.
+
+```c#
+//Identify all sensor types whose name or raw ID contains "exchange"
+var types = client.GetSensorTypes().Where(t => t.Id.Contains("exchange") || t.Name.Contains("exchange")).ToList();
+```
+
+```c#
+//Get all Exchange Databases supported by the device with ID 1001
+var targets = client.Targets.GetSensorTargets(1001, "exchangepsdatabase");
+```
+
+By default, `GetSensorTargets` will try and guess the *table name* the raw sensor targets are contained in within the PRTG Sensor Creation page. In the event more than one table is found, PrtgAPI will throw an exception specifying the possible table names available. A table name can then be specified to the `tableName` parameter of `GetSensorTargets`
+
+```c#
+var targets = client.Targets.GetSensorTargets(1001, "exexml", "exefile");
+```
 
 ## PowerShell
 
@@ -130,6 +159,34 @@ Parameters created normally through `New-SensorParameters` cannot be piped to `A
 
 ### Unsupported Types
 
+Sensor targets for unsupported sensor types can be retrieved via the `-RawType` property. The `Get-SensorType` cmdlet can be used to identify the raw type name of the sensor type you wish to query
+
+```powershell
+C:\> Get-SensorType *exchange*
+
+Id                         Name                                Description
+--                         ----                                -----------
+exchangepsbackup           Exchange Backup (Powershell)        Monitors backups of an...
+exchangepsdatabase         Exchange Database (Powershell)      Monitors database info...
+exchangepsdatabasedag      Exchange Database DAG (Powershell)  Monitors the DAG statu...
+exchangepsmailqueue        Exchange Mail Queue (Powershell)    Monitors the number of...
+...
+```
+```powershell
+C:\> Get-Device exch-1 | Get-SensorTarget -RawType exchangepsbackup
+
+Name                           Value                          Properties
+----                           -----                          ----------
+Mailbox Database 1             47d45d42-a06a-4569-b98e-746... {47d45d42-a06a-4569-b98e...
+```
+
+When a `-RawType` is specified, `Get-SensorTarget` returns a `GenericSensorTarget` representing the name and value of the target item. For sensor targets that include additional properties (such as WMI Volume) these can be accessed via the `Properties` array.
+
+By default, `Get-SensorTarget` will try and guess the *table name* the raw sensor targets are contained in within the PRTG Sensor Creation page. In the event more than one table is found, PrtgAPI will throw an exception specifying the possible table names available. A table name can then be specified to the `-Table` parameter of `Get-SensorTarget`
+
+```powershell
+Get-Device -Id 3002 | Get-SensorTarget -RawType exexml -Table exefile
+```
 
 ## See Also
 
