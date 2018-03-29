@@ -156,7 +156,7 @@ For complete examples on defining sensor parameter types, see [ExeXmlSensorParam
 PrtgAPI provides two ways to create a set of `RawSensorParameters` within PowerShell:
 
 * Import a hashtable
-* Access a dictionary
+* Add dictionary entries
 
 Hashtables can be used to instantiate new sensor parameter objects via the `-RawParameters` parameter of `New-SensorParameters`. When defining sensor parameters for a new sensor type, the first thing you must know is the parameters required to create the sensor. For information on how to determine this, please see the introduction of the [C# section](#unsupported) for creating unsupported sensor parameters.
 
@@ -188,6 +188,23 @@ Get-Device -Id 1001 | Add-Sensor $params
 
 When constructing unsupported sensor parameters, PrtgAPI will validate that at a minimum the `name_` and `sensortype` parameters have been specified. If either of these is not specified, PrtgAPI will throw an `InvalidOperationException` specifying the value that was missing.
 
+Alternatively, PrtgAPI supports creating an *empty* set of sensor parameters, allowing all of their fields to be populated after the object has been created
+
+```powershell
+C:\> New-SensorParameters -Empty
+
+SensorType        :
+Priority          :
+InheritTriggers   :
+InheritInterval   :
+Interval          :
+IntervalErrorMode :
+Name              :
+Tags              :
+```
+
+Empty sensor parameters *must* have their `Name` and `SensorType` assigned to before passing to `Add-Sensor`. Failure to populate these fields will generate an `InvalidOperationException` specifying the property is mandatory.
+
 Once created, `RawSensorParameters` function as a hybrid `PSObject` / `Dictionary`. Custom parameters can be accessed via properties on the object as if they were native parameters, or via an indexer as if the object was a dictionary
 
 ```powershell
@@ -196,9 +213,7 @@ $params.mutex_ = "mutex1"
 $params["mutex_"] = "mutex1"
 ```
 
-Unlike [[Dynamic Parameters]], `RawSensorParameters` do not abstract away the trailing underscores from the ends of parameter names.
-
-Unlike [[Dynamic Parameters]], `RawSensorParameters` can only add new properties via their indexer. Attempting to retrieve a non-existent property via the property name or an indexer will return `$null`.
+Unlike [[Dynamic Parameters]], `RawSensorParameters` do not abstract away the trailing underscores from the ends of parameter names and can only add new properties via their indexer. Attempting to retrieve a non-existent property via the property name or an indexer will return `$null`.
 
 ```powershell
 $params.test_         # Returns null
