@@ -67,7 +67,30 @@ C:\> $params = New-SensorParameters "Servers" $veeamFile
 C:\> $params.ExeParameters = "veeam-1 Servers"
 ```
 
-`Get-SensorTarget` is also capable of filtering by the name of the sensor target by specifying a wildcard pattern for the `-Name` parameter.
+Sensor targets for unsupported sensor types can be retrieved via the `-RawType` property. The `Get-SensorType` cmdlet can be used to identify the raw type name of the sensor type you wish to query
+
+```powershell
+C:\> Get-SensorType *exchange*
+
+Id                         Name                                Description
+--                         ----                                -----------
+exchangepsbackup           Exchange Backup (Powershell)        Monitors backups of an...
+exchangepsdatabase         Exchange Database (Powershell)      Monitors database info...
+exchangepsdatabasedag      Exchange Database DAG (Powershell)  Monitors the DAG statu...
+exchangepsmailqueue        Exchange Mail Queue (Powershell)    Monitors the number of...
+...
+```
+```powershell
+C:\> Get-Device exch-1 | Get-SensorTarget -RawType exchangepsbackup
+
+Name                           Value                          Properties
+----                           -----                          ----------
+Mailbox Database 1             47d45d42-a06a-4569-b98e-746... {47d45d42-a06a-4569-b98e...
+```
+
+When a `-RawType` is specified, `Get-SensorTarget` returns a `GenericSensorTarget` representing the name and value of the target item. For sensor targets that include additional properties (such as WMI Volume) these can be accessed via the `Properties` array.
+
+`Get-SensorTarget` is capable of filtering by the name of the sensor target by specifying a wildcard pattern to the `-Name` parameter.
 
 ```powershell
 C:\> Get-Device -Id 2002 | Get-SensorTarget ExeXml *veeam*
