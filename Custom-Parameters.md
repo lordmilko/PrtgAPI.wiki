@@ -80,7 +80,7 @@ var parameters = new RawSensorParameters("raw c# sensor", "exexml")
 client.AddSensor(1001, parameters);
 ```
 
-Parameters common to all objects (such as Priority and Interval) are defined on the base `NewSensorParameters` type. As such, you can assign type safe values to these properties, without having to worry about the complexities of raw parameter names and values. Each sensor type only requires that certain key properties have values; as such, any properties you don't specify in your parameter set will automatically use their default value.
+Parameters common to all objects (such as Priority and Interval) are defined on the base `NewSensorParameters` type. As such, you can assign type safe values to these properties, without having to worry about the complexities of raw parameter names and values.
 
 Based on your requirements, you can wrap the creation of the custom parameters up in a method accepting just the properties you need to configure as arguments, or even derive a new sensor parameters type that performs all this work in the constructor. If you want to get really crazy however you can add create a whole new type whose property members implement type safety for you.
 
@@ -99,6 +99,8 @@ PrtgAPI defines the following methods for safely storing and retrieving values f
 Each method typically contains two overloads, allowing the parameter name to be specified via an `ObjectProperty` known to PrtgAPI, or via the raw parameter name (where the property is currently unsupported).
 
 The following example shows a custom parameter type for adding EXE/Script Advanced sensors, demonstrating how `string`, `bool`, `enum` and `array` types can be safely stored and retrieved from the underlying parameter set. A secondary custom class is also defined to encapsulate the logic needed to serialize the `exefile_` parameter value into the form expected by PRTG. The `ExeFile` property is also marked with the `RequireValue` attribute, which will cause the `AddSensor` method to throw an exception if it determines the specified property has either been assigned `null` or `string.Empty`.
+
+Note that while these parameters choose to represent the `ExeFile` as a string, one could also use a Generic [[Sensor Target]], eliminating the need to implement the `ScriptName` wrapper type.
 
 ```c#
 public class ExeXmlRawSensorParameters : RawSensorParameters
@@ -188,6 +190,7 @@ In practice however, it is only necessary to specify values that absolutely requ
 ## See Also
 
 * [[Dynamic Parameters]]
+* [[Sensor Targets]]
 * [[Object Creation]]
 * [[Sensors]]
 * [[Devices]]
