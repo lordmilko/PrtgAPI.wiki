@@ -183,9 +183,40 @@ Get-Device -Id 1001 | Add-Sensor $params
 
 When constructing unsupported sensor parameters, PrtgAPI will validate that at a minimum the `name_` and `sensortype` parameters have been specified. If either of these is not specified, PrtgAPI will throw an `InvalidOperationException` specifying the value that was missing.
 
-Note that unlike C#, PowerShell's method of initializing sensor parameters will always completely overwrite the underlying set of custom parameters that would have been created from the `RawSensorParameters` constructor. As such, all values should be included in the parameters hashtable.
+Once created, `RawSensorParameters` function as a hybrid `PSObject` / `Dictionary`. Custom parameters can be accessed via properties on the object as if they were native parameters, or via an indexer as if the object was a dictionary
 
-In practice however, it is only necessary to specify values that absolutely require values (such as the name, sensor type and EXE file). If any optional fields are not specified, PRTG will assign these their default values.
+```powershell
+$params.mutex_ = "mutex1"
+
+$params["mutex_"] = "mutex1"
+```
+
+Unlike [[Dynamic Parameters]], `RawSensorParameters` do not abstract away the trailing underscores from the ends of parameter names.
+
+Attempting to modify and retrieve a non-existent parameters via their *property names* will always generate an `InvalidOperationException`.
+
+```powershell
+$params.blah_ = 3    # InvalidOperationException
+$val = $params.blah_ # InvalidOperationException
+```
+
+When using an *indexer* however, by default PowerShell will actually suppress any exception thrown when trying to retrieve a value and instead return null
+
+```powershell
+$params["blah_"] = 3    # InvalidOperationException
+$val = $params["blah_"] # $val will be $null
+```
+
+This behavior occurs due to default *strict mode* of the PowerShell engine, which allows accessing non-existent properties from `Dictionary` like objects. In order to generate the expected exception, you must set the strict mode of your session to PowerShell 3 or higher
+
+```powershell
+Set-StrictMode -Version 3
+
+$params["blah_"] = 3    # InvalidOperationException
+$val = $params["blah_"] # InvalidOperationException
+```
+
+In practice it is only necessary to specify values that absolutely require values (such as the name, sensor type and EXE file). If any optional fields are not specified, PRTG will assign these their default values.
 
 ## See Also
 
