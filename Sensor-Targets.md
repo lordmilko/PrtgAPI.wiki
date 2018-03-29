@@ -11,6 +11,8 @@
 
 Many sensors within PRTG can apply to dynamic resources, based on the capabilities of a PRTG Probe or target device. PrtgAPI is capable of enumerating certain sensor targets, to assist in the creation of object parameters for creating new sensors.
 
+Note: PrtgAPI does not support retrieving sensor targets for sensor types that require additional information be provided before querying the target device (such as Oracle Tablespace).
+
 ## C#
 
 PrtgAPI provides native support for a number of different sensor types. For types not currently supported by PrtgAPI, a general purpose *GetSensorTargets* method can be used to retrieve a *generic* set of sensor parameters that can still be used for creating new sensors.
@@ -65,8 +67,6 @@ By default, `GetSensorTargets` will try and guess the *table name* the raw senso
 ```c#
 var targets = client.Targets.GetSensorTargets(1001, "exexml", "exefile");
 ```
-
-Note: PrtgAPI does not support retrieving sensor targets for sensor types that require additional information be provided before querying the target device (such as Oracle Tablespace).
 
 ## PowerShell
 
@@ -189,8 +189,6 @@ By default, `Get-SensorTarget` will try and guess the *table name* the raw senso
 ```powershell
 Get-Device -Id 3002 | Get-SensorTarget -RawType exexml -Table exefile
 ```
-
-Note: PrtgAPI does not support retrieving sensor targets for sensor types that require additional information be provided before querying the target device (such as Oracle Tablespace).
 
 ## See Also
 
