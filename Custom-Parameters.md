@@ -153,7 +153,12 @@ For complete examples on defining sensor parameter types, see [ExeXmlSensorParam
 
 ### Sensor Parameters
 
-Sensor parameter types that are not yet supported by PrtgAPI can still be added to PRTG via the `-RawParameters` parameter of `New-SensorParameters`. When defining sensor parameters for a new sensor type, the first thing you must know is the parameters required to create the sensor. For information on how to determine this, please see the introduction of the [C# section](#unsupported) for creating unsupported sensor parameters.
+PrtgAPI provides two ways to create a set of `RawSensorParameters` within PowerShell:
+
+* Import a hashtable
+* Access a dictionary
+
+Hashtables can be used to instantiate new sensor parameter objects via the `-RawParameters` parameter of `New-SensorParameters`. When defining sensor parameters for a new sensor type, the first thing you must know is the parameters required to create the sensor. For information on how to determine this, please see the introduction of the [C# section](#unsupported) for creating unsupported sensor parameters.
 
 Once you have determined the parameters required to create the specified sensor type, simply define a hashtable mapping each parameter name to its corresponding value.
 
@@ -193,27 +198,23 @@ $params["mutex_"] = "mutex1"
 
 Unlike [[Dynamic Parameters]], `RawSensorParameters` do not abstract away the trailing underscores from the ends of parameter names.
 
-Attempting to modify and retrieve a non-existent parameters via their *property names* will always generate an `InvalidOperationException`.
+Unlike [[Dynamic Parameters]], `RawSensorParameters` can only add new properties via their indexer. Attempting to retrieve a non-existent property via the property name or an indexer will return `$null`.
 
 ```powershell
-$params.blah_ = 3    # InvalidOperationException
-$val = $params.blah_ # InvalidOperationException
+$params.test_         # Returns null
+$params["test_"]      # Returns null
+
+$params.test1 = 3     # PropertyAssignmentException
+$params["test2_"] = 3 # OK
 ```
 
-When using an *indexer* however, by default PowerShell will actually suppress any exception thrown when trying to retrieve a value and instead return null
-
-```powershell
-$params["blah_"] = 3    # InvalidOperationException
-$val = $params["blah_"] # $val will be $null
-```
-
-This behavior occurs due to default *strict mode* of the PowerShell engine, which allows accessing non-existent properties from `Dictionary` like objects. In order to generate the expected exception, you must set the strict mode of your session to PowerShell 3 or higher
+Objects return null when accessing non-existent values due to default *strict mode* of the PowerShell engine. In order to generate the expected exceptions, you must set the strict mode of your session to PowerShell 3 or higher
 
 ```powershell
 Set-StrictMode -Version 3
 
-$params["blah_"] = 3    # InvalidOperationException
-$val = $params["blah_"] # InvalidOperationException
+$params.test_    # PropertyNotFoundException
+$params["test_"] # InvalidOperationException
 ```
 
 In practice it is only necessary to specify values that absolutely require values (such as the name, sensor type and EXE file). If any optional fields are not specified, PRTG will assign these their default values.
