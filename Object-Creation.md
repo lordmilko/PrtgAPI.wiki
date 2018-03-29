@@ -23,7 +23,7 @@ In order to add a sensor you must first create a `NewSensorParameters` object of
 PrtgAPI natively supports the creation of the following sensor types:
 * EXE/Script Advanced
 * WMI Service
-* HTTP ***(from PrtgAPI 0.8.2)***
+* HTTP
 
 ```c#
 //Create a set of sensor parameters for creating an EXE/Script Advanced sensor
@@ -210,7 +210,7 @@ Sensor parameters can be created with the `New-SensorParameters` cmdlet.
 PrtgAPI natively supports the creation of the following sensor types:
 * EXE/Script Advanced
 * WMI Service
-* HTTP ***(from PrtgAPI 0.8.2)***
+* HTTP
 
 ```powershell
 # Create a new set of parameters for creating a new EXE/Script Advanced sensor
