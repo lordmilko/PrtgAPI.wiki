@@ -97,3 +97,4 @@ Stream requests are supported on the following object types
 * [[Groups]]
 * [[Probes]]
 * [Logs](Historical-Information#logs)
+* [Sensor History](Historical-Information#sensor-history)
