@@ -73,8 +73,14 @@ By default, `GetSensorHistory` will average using 300 seconds (5 minutes), and r
 
 ```c#
 // Get historic channel data for the sensor with ID 1041 according to the sensor's actual interval,
-// for the time period of 1 hour, 3 hours ago
-var history = client.GetSensorHistory(1041, 0, DateTime.Now.AddHours(-3), DateTime.Now.AddHours(-2));
+// for the time period of 1 hour, between 2 and 3 hours ago
+var history = client.GetSensorHistory(1041, 0, DateTime.Now.AddHours(-2), DateTime.Now.AddHours(-3));
+```
+
+Records returned by `GetSensorHistory` are ordered newest to oldest. As such, `startDate` represents the *closest time to now*, while *endDate* represents *the furthest point to retrieve to*. If only an `endDate` is specified, logs will be retrieved between now and then
+
+```c#
+var history = client.GetSensorHistory(1041, endDate: DateTime.Now.AddDays(-1));
 ```
 
 `GetSensorHistory` returns a `List<SensorHistoryData>`. Each `SensorHistoryData` record contains a `ChannelRecords` property, listing all the values each channel of the sensor had at the specified time period.
@@ -93,6 +99,24 @@ foreach(var record in totalChannelRecords)
     Console.WriteLine($"{record.DateTime}: {record.Value}";
 }
 ```
+
+`GetSensorHistory` optionally allows a `count` to be specified. If a count is specified, `GetSensorHistory` will limit the number of results within the specified time period to the specified number. Note that if a count is specified that is higher than the number of results retrieved in the period, all results will simply be returned.
+
+When retrieving historical records over a large time period with a low averaging interval (such as 60 seconds) it may be advantageous to *stream* records from the PRTG Server, instead of asking for them all at once. This can be achieved via the *StreamSensorHistory* method
+
+```c#
+var records = client.StreamSensorHistory(1001, endDate: DateTime.Now.AddDays(-10));
+```
+
+`StreamSensorHistory` returns an `IEnumerable<SensorHistoryData>`. As such, results will only be retrieved as the `IEnumerable` is iterated.
+
+```c#
+//Retrieve the first 600 records between now and 10 days ago, executing
+//the minimum number of requests to retrieve the desired number of items
+var records = client.StreamSensorHistory(1001, endDate: DateTime.Now.AddDays(-10)).Take(600)).ToList();
+```
+
+Note: while `GetSensorHistory` treats the `startDate` as closest to now and the `endDate` as the furthest from now, the PRTG API actually inverts this, with the "start date" of logs as the point in time *furthest* away from now, and the "end date" as the point in time *closest* to now. PrtgAPI flips the meaning of these values for consistency with other methods within PrtgAPI (such as `GetLogs`). Keep this in mind in the event you ever wish to interface with the underlying API.
 
 ### Modification History
 
@@ -187,7 +211,7 @@ Get-ObjectLog "probe health" -Count 3
 Get-ObjectLog "probe health" | select -first 3
 ```
 
-Logs are always retrieved ordered from newest to oldest. As such, when specifying date ranges, the "start date" is the point in time closest to now you want to retrieve records *from*, and the "end date" is the point in time furthest away from now you want to retrieve records *to*. Note that the PRTG API actually inverts this, with the "start date" of logs as the point in time *furthest* away from now, and the "end date" as the point in time *closest* to now. As logs are ordered from newest to oldest however, this is very confusing. Keep this in mind in the event you specify `-Verbose` on `Get-ObjectLog`, as your start and end date values will actually be inverted.
+Logs are always retrieved ordered from newest to oldest. As such, when specifying date ranges, the "start date" is the point in time closest to now you want to retrieve records *from*, and the "end date" is the point in time furthest away from now you want to retrieve records *to*. Note that the PRTG API actually inverts this, with the "start date" of logs as the point in time *furthest* away from now, and the "end date" as the point in time *closest* to now. As logs are ordered from newest to oldest however, this is very confusing. Keep this in mind in the event you specify `-Verbose` to `Get-ObjectLog`, as your start and end date values will actually be the other way around.
 
 While `Get-ObjectLog` does support the `-Filter` parameter, PRTG ignores most filter properties that are specified on log objects. For filtering on properties without native parameters (`-Status`, `-Name`, etc) it is recommended to filter client side with `Where-Object` instead.
 
@@ -213,14 +237,31 @@ Get-Sensor -Tags wmicpu* -count 1 | Get-SensorHistory -Average 300
 ```
 The start and end times for the period to retrieve data for can be additionally modified using the `-StartDate` and `-EndDate` parameters respectively.
 
+```
+# Retrieve the sensor history of the sensor with ID 1001 from between now and 3am earlier this morning
+# (PowerShell will coerce the string to a DateTime)
+Get-Sensor -Id 1001 | Get-SensorHistory -End "3am"
+```
+
+Records returned by `GetSensorHistory` are ordered newest to oldest. As such, `-StartDate` represents the *closest time to now*, while *-EndDate* represents *the furthest point to retrieve to*. If only an `-EndDate` is specified, logs will be retrieved between now and then.
+
 PrtgAPI dynamically generates a table and list view for sensor requested, for ease of display. Attempting to retrieve multiple historic records of different sensor types at once is not recommended, as PrtgAPI will be unable to display these records in a table together.
 
 All channels displayed in `Get-SensorHistory` results contain their units displayed in brackets next to their column names. This is for display purposes only, and as such should be omitted if you wish to filter the results based on a channel
 
 ```powershell
 # Show all times over the past 3 hours when the Total CPU of a sensor was greater than 30
-Get-Sensor -Tags wmicpu* -count 1 | Get-SensorHistory -StartDate (get-date).addhours(-3) | where total -gt 30
+Get-Sensor -Tags wmicpu* -count 1 | Get-SensorHistory -EndDate (Get-Date).AddHours(-3) | where Total -gt 30
 ```
+
+Results returned by `Get-SensorHistory` can optionally be limited to a specified `-Count`. Note that when using `-Count`, records will be limited based on the number of results returned within the specified time period. As such, if a count is specified higher than the number of records returned, all records will be displayed
+
+```powershell
+# Retrieve the last 3 results of the sensor with ID 2004
+Get-Sensor -Id 2004 | Get-SensorHistory -Count 3
+```
+
+Note: while `GetSensorHistory` treats the `startDate` as closest to now and the `endDate` as the furthest from now, the PRTG API actually inverts this, with the "start date" of logs as the point in time *furthest* away from now, and the "end date" as the point in time *closest* to now. PrtgAPI flips the meaning of these values for consistency with other methods within PrtgAPI (such as `GetLogs`). Keep this in mind in the event you specify `-Verbose` to `Get-SensorHistory`, as your start and end date values will actually be the other way around.
 
 ### Modification History
 
