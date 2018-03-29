@@ -213,7 +213,7 @@ $params.mutex_ = "mutex1"
 $params["mutex_"] = "mutex1"
 ```
 
-Unlike [[Dynamic Parameters]], `RawSensorParameters` do not abstract away the trailing underscores from the ends of parameter names and can only add new properties via their indexer. Attempting to retrieve a non-existent property via the property name or an indexer will return `$null`.
+Unlike [[Dynamic Parameters]], `RawSensorParameters` do not abstract away the trailing underscores from the ends of parameter names and can only add new properties via their indexer. Attempting to retrieve a non-existent property via a property name or an indexer will return `$null`.
 
 ```powershell
 $params.test_         # Returns null
