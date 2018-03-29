@@ -57,29 +57,28 @@ It is also worth noting that while it is good practice to specify all values req
 
 #### Quick And Dirty
 
-The easiest way to create an unsupported sensor is to instantiate a new `RawSensorParamaters` object, adding the required parameters to the underlying `Parameters` property
+The easiest way to create an unsupported sensor is to instantiate a new `RawSensorParamaters` object, adding the required parameters via the parameters object's indexer.
 
 ```c#
-var parameters = new RawSensorParameters("raw c# sensor", "exexml", Priority.Four)
-parameters.Parameters.AddRange(new List<CustomParameter>
+var parameters = new RawSensorParameters("raw c# sensor", "exexml")
 {
-    new CustomParameter("tags_", "xmlexesensor"),
-    new CustomParameter("exefile_", "test.ps1|test.ps1||"),
-    new CustomParameter("exeparams_", "arg1 arg2 arg3"),
-    new CustomParameter("environment_", 1),
-    new CustomParameter("usewindowsauthentication_", 1),
-    new CustomParameter("mutexname_", "testMutex"),
-    new CustomParameter("timeout_", 70),
-    new CustomParameter("writeresult_", 1),
-    new CustomParameter("intervalgroup", 0),
-    new CustomParameter("interval_", "30|30 seconds"),
-    new CustomParameter("errorintervalsdown_", 2),
-});
+    Tags = new[] { "xmlexesensor" },
+    Priority = Priority.Four,
+    InheritInterval = false,
+    Interval = ScanningInterval.ThirtySeconds,
+    IntervalErrorMode = IntervalErrorMode.TwoWarningsThenDown,
+    InheritTriggers = false,
+    ["exefile_"] = "test.ps1|test.ps1||",
+    ["exeparams_"] = "arg1 arg2 arg3",
+    ["environment_"] = 1,
+    ["usewindowsauthentication_"] = 1,
+    ["mutexname_"] = "testMutex",
+    ["timeout_"] = 70,
+    ["writeresult_"] = 1
+};
 
 client.AddSensor(1001, parameters);
 ```
-
-Appending to the underlying `Parameters` property is recommended over completely overwriting it, as overwriting will destroy any parameters that were assigned in the `RawSensorParameters` constructor, requiring these values to be included in the new list of parameters.
 
 Based on your requirements, you can wrap the creation of the custom parameters up in a method accepting a variety of arguments you can plug into place or even derive a new sensor parameters type that performs all this work in the constructor. If you want to get really crazy however you can add some type safety to your parameter set.
 
