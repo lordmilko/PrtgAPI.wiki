@@ -80,7 +80,9 @@ var parameters = new RawSensorParameters("raw c# sensor", "exexml")
 client.AddSensor(1001, parameters);
 ```
 
-Based on your requirements, you can wrap the creation of the custom parameters up in a method accepting a variety of arguments you can plug into place or even derive a new sensor parameters type that performs all this work in the constructor. If you want to get really crazy however you can add some type safety to your parameter set.
+Parameters common to all objects (such as Priority and Interval) are defined on the base `NewSensorParameters` type. As such, you can assign type safe values to these properties, without having to worry about the complexities of raw parameter names and values.
+
+Based on your requirements, you can wrap the creation of the custom parameters up in a method accepting just the properties you need to configure as arguments, or even derive a new sensor parameters type that performs all this work in the constructor. If you want to get really crazy however you can add create a whole new type whose property members implement type safety for you.
 
 #### Well Typed
 
