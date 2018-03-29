@@ -2,6 +2,8 @@
 * [Overview](#overview)
 * [C#](#c)
 * [PowerShell](#powershell)
+    * [Supported Types](#supported-types]
+    * [Unsupported Types](#unsupported-types][
 
 ## Overview
 
@@ -39,6 +41,8 @@ For sensor targets whose internal string representation is simple (such as EXE/S
 
 Sensor Targets for use in creating new sensors can be identified in PowerShell via the the `Get-SensorTarget` cmdlet.
 
+### Supported Types
+
 `Get-SensorTarget` can be used in three different ways to assist in creating new sensors
 
 * The slow way
@@ -66,29 +70,6 @@ C:\> $veeamFile = $files | where name -like "*veeam*"
 C:\> $params = New-SensorParameters "Servers" $veeamFile
 C:\> $params.ExeParameters = "veeam-1 Servers"
 ```
-
-Sensor targets for unsupported sensor types can be retrieved via the `-RawType` property. The `Get-SensorType` cmdlet can be used to identify the raw type name of the sensor type you wish to query
-
-```powershell
-C:\> Get-SensorType *exchange*
-
-Id                         Name                                Description
---                         ----                                -----------
-exchangepsbackup           Exchange Backup (Powershell)        Monitors backups of an...
-exchangepsdatabase         Exchange Database (Powershell)      Monitors database info...
-exchangepsdatabasedag      Exchange Database DAG (Powershell)  Monitors the DAG statu...
-exchangepsmailqueue        Exchange Mail Queue (Powershell)    Monitors the number of...
-...
-```
-```powershell
-C:\> Get-Device exch-1 | Get-SensorTarget -RawType exchangepsbackup
-
-Name                           Value                          Properties
-----                           -----                          ----------
-Mailbox Database 1             47d45d42-a06a-4569-b98e-746... {47d45d42-a06a-4569-b98e...
-```
-
-When a `-RawType` is specified, `Get-SensorTarget` returns a `GenericSensorTarget` representing the name and value of the target item. For sensor targets that include additional properties (such as WMI Volume) these can be accessed via the `Properties` array.
 
 `Get-SensorTarget` is capable of filtering by the name of the sensor target by specifying a wildcard pattern to the `-Name` parameter.
 
@@ -146,6 +127,9 @@ C:\ Get-Device -Id 2002 | Get-SensorTarget WmiService *prtg* -Params | Add-Senso
 ```
 
 Parameters created normally through `New-SensorParameters` cannot be piped to `Add-Sensor` in this way, and instead should be specified as argument to an `Add-Sensor` call that has piped from one or more devices (for usage examples see [Sensor Creation](Object-Creation#sensor-creation-1).
+
+### Unsupported Types
+
 
 ## See Also
 
