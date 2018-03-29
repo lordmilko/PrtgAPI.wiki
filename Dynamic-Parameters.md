@@ -13,8 +13,6 @@
 
 ## Overview
 
-***From PrtgAPI 0.8.2***
-
 PRTG supports the creation of a wide variety of objects. While PrtgAPI natively supports many of these object types, for others (such as sensors) it is impractical to include native support for every single variant available within PRTG from now until forever.
 
 In order to support as many parameter types as possible, PrtgAPI supports the creation of *dynamic parameters*, wherein PrtgAPI will interrogate PRTG to determine the components that should be included when attempting to create a certain object type.
