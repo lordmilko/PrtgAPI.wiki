@@ -66,6 +66,8 @@ By default, `GetSensorTargets` will try and guess the *table name* the raw senso
 var targets = client.Targets.GetSensorTargets(1001, "exexml", "exefile");
 ```
 
+Note: PrtgAPI does not support retrieving sensor targets for sensor types that require additional information be provided before querying the target device (such as Oracle Tablespace).
+
 ## PowerShell
 
 Sensor Targets for use in creating new sensors can be identified in PowerShell via the the `Get-SensorTarget` cmdlet.
@@ -187,6 +189,8 @@ By default, `Get-SensorTarget` will try and guess the *table name* the raw senso
 ```powershell
 Get-Device -Id 3002 | Get-SensorTarget -RawType exexml -Table exefile
 ```
+
+Note: PrtgAPI does not support retrieving sensor targets for sensor types that require additional information be provided before querying the target device (such as Oracle Tablespace).
 
 ## See Also
 
