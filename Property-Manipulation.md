@@ -75,6 +75,17 @@ PrtgAPI understands any dependent properties a property may have, and updates th
 //set to False
 client.SetObjectProperty(1001, ObjectProperty.DBPort, 8080);
 ```
+
+Multiple properties can be specified at once by specifying a collection of `PropertyParameter` objects
+
+```c#
+client.SetObjectProperty(
+    1001,
+    new PropertyParameter(ObjectProperty.VMwareUserName, "root"),
+    new PropertyParameter(ObjectProperty.VMwarePassword, "password")
+);
+```
+
 When using `SetObjectProperty` on channels that use custom units, take into account the unit when specifying your value. e.g. a sensor may have a `LastValue` in megabytes, however its actual value may be in *bytes*. You can confirm the numeric value of a channel by referring to the `LastValueNumeric` property.
 
 Note: from PRTG 18.1.38 it is no longer possible to enable channel limits or set an error or warning message without having first set a limit value on at least one limit field (`UpperErrorLimit`, `LowerErrorLimit`, `UpperWarningLimit` or `LowerWarningLimit`). If PrtgAPI detects you are using version 18.1 or higher it will automatically validate all target channels have an existing limit value when trying to modify the `ErrorLimitMessage`, `WarningLimitMessage` or set `LimitsEnabled` to true. If any channels do not contain a limit value, an `InvalidOperationException` will be thrown, specifying the IDs of the sensors whose channel was missing a value.
@@ -194,6 +205,13 @@ PrtgAPI understands any dependent properties a property may have, and updates th
 # to 8080. "DBPortMode" will also be set to "Manual", and "InheritDBCredentials" will
 # also be set to $false
 Get-Device -Id 1001 | Set-ObjectProperty DBPort 8080
+```
+
+Multiple properties can be specified at once by specifying the target properties as parameter names
+
+```powershell
+# Create a new device and specify its credentials
+Get-Probe | Add-Device esxi-1 | Set-ObjectProperty -VMwareUserName root -VMwarePassword password
 ```
 
 PrtgAPI will automatically attempt to coerce the specified value to the property's target type. If the specified value cannot be parsed, PrtgAPI will throw an exception alerting you of the specified and expected type.
