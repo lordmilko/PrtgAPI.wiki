@@ -76,7 +76,7 @@ PrtgAPI understands any dependent properties a property may have, and updates th
 client.SetObjectProperty(1001, ObjectProperty.DBPort, 8080);
 ```
 
-Multiple properties can be specified at once by specifying a collection of `PropertyParameter` or `ChannelParameter` objects
+Multiple properties can be specified at once by specifying a collection of `PropertyParameter`, `ChannelParameter` or `CustomParameter` objects
 
 ```c#
 client.SetObjectProperty(
