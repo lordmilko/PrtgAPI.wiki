@@ -80,7 +80,7 @@ var parameters = new RawSensorParameters("raw c# sensor", "exexml")
 client.AddSensor(1001, parameters);
 ```
 
-Parameters common to all objects (such as Priority and Interval) are defined on the base `NewSensorParameters` type. As such, you can assign type safe values to these properties, without having to worry about the complexities of raw parameter names and values.
+Parameters common to all objects (such as Priority and Interval) are defined on the base `NewSensorParameters` type. As such, you can assign type safe values to these properties, without having to worry about the complexities of raw parameter names and values. The presence of parameters can be validated via the `Contains` method, while parameters can be removed via the `Remove` method.
 
 Based on your requirements, you can wrap the creation of the custom parameters up in a method accepting just the properties you need to configure as arguments, or even derive a new sensor parameters type that performs all this work in the constructor. If you want to get really crazy however you can add create a whole new type whose property members implement type safety for you.
 
@@ -231,6 +231,27 @@ Set-StrictMode -Version 3
 $params.test_    # PropertyNotFoundException
 $params["test_"] # InvalidOperationException
 ```
+
+Parameters are accessed from `RawSensorParameters` case insensitively. The true case of a parameter is determined by the case that was used when the parameter was first created
+
+```powershell
+$params["NEWPARAM_"] = 3
+$params.newparam_ = 4
+```
+
+The raw underlying key/value pairs of a parameter set can be viewed by accessing the hidden `Parameters` member
+
+```powershell
+C:\> $params.Parameters
+
+Name       Value
+----       -----
+name_      New Sensor
+sensortype exexml
+...
+```
+
+The presence of a parameter can be determined via the `Contains` method, while parameters can be removed via the `Remove` method.
 
 In practice it is only necessary to specify values that absolutely require values (such as the name, sensor type and EXE file). If any optional fields are not specified, PRTG will assign these their default values.
 
