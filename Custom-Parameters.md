@@ -220,7 +220,7 @@ $params.test_         # Returns null
 $params["test_"]      # Returns null
 
 $params.test1 = 3     # PropertyAssignmentException
-$params["test2_"] = 3 # OK
+$params["test1_"] = 3 # OK
 ```
 
 Objects return null when accessing non-existent values due to default *strict mode* of the PowerShell engine. In order to generate the expected exceptions, you must set the strict mode of your session to PowerShell 3 or higher
