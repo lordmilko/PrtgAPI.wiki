@@ -62,7 +62,7 @@ Parameters that are specific to a particular sensor type can be accessed via an 
 var parameters = client.GetDynamicSensorParameters(2002, "exchangepsdatabase");
 parameters["remount"] = 1;
 ```
-Parameters can be accessed from `DynamicSensorParameters` case insensitively. In addition, trailing underscores that may be present on the parameter's internal name do not need to be included when accessing the parameter.
+Parameters are accessed from `DynamicSensorParameters` case insensitively. In addition, trailing underscores that may be present on the parameter's internal name do not need to be included when accessing the parameter.
 
 `DynamicSensorParameters` can also be used in conjunction with `dynamic`
 
