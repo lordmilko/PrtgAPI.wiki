@@ -136,7 +136,7 @@ Get-Group | Select -First 1 | Get-Sensor -Status Warning
 To filter by custom fields the `New-SearchFilter` cmdlet can be used (alias: `flt`).
 
 ```powershell
-flt type contains deprecated | Get-Sensor
+flt parentid eq 1234 | Get-Sensor
 ```
 
 When chaining results, consider whether your results could be acquired quicker by constructing an array of filters containing the criteria you are after; i.e. you do not need to ask for probe, group and device objects before sensors if you know the name of the probes, groups and devices you'd like to find sensors under.
