@@ -207,8 +207,6 @@ $params = Get-Device exch-1 | New-SensorParameters -RawType exchangepsdatabase
 Get-Device *exch* | Add-Sensor $params
 ```
 
-The device that was used to create a set of `DynamicSensorParameters` can be identified via the `Source` parameter
-
 ## Accessing Parameters
 
 `DynamicSensorParameters` function as a hybrid `PSObject` / `Dictionary`. Custom parameters can be accessed via properties on the object as if they were native parameters, or via an indexer as if the object was a dictionary
