@@ -88,10 +88,10 @@ In addition, extension methods (such as LINQ) cannot be used, since the true ret
 
 ```c#
 //Will generate a run time exception that List<Sensor> does not have a method First()
-List<Sensor> sensors = client.AddSensor(2002, parameters).First();
+Sensor sensor = client.AddSensor(2002, parameters).First();
 
 //No error
-IEnumerable<Sensor> sensors = Enumerable.First(client.AddSensor(2002, parameters));
+Sensor sensor = Enumerable.First(client.AddSensor(2002, parameters));
 
 //No error
 Sensor sensor = client.AddSensor(2002, parameters)[0];
