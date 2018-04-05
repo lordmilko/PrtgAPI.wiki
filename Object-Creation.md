@@ -248,7 +248,7 @@ Test               2010    dc1         Servers         Local Probe     Up
 
 By default Add-Sensor will attempt to resolve the new sensor created under the parent device. As PRTG does not return the ID of the created object, PrtgAPI performs this by diffing the sensors present under the device before and after the sensor is created. While this is generally very reliable, in the event something or someone else creates another new sensor with the same name under the parent device in the time period between the first and second diff, that object will also be returned in objects returned by `Add-Sensor`. If you do not wish to resolve the created object, this behavior can be disabled by specifying `-Resolve:$false`.
 
-Parameters that are required by the sensor (such as the `ExeFile` of an EXE/Script Advanced sensor) are validated by `Add-Sensor` when the sensor is added. If a required field is missing a value, PrtgAPI will throw an InvalidOperationException` specifying the property whose value was invalid.
+Parameters that are required by the sensor (such as the `ExeFile` of an EXE/Script Advanced sensor) are validated by `Add-Sensor` when the sensor is added. If a required field is missing a value, PrtgAPI will throw an `InvalidOperationException` specifying the property whose value was invalid.
 
 For information on creating custom sensor parameter objects for creating sensor types not currently supported by PrtgAPI, see [[Dynamic Parameters]] and [[Custom Parameters]].
 
