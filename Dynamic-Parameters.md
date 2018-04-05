@@ -182,7 +182,7 @@ datafieldlist__check : Datastore1
 datastoreid          :
 vmwarewriteresult    : 0
 Targets              : {[datafieldlist__check, PrtgAPI.GenericSensorTarget[]]}
-Source               : esxi-2
+Source               : esxi-1
 SensorType           : vmwaredatastoreextern
 Priority             : Three
 InheritTriggers      : True
