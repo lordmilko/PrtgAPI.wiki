@@ -68,18 +68,12 @@ A brand new device can be created under an existing group or probe via the `AddD
 The easiest way to create a new device is to call `AddDevice` with a parent ID, name, host and optional auto-discovery mode.
 
 ```c#
-//Create a new device named "dc-1" under the object with ID 3001 targeting IP Address
-//192.168.0.1 specifying when the device is created it should automatically perform
-//an auto discovery (by default no auto discovery is performed)
 var device = client.AddDevice(3001, "dc-1", "192.168.0.1", AutoDiscoveryMode.Automatic);
 ```
 
 For scenarios in which you wish to specify more advanced properties at the time of object creation, a set of `NewDeviceParameters` must be created specifying the settings to use on the new device.
 
 ```c#
-//Create a new device named "dc-1" under the object with ID 3001 targeting IP Address
-//192.168.0.1 specifying when the device is created it should automatically perform
-//an auto discovery (by default no auto discovery is performed)
 var parameters = new NewDeviceParameters("dc-1", "192.168.0.1")
 {
     AutoDiscoveryMode = AutoDiscoveryMode.Automatic,
