@@ -24,7 +24,7 @@ PrtgAPI provides native support for a number of different sensor types. For type
 | GetSqlServerQueries | SqlServerDB | Retrieve SQL query files from a device's probe  |
 | GetSensorTargets    | Any¹        | Retrieve the targets of any raw sensor type     |
 
-¹ (excludes sensors that require additional information before querying targets (see above)
+¹ <sup>excludes sensors that require additional information before querying targets (see above)</sup>
 
 All target resolution methods can be accessed via the PrtgClient's `Targets` property.
 
