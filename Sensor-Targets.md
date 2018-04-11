@@ -22,7 +22,9 @@ PrtgAPI provides native support for a number of different sensor types. For type
 | GetExeXmlFiles      | ExeXml      | Retrieve EXE/Script files from a device's probe |
 | GetWmiServices      | WmiService  | Retrieve WMI Services installed on a device     |
 | GetSqlServerQueries | SqlServerDB | Retrieve SQL query files from a device's probe  |
-| GetSensorTargets    | Raw         | Retrieve the targets of any raw sensor type     |
+| GetSensorTargets    | Any¹        | Retrieve the targets of any raw sensor type     |
+
+¹ (excludes sensors that require additional information before querying targets (see above)
 
 All target resolution methods can be accessed via the PrtgClient's `Targets` property.
 
