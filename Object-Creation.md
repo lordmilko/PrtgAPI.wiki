@@ -107,7 +107,10 @@ For scenarios in which you wish to specify more advanced properties at the time 
 
 ```c#
 //Create a new group named "Servers" under the object with ID 3003
-var parameters = new NewGroupParameters("Servers");
+var parameters = new NewGroupParameters("Servers")
+{
+    Tags = new[] { "CoreInfrastructure" }
+};
 
 var group = client.AddGroup(3003, parameters);
 ```
