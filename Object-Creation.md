@@ -37,10 +37,6 @@ All properties of a sensor parameters object can be specified in the object's co
 In order to add a sensor, call the `AddSensor` method with the ID of the device the sensor will apply to, as well as the parameters that define the sensor to create.
 
 ```c#
-// Create an EXE/Script Advanced sensor named "Super Important Script!"
-// that executes "super important.ps1" with arguments "dc-1 2000",
-// a mutex of "superimportant1", a timeout of 70 seconds and executes once every 5 minutes
-
 //You can specify values either in the constructor, or via object initialization
 var parameters = new ExeXmlSensorParameters("super important.ps1", "Super Important Script!")
 {
