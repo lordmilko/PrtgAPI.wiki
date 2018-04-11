@@ -26,8 +26,9 @@ PrtgAPI natively supports the creation of the following sensor types:
 * HTTP
 
 ```c#
-//Create a set of sensor parameters for creating an EXE/Script Advanced sensor
+//Create a new EXE/Script Advanced sensor under the device with ID 1001
 var parameters = new ExeXmlSensorParameters("testScript.ps1");
+var sensors = client.AddSensor(1001, parameters);
 ```
 
 All properties of a sensor parameters object can be specified in the object's constructor. Any values that are not specified will be instantiated with their default values (shown via IntelliSense). PrtgAPI is capable of querying PRTG for a list of supported *sensor targets* that can be used with a new sensor (such as a list of EXE/Script files present on a device's probe, or a list of WMI Services that are installed on a device). For more information, see [[Sensor Targets]].
