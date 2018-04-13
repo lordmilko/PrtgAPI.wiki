@@ -209,7 +209,7 @@ Get-Device *exch* | Add-Sensor $params
 
 ## Accessing Parameters
 
-`DynamicSensorParameters` function as a hybrid `PSObject` / `Dictionary`. Custom parameters can be accessed via properties on the object as if they were native parameters, or via an indexer as if the object was a dictionary
+`DynamicSensorParameters` function as a hybrid `PSObject` / `Dictionary`. Custom parameters can be accessed via properties on the object as if they were native parameters, or via an indexer as if the object is a dictionary
 
 ```powershell
 $params.mutex = "mutex1"
