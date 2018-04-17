@@ -287,11 +287,11 @@ For safety, PrtgAPI will prevent you from modifying a trigger that has been inhe
 For scenarios in which you wish to modify multiple notification trigger properties at once, the `Set-NotificationTrigger` cmdlet can be used.
 
 ```powershell
-$trigger = Get-Probe | Get-Trigger -Inherited $false -Type Threshold
-$trigger.OnNotificationAction = $null
-$trigger.Latency = 30
+$params = Get-Probe | Get-Trigger -Inherited $false -Type Threshold | New-TriggerParameters
+$params.OnNotificationAction = $null
+$params.Latency = 30
 
-$trigger | Set-NotificationTrigger
+$params | Set-NotificationTrigger
 ```
 
 Any trigger parameter property that has been assigned a value can be assigned `$null` to remove that property and prevent it from being modified when the modification request is executed. `NotificationAction` properties (including `OnNotificationAction`, `OffNotificationAction` and `EscalationNotificationAction` can be explicitly assigned `$null` to set their actions to the "None" notification action.
