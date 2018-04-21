@@ -222,11 +222,11 @@ Historic channel values for a sensor can be retrieved using the `Get-SensorHisto
 ```powershell
 C:\> Get-Sensor -Tags wmicpu* -count 1 | Get-SensorHistory
 
-DateTime               SensorId  Total(%) Processor1(%) Processor2(%) Coverage(%)
---------               --------  -------- ------------- ------------- -----------
-17/10/2017 10:00:03 PM 2001      30       20            10            100
-17/10/2017 10:01:03 PM 2001      40       26            14            100
-17/10/2017 10:01:03 PM 2001      42       27            15            100
+DateTime               SensorId  Total(%) Processor1(%) Processor2(%) Downtime(%) Coverage(%)
+--------               --------  -------- ------------- ------------- ----------- -----------
+17/10/2017 10:00:03 PM 2001      30       20            10            0           100
+17/10/2017 10:01:03 PM 2001      40       26            14            0           100
+17/10/2017 10:01:03 PM 2001      42       27            15            0           100
 ...
 ```
 By default, `Get-SensorHistory` will return records for the past 60 minutes averaged according to the normal scanning interval defined on the sensor. It is possible to average values together however (for example, viewing what the values were every 5 minutes) using the `-Average` parameter.
