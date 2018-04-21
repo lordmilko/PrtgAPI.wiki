@@ -72,7 +72,7 @@ By default, if a connection times out (such as because PRTG is currently under h
 ```powershell
 Connect-PrtgServer prtg.example.com -RetryCount 2
 ```
-```
+```powershell
 (Get-PrtgClient).RetryDelay = 5
 ```
 
