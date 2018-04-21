@@ -12,6 +12,14 @@ When installing into PowerShell, if you have both the nuget.org and PowerShell G
 Install-Package PrtgAPI -Source PSGallery
 ```
 
+To update to the latest release, use the `Update-Module` cmdlet
+
+```powershell
+Update-Module PrtgAPI
+```
+
+If PrtgAPI has already been loaded into the current PowerShell session, you will need to close and re-open PowerShell in order to load the new version.
+
 To uninstall PrtgAPI, use the Uninstall-Package cmdlet
 
 ```powershell
