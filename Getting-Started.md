@@ -8,7 +8,7 @@ var client = new PrtgClient("prtg.mycoolsite.com", "username", "password");
 
 When called with a password, PrtgAPI will immediately attempt to resolve your _PassHash_ - an alternate authentication scheme used by PRTG. Once your PassHash has been retrieved, your password is discarded.
 
-If you wish to use your PassHash instead of your password, you can instruct the `PrtgClient` constructor to treat the `pass` field as a PassHash by specifying the `AuthMode` parameter.
+If you wish to use your PassHash instead of your password, you can instruct the `PrtgClient` constructor to treat the `passworld` field as a PassHash by specifying the `AuthMode` parameter.
 
 ```c#
 var client = new PrtgClient("prtg.example.com", "username", "123456", AuthMode.PassHash);
