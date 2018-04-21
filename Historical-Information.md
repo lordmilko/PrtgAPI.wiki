@@ -77,6 +77,13 @@ By default, `GetSensorHistory` will average using 300 seconds (5 minutes), and r
 var history = client.GetSensorHistory(1041, 0, DateTime.Now.AddHours(-2), DateTime.Now.AddHours(-3));
 ```
 
+Due to limitations of the PRTG API, channels that contain value lookups will only display their lookup names when an average of 0 is specified. However, PRTG will also only include Downtime information when an average is specified that is *not 0*. As such, care should be taken when considering the average to use based on the desired use case. To manually specify the true interval of a sensor, specify the `Interval.TotalSeconds`
+
+```c#
+var sensor = client.GetSensors(Property.Id, 1041).Single();
+var history = client.GetSensorHistory(sensor.Id, (int)sensor.Interval.TotalSeconds);
+```
+
 Records returned by `GetSensorHistory` are ordered newest to oldest. As such, `startDate` represents the *closest time to now*, while *endDate* represents *the furthest point to retrieve to*. If only an `endDate` is specified, logs will be retrieved between now and then
 
 ```c#
@@ -222,11 +229,11 @@ Historic channel values for a sensor can be retrieved using the `Get-SensorHisto
 ```powershell
 C:\> Get-Sensor -Tags wmicpu* -count 1 | Get-SensorHistory
 
-DateTime               SensorId  Total(%) Processor1(%) Processor2(%) Downtime(%) Coverage(%)
---------               --------  -------- ------------- ------------- ----------- -----------
-17/10/2017 10:00:03 PM 2001      30       20            10            0           100
-17/10/2017 10:01:03 PM 2001      40       26            14            0           100
-17/10/2017 10:01:03 PM 2001      42       27            15            0           100
+DateTime               SensorId  Total(%) Processor1(%) Processor2(%) Coverage(%)
+--------               --------  -------- ------------- ------------- -----------
+17/10/2017 10:02:03 PM 2001      30       20            10            100
+17/10/2017 10:01:03 PM 2001      40       26            14            100
+17/10/2017 10:00:03 PM 2001      42       27            15            100
 ...
 ```
 By default, `Get-SensorHistory` will return records for the past 60 minutes averaged according to the normal scanning interval defined on the sensor. It is possible to average values together however (for example, viewing what the values were every 5 minutes) using the `-Average` parameter.
@@ -236,6 +243,20 @@ By default, `Get-SensorHistory` will return records for the past 60 minutes aver
 # value every 5 minutes
 Get-Sensor -Tags wmicpu* -count 1 | Get-SensorHistory -Average 300
 ```
+
+Due to limitations of the PRTG API, channels that contain value lookups will only display their lookup names when an average of 0 is specified. However, PRTG will also only include Downtime information when an average is specified that is *not 0*. `Get-SensorHistory` handles this by providing an optional `-Downtime` parameter that can be specified. If `-Downtime` is specified `Get-SensorHistory` will use the `Interval.TotalSeconds` of the sensor. If `-Downtime` is omitted and an `-Average` is not specified, `Get-SensorHistory` will automatically use an average of `0`
+
+```powershell
+C:\> Get-Sensor -Tags wmicpu* -count 1 | Get-SensorHistory -Downtime
+
+DateTime               SensorId  Total(%) Processor1(%) Processor2(%) Downtime(%) Coverage(%)
+--------               --------  -------- ------------- ------------- ----------- -----------
+17/10/2017 10:02:03 PM 2001      30       20            10            0           100
+17/10/2017 10:01:03 PM 2001      40       26            14            0           100
+17/10/2017 10:00:03 PM 2001      42       27            15            0           100
+...
+```
+
 The start and end times for the period to retrieve data for can be additionally modified using the `-StartDate` and `-EndDate` parameters respectively.
 
 ```powershell
