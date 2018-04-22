@@ -87,7 +87,7 @@ List<Sensor> sensors = client.AddSensor(2002, parameters);
 In addition, extension methods (such as LINQ) cannot be used, since the true return type of the method cannot be known at compile time. This can be circumvented by either calling the extension method directly, or by accessing the desired object using an indexer.
 
 ```c#
-//Will generate a run time exception that List<Sensor> does not have a method First()
+//Will generate a runtime exception that List<Sensor> does not have a method First()
 Sensor sensor = client.AddSensor(2002, parameters).First();
 
 //No error
