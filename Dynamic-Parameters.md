@@ -270,8 +270,8 @@ datastoreid          :
 Unlike [RawSensorParameters](Custom-Parameters), `DynamicSensorParameters` represent a complete "set" of values required to create a new sensor. As such, by default PrtgAPI will attempt to protect you by throwing an exception when attempting to set the value of a property that does not exist
 
 ```c#
-$params.remount = 1;
-$params.remoun = 2; # InvalidOperationException
+$params.remount = 1
+$params.remoun = 2 # InvalidOperationException
 ```
 
 In the event you really do wish to add a new parameter however (for example, you have determined PrtgAPI has not included a critical parameter required to create your desired sensor type) you may *unlock* your dynamic parameters object
