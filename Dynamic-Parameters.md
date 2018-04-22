@@ -80,7 +80,7 @@ dynamic parameters = client.GetDynamicSensorParameters(2002, "exchangepsdatabase
 //AddSensor will return an object of type "dynamic"
 var sensors = client.AddSensor(2002, parameters);
 
-//Specifying the expected type however will prevent the dynamic "infection" spreading
+//Specifying the expected return type however will prevent the dynamic "infection" spreading
 List<Sensor> sensors = client.AddSensor(2002, parameters);
 ```
 
