@@ -27,7 +27,9 @@ intervalgroup=1&interval_=60%7C60+seconds&errorintervalsdown_=1&inherittriggers=
 id=2136&sensortype=exexml
 ```
 
-Spaces are encoded as plus signs (+), whereas other symbols are encoded as `%__`. Before beginning, it is recommended to split up and [decode your parameters](https://www.w3schools.com/tags/ref_urlencode.asp) to see what symbols are used in your parameters in case any fields require their values to be written in a certain way. After completing these steps, it can be seen EXE/Script Advanced sensors contain the following parameters
+Spaces are encoded as plus signs (+), whereas other symbols are encoded as `%__`. Before beginning, it is recommended to split up and [decode your parameters](https://www.w3schools.com/tags/ref_urlencode.asp) to see what symbols are used in your parameters in case any fields require their values to be written in a certain way. The decoded response can also be found on the *WebForms* page of the Inspectors tab within Fiddler.
+
+After completing these steps, it can be seen EXE/Script Advanced sensors contain the following parameters
 
 | Name                      | Value                        | Description                          |
 | ------------------------- | ---------------------------- | ------------------------------------ |
