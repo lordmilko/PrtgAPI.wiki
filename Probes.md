@@ -91,10 +91,10 @@ Wildcards can also be used
 Get-Probe *local*,*conto*
 ```
 
-`Get-Probe` can filter on a number of properties, including `Id`, `Tags`
+`Get-Probe` can filter on a number of properties, including `Id`, `Tags` and `ProbeStatus`
 
 ```powershell
-C:\> Get-Probe -Id 0,2001
+C:\> Get-Probe -Id 0,2001 -ProbeStatus Connected
 
 Name               Id    Condition  Devices  Groups  Up       Down  Down   Warning  Paused
                                                      Sensors        (Ack)
