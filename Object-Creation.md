@@ -190,6 +190,14 @@ If an auto-discovery has not been run on a device yet, or you wish to re-run an 
 client.AutoDiscover(1001);
 ```
 
+Auto-discoveries can be limited in scope to one or more device templates
+
+```c#
+//Perform an auto-discovery with all WMI Device Templates
+var templates = client.GetDeviceTemplates().Where(t => t.Name.Contains("WMI")).ToArray();
+client.AutoDiscover(1001, templates);
+```
+
 Depending on the size of your PRTG installation, auto-discovery operations can cause significant performance issues on your core server. As such care should be taken when programmatically initiating multiple auto-discovery operations. PRTG will only execute a maximum of 10 auto-discovery operations at once. If more than 10 auto-discovery operations are requested, PRTG will queue all operations and initiate them as slots become available.
 
 ## PowerShell
@@ -268,6 +276,14 @@ If a `Host` is not specified, `Add-Device` will automatically use the `Name` of 
 $device = Get-Probe contoso | Add-Device dc-1
 $device | Set-ObjectProperty Hostv6 "2001:db8:370:7334" -PassThru | Start-AutoDiscovery
 ```
+
+When `-AutoDiscover` is specified, one or more *device templates* may optionally be specified, allowing the initial auto-discovery to be limited in scope
+
+```powershell
+Get-Probe contoso | Add-Device dc-1 -AutoDiscover -Template *wmi*,*rdp*
+```
+
+Device templates supported by PRTG can be viewed with the `Get-DeviceTemplate` cmdlet.
 
 For scenarios in which you wish to specify advanced properties of a device at the time of device creation (such as the auto-discovery schedule or use IPv6 without having to call `Set-ObjectProperty`) this can be performed by creating a set of `NewDeviceParameters` via the `New-DeviceParameters` cmdlet.
 
@@ -392,6 +408,20 @@ Auto-discovery operations can be batch initiated on devices using the `Start-Aut
 ```powershell
 # Start an auto-discovery operation on every device in your PRTG Server (don't do this)
 Get-Device | Start-AutoDiscovery
+```
+
+Auto-discoveries can be limited in scope to one or more device templates. Device templates can either be specified as one or more search expressions
+
+```powershell
+Get-Device -Id 2041 | Start-AutoDiscovery *wmi*,*rdp*
+```
+
+Or as one or more `DeviceTemplate` objects returned by the `Get-DeviceTemplate` cmdlet
+
+```powershell
+$templates = Get-DeviceTemplate *wmi*,*rdp*
+
+Get-Device -Id 2041 | Start-AutoDiscovery $templates
 ```
 
 Depending on the size of your PRTG installation, auto-discovery operations can cause significant performance issues on your core server. As such care should be taken when programmatically initiating multiple auto-discovery operations. PRTG will only execute a maximum of 10 auto-discovery operations at once. If more than 10 auto-discovery operations are requested, PRTG will queue all operations and initiate them as slots become available.
