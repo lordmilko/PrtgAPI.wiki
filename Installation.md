@@ -12,7 +12,7 @@ When installing into PowerShell, if you have both the nuget.org and PowerShell G
 Install-Package PrtgAPI -Source PSGallery
 ```
 
-To update to the latest release, use the `Update-Module` cmdlet
+To update to the latest release, use the `Update-Module` cmdlet (`Update-Package` in Visual Studio)
 
 ```powershell
 Update-Module PrtgAPI
