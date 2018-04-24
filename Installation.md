@@ -20,7 +20,7 @@ Update-Module PrtgAPI
 
 If PrtgAPI has already been loaded into the current PowerShell session, you will need to close and re-open PowerShell in order to load the new version.
 
-To uninstall PrtgAPI, use the Uninstall-Package cmdlet
+To uninstall PrtgAPI, use the `Uninstall-Package` cmdlet
 
 ```powershell
 Uninstall-Package PrtgAPI
