@@ -304,7 +304,7 @@ A brand new device can be created under an existing group or probe via the `Add-
 C:\> Get-Probe contoso | Add-Group Servers
 
 Name       Id      Status    Probe      Devices    Up        Down  Down   Warning  Paused
-                                                                  Sensors         (Ack)
+                                                                   Sensors         (Ack)
 ----       --      ------    -----      -------    --------  ----  -----  -------  ------
 Servers    2070    Up        Contoso    0          0         0     0      0        0
 ```
