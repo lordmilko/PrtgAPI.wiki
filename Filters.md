@@ -25,6 +25,8 @@ The following operators are supported by PrtgAPI
 * LessThan
 * Contains
 
+Care should be taken when deciding whether to filter by `Equals` or `Contains`. When properties such as `Name` are used in conjunction with many other properties, PRTG will treat an `Equals` filter case sensitively. As such, when you don't know the case of the specified search value, it can often be safer to filter based on `Contains`.
+
 ## C&#35;
 
 Objects such as Sensors, Devices, Groups and Probes support server side filters. Each object type contains a number of overloads to simplify common object filtering scenarios
@@ -90,7 +92,7 @@ flt id greaterthan 1234 | Get-Sensor
 ```powershell
 # Any method of creating an array will do
 
-$a = New-SearchFilter name equals Ping # equals is case sensitive!
+$a = New-SearchFilter name equals Ping # potentially case sensitive when used with another filter
 $b = New-SearchFilter device contains dc
 
 Get-Sensor -Filter ($a,$b)
