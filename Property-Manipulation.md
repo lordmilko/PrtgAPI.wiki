@@ -14,6 +14,12 @@
 
 PrtgAPI enables retrieving and modifying the properties and settings of sensors, devices, groups, probes and channels in a type safe, reliable manner. PrtgAPI is capable of retrieving all properties of an object and displaying them all at once. For properties not currently supported by PrtgAPI, these properties can still be interacted with via their raw property names.
 
+To view a list of all properties currently supported by PrtgAPI, please [install](Installation) the PowerShell version of PrtgAPI and run one of the following commands
+
+* `Get-Help ObjectSettings`
+* `Get-Help SensorSettings`
+* `Get-Help ChannelSettings`
+
 ## C&#35;
 
 ### Retrieving Properties
@@ -39,12 +45,6 @@ var query = client.GetObjectProperty(1001, ObjectProperty.SqlServerQuery);
 Values returned by `GetObjectProperty` will always be of their true type, as defined by the `SensorSettings`/`DeviceSettings`/`GroupSettings`/`ProbeSettings` objects returned by `Get<object>Properties`. If you know the true type of the value you are retrieving, you can instead call `GetObjectProperty<T>` to have PrtgAPI cast the returned value for you. Attempting to cast a value to anything other than its true type will generate an exception stating the actual type that was expected.
 
 Channel objects do not have a separate method for retrieving their properties, as these details are included in the standard channel response. For more information on retrieving channels, please see [[Channels]].
-
-To view a list of all properties currently supported by PrtgAPI, please [install](Installation) the PowerShell version of PrtgAPI and run one of the following commands
-
-* `Get-Help ObjectSettings`
-* `Get-Help SensorSettings`
-* `Get-Help ChannelSettings`
 
 ### Modifying Properties
 
