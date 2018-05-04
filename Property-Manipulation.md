@@ -258,6 +258,15 @@ Property values can be modified via their raw names by passing the `-RawProperty
 Get-Sensor ping | Set-ObjectProperty -RawProperty name_ -RawValue "Ping"
 ```
 
+Multiple raw properties can be modified at once by specifying a hashtable
+
+```powershell
+Get-Sensor ping | Set-ObjectProperty -RawParameters @{
+    "scheduledependency" = 0
+    "schedule_" = Get-PrtgSchedule "Weekdays Nine-To-Five*"
+}
+```
+
 If you prefer to extract raw property names straight from PRTG, this can typically be done by inspecting the "name" attribute of the properties `<input>` tag on the Settings page of PRTG.
 
 ```html
