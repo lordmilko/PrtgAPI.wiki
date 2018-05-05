@@ -3,11 +3,11 @@ Project Overview
 * [[Home]]
 * [[Installation]]
 * [[Requests]]
-    * [[Query]]
 * [[Compilation]]
 * [[Version]]
 * [[CI]]
 * [[Interesting Techniques]]
+    * [[Query]]
 * [Roadmap](https://github.com/lordmilko/PrtgAPI/projects/1)
 
 User Guide
