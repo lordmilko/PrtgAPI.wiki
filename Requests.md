@@ -1,10 +1,11 @@
-PrtgAPI supports three types of requests
+PrtgAPI supports four types of requests
 
 * [Synchronous](#synchronous)
     * [Batch](#batch)
     * [PassThru](#passthru)
 * [Asynchronous](#asynchronous)
 * [Stream](#stream)
+* [Query](#query)
 
 ## Synchronous
 
@@ -65,14 +66,12 @@ Stream requests allow you to process data from PRTG as it is returned, instead o
 When you call a Stream method, the method returns an `IEnumerable<T>` almost immediately. Only when the collection is enumerated are the requests sent to the server. If PrtgAPI detects that more than 20,000 objects will be returned from the request, PRTG will execute requests serially to prevent too many requests from queuing up and timing out. Otherwise, all of the requests will be executed all at once. Internally, the `IEnumerable<T>` is a generator that forces a collection of `Task<>` objects to yield their results. As a result of this, Stream requests **block** their calling threads when they wait for more data.
 
 ```c#
-
 var sensors = client.StreamSensors();
 
 foreach(var sensor in sensors)
 {
     Console.WriteLine(sensor.Name);
 }
-
 ```
 
 If you wish to reduce the load on your PRTG Server, you may optionally force specify that PRTG should stream serially. Sensor, Device, Group and Probe method overloads that support filtering do not support serial streaming.
@@ -98,3 +97,35 @@ Stream requests are supported on the following object types
 * [[Probes]]
 * [Logs](Historical-Information#logs)
 * [Sensor History](Historical-Information#sensor-history)
+
+## Query
+
+***Note: this feature is currently in development***
+
+PrtgAPI implements a custom LINQ Provider, allowing complex API requests to be defined *as part of the language*, rather than having to specify `enum` values and `SearchFilter` objects to request parameters.
+
+```c#
+//With queries
+var sensors = client.QuerySensors(s => s.Name == "Ping" && s.Device == "dc-1");
+
+//With parameters
+var sensors = client.GetSensors(
+    new SearchFilter(Property.Name, "Ping"),
+    new SearchFilter(Property.Device, "dc-1")
+);
+```
+
+PrtgAPI supports the execution of arbitrarily complex queries, regardless of whether or not these queries are supported by PRTG. For any operation not supported by PRTG, PrtgAPI will extract the maximal *legal expression* that can be executed, then apply the *remaining expressions* client side against the server's response.
+
+As a result of this hybrid nature, it is important to understand *you get what you ask for*, and that a significant performance impact can occur when executing an *ambiguous* query
+
+```c#
+//Returns a different number of results based on whether the element that
+//was skipped had an Id > 4000
+var ambiguousResults = client.QuerySensors().Skip(1).Where(s => s.Id > 4000);
+
+//Returns the same number of results every time
+var unambiguousResults = client.QuerySensors().Where(s => s.Id > 4000).Skip(1);
+```
+
+If you are interested to learn more about how queries work, see [[Query]]
