@@ -54,7 +54,7 @@ PRTG can only execute each component of a request in a single "step". In order t
 2. `Skip`
 3. `Take`
 
-In addition to these methods, `Select` can be used at any position. within the query
+In addition to these methods, `Select` can be used at any position within the query
 
 ```c#
 //A high performance query
@@ -66,14 +66,14 @@ client.QuerySensors()
     .Take(2);
 ```
 
-Queries are ordered logically based on how you can operate on a list of elements. Consider the following example which orders queries in a less than optimal order
+Queries are ordered logically based on how you would expect to operate on a list of elements. Consider the following example which specifies queries in a less than optimal order
 
 ```c#
 //A slow query
 client.QuerySensors().Skip(1).Where(s => s.Id > 4000);
 ```
 
-In the specified query, we *first* skip the first element, *then* filter for objects whose ID is greater than 4000. The issue with this query is that you will get completely different results based on *whether object that was skipped would have matched the condition that came later*. If the object had an ID of 3000, we just skipped a random object we would have excluded anyway. If the object had an ID of 5000, we just excluded an object that otherwise would have been included.
+In the this query, we *first* skip the first element, *then* filter for objects whose ID is greater than 4000. The issue with this query is that you will get completely different results based on *whether object that was skipped would have matched the condition that came later*. If the object had an ID of 3000, we just skipped a random object we would have excluded anyway. If the object had an ID of 5000, we just excluded an object that otherwise would have been included.
 
 The *intent* of the query is to return an ambiguous number of results based on the order of input items. PRTG does not support such ambiguity, however PrtgAPI will provide it to you by requesting all but the first item from PRTG, then filtering the results client side to yield the final result.
 
@@ -88,10 +88,10 @@ This query will always return the same number of items every time it is run. It 
 
 ### Occurrence
 
-When determining what can be executed server side, PrtgAPI allows queries to be specified in the following combinations
+When determining what can be executed server side, PrtgAPI allows queries to be specified according to the following rules
 1. A given method can be specified as many times in a row as desired
 2. Additional calls to a given method do not apply when interrupted by other methods
-3. All methods specified after an unsupported are ignored
+3. All methods specified after an unsupported method are ignored
 
 The following complex query demonstrates all of these principles
 ```c#
@@ -106,8 +106,8 @@ client.QuerySensors()
 
 Upon parsing this query, PrtgAPI performs the following operations:
 1. **Merge**: multiple *Where* expressions in a row can be combined to create a logical *AND*
-2. **Include**: `Skip(3)` is a legal in the given context
-3. **Ignore**: The third `Where` cannot be executed server side, as it must operate results of the *skipped collection*
+2. **Include**: `Skip(3)` can be unambiguously executed against the results from Step 1
+3. **Ignore**: The third `Where` cannot be executed server side, as it must *after* constructing the *skipped collection*
 4. **Ignore**: `SkipWhile` is not supported by PRTG, so is excluded
 5. **Ignore**: `SkipWhile` contaminated the query; we have no idea what's going on, so must ignore
 
@@ -126,7 +126,7 @@ PRTG defines two rules for processing search filters specified in API requests
 * Filtering on the same property multiple times is equivalent to a logical `OR`
 * Filtering on multiple different properties is equivalent to a logical `AND`
 
-These rules are very easy to enforce when operating on `SearchFilter` objects, as there is no explicit *logical intent*. You specify a bunch of filters, and you get what you ask for
+These rules are very easy to enforce when operating on `SearchFilter` objects, as there is no explicit *logical intent*. You specify a bunch of filters, and you get what PRTG gives you.
 
 ```c#
 //Request all objects whose name contains "Disk" OR "Usage".
@@ -163,7 +163,7 @@ var devices1 = client.QueryDevices().Where(d => d.Name.Contains("dc"));
 var devices2 = client.QueryDevices().Where(d.Probe == "Contoso");
 ```
 
-The results returned by these requests are then fed into the original query, now based on [Enumerable](https://msdn.microsoft.com/en-us/library/system.linq.enumerable(v=vs.110).aspx), yielding a single list of matching results. Since the same object might be returned multiple times by these split requests, PrtgAPI transparently filters the response with `DistinctBy` on the object's `Id` as the results are enumerated.
+The results returned by these requests are then fed into the original query, now based on [Enumerable](https://msdn.microsoft.com/en-us/library/system.linq.enumerable(v=vs.110).aspx), yielding a single list of matching the specified expression. Since the same object might be returned multiple times by these split requests, PrtgAPI transparently filters the response with `DistinctBy` on the object's `Id` as the results are enumerated.
 
 ## Phase 3: Execute!
 
