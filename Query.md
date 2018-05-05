@@ -54,7 +54,7 @@ PRTG can only execute each component of a request in a single "step". In order t
 2. `Skip`
 3. `Take`
 
-In addition to these methods, `Select` can be used at any position within the query
+In addition to these methods, `Select` and `SelectMany` can be used at any position within the query
 
 ```c#
 //A high performance query
