@@ -3,6 +3,7 @@ Project Overview
 * [[Home]]
 * [[Installation]]
 * [[Requests]]
+    * [[Query]]
 * [[Compilation]]
 * [[Version]]
 * [[CI]]
