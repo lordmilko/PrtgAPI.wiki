@@ -35,7 +35,7 @@ client.RetryRequest += (sender, args) => {
 };
 ```
 
-As the PRTG is stateless, there is no need to dispose of your client after you have finished using it.
+As the PRTG API is stateless, there is no need to dispose of your client after you have finished using it.
 
 To begin retrieving data from PRTG, please see [[Sensors]]
 
@@ -99,7 +99,7 @@ if(!(Get-PrtgClient))
 }
 ```
 
-To disconnect from a PRTG Server (clear your `PrtgClient`) call the `Disconnect-PrtgServer` cmdlet.
+To disconnect from a PRTG Server (clear your `PrtgClient`) call the `Disconnect-PrtgServer` cmdlet. Note that PrtgAPI is stateless; as such, disconnecting is usually unnecessary.
 
 If you attempt to call `Connect-PrtgServer` when already connected to a PRTG Server, you will get an error. To override this behavior (and connect to a potentially different PRTG Server) invoke `Connect-PrtgServer` with the `-Force` parameter.
 
