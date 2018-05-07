@@ -1,6 +1,6 @@
 ## NuGet
 
-PrtgAPI can be installed in Visual Studio or PowerShell via the `Install-Package` cmdlet
+PrtgAPI can be installed in Visual Studio or PowerShell 5+ via the `Install-Package` cmdlet
 
 ```powershell
 Install-Package PrtgAPI
