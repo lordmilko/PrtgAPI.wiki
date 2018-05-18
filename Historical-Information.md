@@ -12,7 +12,7 @@
 
 ### Logs
 
-Historical information about events that have occurred on objects (sensors going up, down, notification triggers being sent, probes disconnecting, etc) can be retrieved with the `GetLogs` method.
+Historical information about events that have occurred on objects (sensors going up, down, notification triggers being sent, probes disconnecting, etc) can be retrieved with the `GetLogs` method. By default, PRTG only stores the last 30 days worth of logs.
 
 ```c#
 // Retrieve logs from the last 7 days
@@ -22,7 +22,7 @@ var logs = client.GetLogs();
 By default, `GetLogs` will attempt to retrieve the last 500 logs from the root node for the past seven days. A custom number of items can be retrieved using the `count` parameter.
 
 ```c#
-// Retrieve the last 30,000 logs from the root node
+// Retrieve the last 30,000 logs from the root node within the last 7 days
 var logs = client.GetLogs(count: 30000);
 ```
 
@@ -139,7 +139,7 @@ Each `ModificationEvent` object details the Object ID that was modified, the dat
 
 ### Logs
 
-Historical information about events that have occurred on objects (sensors going up, down, notification triggers being sent, probes disconnecting, etc) can be retrieved with the `Get-ObjectLog` cmdlet.
+Historical information about events that have occurred on objects (sensors going up, down, notification triggers being sent, probes disconnecting, etc) can be retrieved with the `Get-ObjectLog` cmdlet. By default, PRTG only stores the last 30 days worth of logs
 
 ```powershell
 # Retrieve all logs from the root node
