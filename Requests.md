@@ -166,7 +166,7 @@ The following table outlines expressions that canot be executed server side. In 
 | Missing property expressions   | `.Where(s => false && s.Name == "Ping")`                            |
 | Multiple property references   | `.Where(s => s.Name == s.Message)`                                  |
 | AND same property              | `.Where(s => s.Name.Contains("Pi") && s.Name.Contains("ng"))`       |
-| OR different property          | `.Where(s => s.Id == 4000 \|\| s.Name == "Ping")`                   |
+| OR different properties        | `.Where(s => s.Id == 4000 \|\| s.Name == "Ping")`                   |
 | Unsupported expression type    | `.Where(s => s.Tags.Length == 3)`                                   |
 | Unsupported cast               | `.Where(s => ((CustomType)s.Id) == 3000)`                           |
 | Unsupported method             | `.Where(s => CheckId(s.Id))`                                        |
