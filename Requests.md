@@ -6,6 +6,7 @@ PrtgAPI supports four types of requests
 * [Asynchronous](#asynchronous)
 * [Stream](#stream)
 * [Query](#query)
+    * [Strict](#strict)
 
 ## Synchronous
 
@@ -129,3 +130,44 @@ var unambiguousResults = client.QuerySensors().Where(s => s.Id > 4000).Skip(1);
 ```
 
 If you are interested to learn more about how queries work, see [[Query]]
+
+### Strict
+
+By default, PrtgAPI tries to *give you what you want*. It is extremely permissible with what it will accept in an expression; barring manual `Expression` tree construction, PrtgAPI will accept `IQueryable` expression considered legal by the compiler. However, in order to achieve this freedom PrtgAPI will freely disregard parts of your expression if it determines they cannot be executed server side, instead opting to filter a broader set of results client side.
+
+While this may offer a greater degree of flexibility when programming, this can come at the cost of performance (requesting potentially *many* more records than will actually be required) when an expression is not well formed. If you are writing an extremely performance sensitive application and wish to be protected from yourself, this can be achieved by instructing PrtgAPI to use *strict evaluation mode*
+
+```c#
+//NotSupportedException: non-consecutive Where call
+client.QuerySensors(true)
+    .Where(s => s.Id > 4000)
+    .Select(s => s.Name)
+    .Where(n => n.Name.Contains("Disk")
+    .ToList();
+```
+When using *strict mode*, unsupported query expressions must *explicitly be marked as being executed client side*. This can be achieved by chaining to `Enumerable.AsEnumerable` within your expression chain.
+
+```c#
+//Execute Where(1)/Select server side, Where(2) client side
+client.QuerySensors(true)
+    .Where(s => s.Id > 4000)
+    .Select(s => s.Name)
+    .AsEnumerable()
+    .Where(n => n.Name.Contains("Disk")
+    .ToList();
+```
+
+The following table outlines expressions that canot be executed server side. In general, when constructing an expression, you can easily identify whether it will be valid by simply asking yourself: *do you really think PRTG can evaluate that?*
+
+| Expression                     | Example                                                             |
+| ------------------------------ | ------------------------------------------------------------------- |
+| Unsupported LINQ methods       | `.TakeWhile(s => s.Id < 4000)`                                      |
+| Unconsecutive LINQ methods     | `.Where(s => s.Id > 1).Select(s => s.Name).Where(n => n == "Ping")` |
+| Missing property expressions   | `.Where(s => false && s.Name == "Ping")`                            |
+| Multiple property references   | `.Where(s => s.Name == s.Message)`                                  |
+| AND same property              | `.Where(s => s.Name.Contains("Pi") && s.Name.Contains("ng"))`       |
+| OR different property          | `.Where(s => s.Id == 4000 \|\| s.Name == "Ping")`                   |
+| Unsupported expression type    | `.Where(s => s.Tags.Length == 3)`                                   |
+| Unsupported cast               | `.Where(s => ((CustomType)s.Id) == 3000)`                           |
+| Unsupported method             | `.Where(s => CheckId(s.Id))`                                        |
+| Invalid `ToString` target      | `.Where(s => s.LastUp.ToString().Contains("2018"))`                 |
