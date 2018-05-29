@@ -55,7 +55,7 @@ var sensors = client.GetDevices(Property.Name, FilterOperator.Contains, "exch").
 
 When chaining results, consider whether your results could be acquired quicker by constructing an array of filters containing the criteria you are after; i.e. you do not need to ask for probe and group objects before devices if you know the name of the probes and groups you'd like to find devices under.
 
-Note that PrtgAPI implements special traversal behavior when requesting child devices belonging to group objects. For more information, see [Group Recursion](Groups#group-recursion-1).
+Note that special traversal logic may be required when requesting child sensors belonging to group objects. For more information, see [Group Recursion](Groups#group-recursion).
 
 ## PowerShell
 
