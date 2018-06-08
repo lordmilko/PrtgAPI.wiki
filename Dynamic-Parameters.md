@@ -175,7 +175,8 @@ vcenterserverextern         VMware Virtual Machine (SOAP)      Monitors virtual 
 ```
 
 ```powershell
-C:\> Get-Device esxi-1 | New-SensorParameters -RawType vmwaredatastoreextern
+C:\> $params = Get-Device esxi-1 | New-SensorParameters -RawType vmwaredatastoreextern
+C:\> $params
 
 datafieldlist        : 1
 datafieldlist__check : Datastore1
@@ -188,6 +189,8 @@ Priority             : Three
 InheritTriggers      : True
 InheritInterval      : True
 ...
+
+C:\> Get-Device esxi* | Add-Sensor $params
 ```
 
 Native (and therefore type safe) properties can be identified as those containing uppercase letters, whereas those specific to a particular sensor type are all lowercase.
