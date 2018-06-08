@@ -50,7 +50,7 @@ By utilizing a hybrid approach, PrtgAPI successfully abstracts away the implemen
 
 PRTG can only execute each component of a request in a single "step". In order to guarantee as many components are executed server side as possible, queries must be specified in the following order
 
-1. `OrderBy` / `Where` / `Any(pred)` / `Count(pred)` / `First(pred)` / `Last(pred)`
+1. `OrderBy` / `Where` / `Any(pred)` / `Count(pred)` / `First(pred)`
 2. `Skip`
 3. `Take`
 
