@@ -189,7 +189,8 @@ Priority             : Three
 InheritTriggers      : True
 InheritInterval      : True
 ...
-
+```
+```powershell
 C:\> Get-Device esxi* | Add-Sensor $params
 ```
 
