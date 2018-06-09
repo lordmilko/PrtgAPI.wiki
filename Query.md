@@ -113,7 +113,7 @@ Upon parsing this query, PrtgAPI performs the following operations:
 4. **Ignore**: `SkipWhile` is not supported by PRTG, so is excluded
 5. **Ignore**: `SkipWhile` contaminated the query; we have no idea what's going on, so must ignore `Any`
 
-After filtering these queries, the request has been reduced to a simple query that can be understood by PRTG
+After filtering these queries, the request is reduced to a simple query that can be understood by PRTG
 
 ```c#
 client.QuerySensors()
