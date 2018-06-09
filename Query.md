@@ -68,7 +68,7 @@ client.QuerySensors()
     .Take(2);
 ```
 
-Queries are most performance when ordered logically based on how you would expect to operate on a list of elements. Consider the following example which specifies queries in a less than optimal order
+Queries are most performant when ordered logically based on how you would expect to operate on a list of elements. Consider the following example which specifies queries in a less than optimal order
 
 ```c#
 //A slow query
