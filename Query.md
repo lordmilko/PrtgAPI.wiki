@@ -109,7 +109,7 @@ client.QuerySensors()
 Upon parsing this query, PrtgAPI performs the following operations:
 1. **Merge**: multiple *Where* expressions in a row can be combined to create a logical *AND*
 2. **Include**: `Skip(3)` can be unambiguously executed against the results from Step 1
-3. **Ignore**: The third `Where` cannot be executed server side, as it must *after* constructing the *skipped collection*
+3. **Ignore**: The third `Where` cannot be executed server side, as it must execute *after* constructing the *skipped collection*
 4. **Ignore**: `SkipWhile` is not supported by PRTG, so is excluded
 5. **Ignore**: `SkipWhile` contaminated the query; we have no idea what's going on, so must ignore
 
