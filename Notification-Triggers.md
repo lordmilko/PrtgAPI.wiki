@@ -373,14 +373,14 @@ When retrieving `NotificationAction` objects via the `GetNotificationActions` me
 
 ## Trigger Channels
 
-Certain trigger types (including Threshold, Speed and Volume triggers) support specifying specific channels that should be used to alert on. When a trigger is defined on a container object (Device, Group or Probe) PRTG supports specifying high level identifiers, including the following
+Certain trigger types (including Threshold, Speed and Volume) support specifying specific channels that should be used to alert on. When a trigger is defined on a container object (Device, Group or Probe) PRTG supports specifying **high level identifiers**, including the following
 
 * `Primary` (the sensor's primary channel)
 * `Total` (the sensor's Total channel (if applicable))
 * `TrafficIn` (the sensor's TrafficIn channel (if applicable))
 * `TrafficOut` (the sensor's TrafficOut channel (if applicable))
 
-When a notification trigger is applied directly to a sensor, PRTG requires that any channels specified refer to an actual channel defined on the object. PrtgAPI supports this functionality via the `TriggerChannel` type. The `TriggerChannel` type is like *enums on steroids*. In C#, `TriggerChannel` defines static members that correspond to each of the trigger channel types applicable to container objects
+When a notification trigger is applied directly to a sensor, PRTG requires that **any channels specified refer to an actual channel defined on the object**. PrtgAPI supports this functionality via the `TriggerChannel` type. The `TriggerChannel` type is like an *enum on steroids*. In C#, `TriggerChannel` defines static members that correspond to each of the trigger channel types applicable to container objects
 
 ```c#
 //C#
@@ -389,6 +389,7 @@ var params = new SpeedTriggerParameters(1001)
     Channel = TriggerChannel.Primary
 };
 ```
+In PowerShell, you can simply specify a string (as you would a regular enum) and PowerShell will coerce the value for you
 ```powershell
 # PowerShell
 $params = New-TriggerParameters 1001 Speed
