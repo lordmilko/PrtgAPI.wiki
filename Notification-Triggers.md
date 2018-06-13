@@ -79,7 +79,7 @@ var params = new ThresholdTriggerParameters(2002, trigger)
 var newTrigger = client.AddNotificationTrigger(params);
 ```
 
-Not all objects support all notification trigger types. When a new notification trigger is added, PrtgAPI will automatically perform a lookup against the target object to determine the notification trigger types that are supported. If the specified trigger type is not applicable, an `InvalidTriggerTypeException` will be thrown listing the types that are supported.
+Not all objects support all notification trigger types. When a new notification trigger is added, PrtgAPI will automatically perform a lookup against the target object to determine the notification trigger types that are supported. If the specified trigger type is not applicable, an `InvalidTriggerTypeException` will be thrown listing the types that are supported. Special rules apply when creating notification triggers that contain `Channel` properties. For more information, see [Trigger Channels](#trigger-channels) below.
 
 By default PrtgAPI will resolve any new triggers to their resultant `NotificationTrigger` objects. As PRTG does not return any information about the created trigger, PrtgAPI uses a *diff based resolution mechanism* to identify the newly created object. In the event an identical trigger is created under the specified parent object while resolution is occurring, PrtgAPI will throw an `ObjectResolutionException` specifying the `OnNotificationAction` of the triggers found. If you do not wish to perform object resolution, this behavior can be disabled by setting the optional parameter `resolve` to `false`. If object resolution is disabled, `AddNotificationTrigger` will return `null`.
 
@@ -255,6 +255,8 @@ Type        ObjectId SubId Inherited ParentId Latency Condition Threshold Units 
 ----        -------- ----- --------- -------- ------- --------- --------- -----      --------------------
 Change      1        8     False     1                Change                         Ticket Notification
 ```
+
+Special rules apply when creating notification triggers that contain `Channel` properties. For more information, see [Trigger Channels](#trigger-channels) below.
 
 By default, `Add-NotificationTrigger` will attempt to resolve the created trigger to its resultant `NotificationTrigger` object. While this is generally very reliable, in the event something or someone else creates another new trigger with the same name `OnNotificationAction` under the parent device in the time period between the first and second diff, that object will also be returned in objects returned by `Add-NotificationTrigger`. If you do not wish to retrieve the created trigger, you can disable this functionality by specifying `-Resolve:$false`.
 
