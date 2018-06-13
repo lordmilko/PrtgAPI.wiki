@@ -36,11 +36,11 @@ Brand new triggers can be defined on objects using the `AddNotificationTrigger` 
 
 PrtgAPI defines the following trigger parameter types for each type of notification trigger supported by PRTG
 
-* StateTriggerParameters
-* ChangeTriggerParameters
-* SpeedTriggerParameters
-* VolumeTriggerParameters
-* ThresholdTriggerParameters
+* `StateTriggerParameters`
+* `ChangeTriggerParameters`
+* `SpeedTriggerParameters`
+* `VolumeTriggerParameters`
+* `ThresholdTriggerParameters`
 
 Each type defines several constructors for either adding or editing a notification trigger.
 
@@ -49,7 +49,7 @@ Triggers can be created from scratch
 //Create a new state notification trigger and add it to the object with ID 1001
 //StateTriggerParameters have default properties that mirror those in the PRTG UI:
 //Trigger state is Down while Latency and EscalationLatency are 60 and 300 seconds
-// respectively. All other properties are null or 0
+//respectively. All other properties are null or 0
 var params = new StateTriggerParameters(1001)
 {
     Latency = 40
@@ -65,11 +65,11 @@ Or can be based on an existing trigger
 //Get the first threshold trigger defined on the object with ID 1001
 var trigger = client.GetNotificationTriggers(1001).First(t => t.TriggerType == TriggerType.Threshold);
 
-//Get the Ticket Notification NotificationAction
+//Get the "Ticket Notification" NotificationAction
 var action = client.GetNotificationActions().First(a => a.Name == "Ticket Notification");
 
 //Create a new set of threshold trigger parameters for applying a threshold trigger on the
-object with ID 2002 using the settings of an existing notification trigger
+//object with ID 2002 using the settings of an existing notification trigger
 var params = new ThresholdTriggerParameters(2002, trigger)
 {
     OnNotificationAction = action
