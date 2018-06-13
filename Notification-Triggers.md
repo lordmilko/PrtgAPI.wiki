@@ -395,7 +395,7 @@ In PowerShell, you can simply specify a string (as you would a regular enum) and
 $params = New-TriggerParameters 1001 Speed
 $params.Channel = "Primary"
 ```
-For notification triggers that must be applied directly to sensors, it is possible to utilize `Channel` objects via an implicit cast
+For notification triggers that are applied directly to sensors, a `Channel` object must be specified, which can be achieved via an implicit cast
 
 ```c#
 //C#
