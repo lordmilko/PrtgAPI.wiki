@@ -253,7 +253,7 @@ $val = $params["blah"] # InvalidOperationException
 [Sensor Targets](Sensor-Target) identified for the specified sensor type are stored in a dictionary accessible via the `Targets` parameter. Each dictionary key corresponds with the field its values belong to.
 
 ```powershell
-# Add all available VMware Datastores to the set of sensor parameters
+# Add specific VMware Datastores to the set of sensor parameters
 $params.datafieldlist__check = $params.Targets["datafieldlist__check"] | where Name -like *primary*
 ```
 
