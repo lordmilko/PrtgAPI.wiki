@@ -75,7 +75,7 @@ Examples of types that implement `ISubObject` include
 
 ### IEventObject
 
-`IEventObject` types represent events that have occurred to an `IPrtgObject` *but do not have a unique identifier of their own*. Given two `IEventObject` objects of the same type, describing the same event that happened at the same time, there is no way to tell whether the event did in fact occur twice without counting the occurrences within the source data that was returned from PRTG.
+`IEventObject` types represent events that have occurred to an `IPrtgObject` *but do not have a unique identifier of their own*. Given two `IEventObject` objects of the same type, describing the same event that happened at the same time, there is no way to tell whether the event did in fact occur twice without counting the occurrences of identical looking objects within the source data returned from PRTG.
 
 Examples of types that implement `IEventObject` include
 * [Logs](Historical-Information#logs)
