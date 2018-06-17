@@ -55,8 +55,8 @@ PrtgAPI defines three *categories* of object that implement the `IObject` interf
 Objects of type `IPrtgObject` are the first class citizens of PRTG. These objects have a *universally unique identifier* within your PRTG system. With each new object that is created, the object ID counter continues to grow.
 
 Examples of types that implement `IPrtgObject` include
-* Sensors
-* Notification Actions
+* [[Sensors]]
+* [Notification Actions](Notification-Triggers#actions)
 * Schedules
 
 ### ISubObject
@@ -64,17 +64,17 @@ Examples of types that implement `IPrtgObject` include
 `ISubObject` types are second class citizens. These types cannot exist on their own, but rather must exist as a "child" (or *sub-object*) of a uniquely identifiable `IPrtgObject`. The identifier of an `ISubObject` will generally only uniquely identify it within the `ISubObjects` *of that type* under the parent object.
 
 Examples of types that implement `ISubObject` include
-* Channels
-* Notification Triggers
+* [[Channels]]
+* [[Notification Triggers]]
 
 ### IEventObject
 
 `IEventObject` types represent events that have occurred to an `IPrtgObject` *but do not have a unique identifier of their own*. Given two `IEventObject` objects of the same type, describing the same event that happened at the same time, there is no way to tell whether the event did in fact occur twice without counting the occurrences within the source data that was returned from PRTG.
 
 Examples of types that implement `IEventObject` include
-* Logs
-* Modification Events
-* Sensor History
+* [Logs](Historical-Information#logs)
+* [Modification Events](Historical-Information#modification-history)
+* [Sensor History](Historical-Information#sensor-history)
 
 ## Type Hierarchy
 
