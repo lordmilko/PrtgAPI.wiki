@@ -171,5 +171,6 @@ UndefinedSensors        : 2
 * [[Devices]]
 * [[Groups]]
 * [[Probes]]
+* [[Object Model]]
 * [[Filters]]
 * [[Object Creation]]
