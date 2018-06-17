@@ -4,11 +4,11 @@
 
 ***Note: This article describes features that are currently in development, and may not fully apply to the currently released version***
 
-In PrtgAPI, objects returned from PRTG Servers including logs, sensors, channels and notification triggers are modeled within a type hierarchy, based on what the object is and how the object identifies itself.
+In PrtgAPI, objects returned from PRTG Servers including logs, sensors, channels and notification triggers are modeled within a type hierarchy, based on what the object is and how it exists in relation to other objects.
 
 There are two types of objects that can be returned by a PrtgAPI request:
 * *Nodes* of the PRTG Network Monitor tree hierarchy
-* *Models* used to encapsulate miscellaneous points of data
+* *Models* used to encapsulate miscellaneous collections of data
 
 *Nodes* represent "true objects" that exist within PRTG, including logs, sensors, channels and notification triggers, whereas *Models* represent more miscellaneous items, such as sensor totals, supported notification trigger types and system status reports.
 
