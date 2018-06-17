@@ -44,6 +44,12 @@ class Sensor : IPrtgObject
 
 In order to retrieve the identifier of an unspecified `IObject` instance, PrtgAPI defines a `GetId` extension method on `IObject` that can be used to lookup the identifier of any `IObject` instance supported by PrtgAPI.
 
+```c#
+IObject obj = client.GetSensor(1001);
+
+var id = obj.GetId();
+```
+
 PrtgAPI defines three *categories* of object that implement the `IObject` interface
 
 * `IPrtgObject`
