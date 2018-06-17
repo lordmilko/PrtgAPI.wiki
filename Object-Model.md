@@ -83,6 +83,12 @@ PRTG's most common objects (sensors, devices, groups, probes, etc) are modeled i
 Due to the way that properties are split between types, the most perfect way to define all properties would be via multiple inheritance. As C# does not support multiple inheritance however, PrtgAPI does the best it can to define as many properties in a single base class as possible. To avoid any confusion, PrtgAPI names these base classes according to the types that will inherit from them
 
 ```c#
+class PrtgObject : IPrtgObject
+{
+}
+
+...
+
 class DeviceOrGroupOrProbe : SensorOrDeviceOrGroupOrProbe
 {
 }
