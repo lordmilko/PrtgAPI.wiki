@@ -65,7 +65,7 @@ Examples of types that implement `IPrtgObject` include
 
 Examples of types that implement `ISubObject` include
 * [[Channels]]
-* [[Notification Triggers]]
+* [Notification Triggers](Notification-Triggers#get)
 
 ### IEventObject
 
