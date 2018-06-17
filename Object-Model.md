@@ -58,7 +58,7 @@ PrtgAPI defines three *categories* of object that implement the `IObject` interf
 
 ### IPrtgObject
 
-Objects of type `IPrtgObject` are the first class citizens of PRTG. These objects have a *universally unique identifier* within your PRTG system. With each new object that is created, the object ID counter continues to grow.
+Objects of type `IPrtgObject` are the first class citizens of PRTG. These objects have a *universally unique identifier* within your PRTG system. With each new object that is created, the object ID counter is permanently increased.
 
 Examples of types that implement `IPrtgObject` include
 * [[Sensors]]
