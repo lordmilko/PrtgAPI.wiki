@@ -1,3 +1,7 @@
+### Contents
+* [Core Interfaces](#core-interfaces)
+* [Type Hierarchy](#type-hierarchy)
+
 ***Note: This article describes features that are currently in development, and may not fully apply to the currently released version***
 
 In PrtgAPI, objects returned from PRTG Servers including logs, sensors, channels and notification triggers are modeled within a type hierarchy, based on what the object is and how the object identifies itself.
@@ -71,3 +75,27 @@ Examples of types that implement `IEventObject` include
 * Logs
 * Modification Events
 * Sensor History
+
+## Type Hierarchy
+
+PRTG's most common objects (sensors, devices, groups, probes, etc) are modeled in a type hierarchy used to limit the number of times properties that are shared across multiple types need to be defined (for example, both groups and probes will have a `TotalDevices` property).
+
+Due to the way that properties are split between types, the most perfect way to define all properties would be via multiple inheritance. As C# does not support multiple inheritance however, PrtgAPI does the best it can to define as many properties in a single base class as possible. To avoid any confusion, PrtgAPI names these base classes according to the types that will inherit from them
+
+```c#
+class DeviceOrGroupOrProbe : SensorOrDeviceOrGroupOrProbe
+{
+}
+
+class GroupOrProbe : DeviceOrGroupOrProbe
+{
+}
+
+class Group : GroupOrProbe
+{
+}
+```
+
+Fortunately, this type system has also proven quite appropriate when used to restrict the types of objects that can be passed to methods (only want to restrict your method to objects that can *contain* methods? `DeviceOrGroupOrProbe` is exactly what you need)
+
+All common objects derive from the `PrtgObject` type, which implements the `IPrtgObject` interface
