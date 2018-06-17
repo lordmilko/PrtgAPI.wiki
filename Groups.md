@@ -166,5 +166,6 @@ Get-Group -Id 1001 | Get-Sensor -Recurse:$false
 * [[Sensors]]
 * [[Devices]]
 * [[Probes]]
+* [[Object Model]]
 * [[Filters]]
 * [[Object Creation]]
