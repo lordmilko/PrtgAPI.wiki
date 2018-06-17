@@ -75,4 +75,5 @@ Get-Sensor | foreach { $_ | Get-Channel | Add-Member SensorName $_.Name -PassThr
 ## See Also
 
 * [[Sensors]]
+* [[Object Model]]
 * [[Property Manipulation]]
