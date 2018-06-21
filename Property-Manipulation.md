@@ -109,7 +109,7 @@ For properties not yet supported by PrtgAPI's type system, it is still possible 
 
 ```c#
 //Retrieve all properties present on the settings page of the probe with ID 3002
-var properties = client.GetObjectPropertiesRaw(3002, ObjectType.Probe);
+var properties = client.GetObjectPropertiesRaw(3002);
 
 Console.WriteLine($"Hello, my name is {properties["name"]}");
 ```
