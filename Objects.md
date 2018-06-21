@@ -38,6 +38,15 @@ If an object with the specified ID does not exist, an `InvalidOperationException
 
 When retrieving single objects, a `resolve` parameter can optionally specified. When `true`, `GetObject` will automatically resolve the returned object to its most derived type (`Sensor`, `Device`, `Schedule`, etc) if possible.
 
+```c#
+var sensor = client.GetObject(1001, true);
+
+if (sensor is Sensor)
+    Console.WriteLine($"It's the {sensor.Name} sensor!");
+else
+    Console.WriteLine($"Turns out it was a {sensor.Type}, not a sensor :(");
+```
+
 ## PowerShell
 
 Uniquely identifiable objects present on a PRTG Server can be retrieved via the `Get-Object` cmdlet
