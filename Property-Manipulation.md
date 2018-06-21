@@ -114,7 +114,7 @@ var properties = client.GetObjectPropertiesRaw(3002);
 Console.WriteLine($"Hello, my name is {properties["name"]}");
 ```
 
-`GetObjectProperties` returns a dictionary containing all properties present on an object. Object properties can be referred to by their raw property names (with trailing underscores removed). `GetObjectProperties` can also be used for identifying raw property names to potentially use with `SetObjectPropertyRaw` (see below). Typically, all raw property names (with the exception of inheritance related properties) returned by `GetObjectProperties` will require a trailing underscore in order to directly manipulate them.
+`GetObjectPropertiesRaw` returns a dictionary containing all properties present on an object. Object properties can be referred to by their raw property names (with trailing underscores removed). `GetObjectPropertiesRaw` can also be used for identifying raw property names to potentially use with `SetObjectPropertyRaw` (see below). Typically, all raw property names (with the exception of inheritance related properties) returned by `GetObjectPropertiesRaw` will require a trailing underscore in order to directly manipulate them.
 
 Raw properties can also be retrieved via the `GetObjectPropertyRaw` method. Properties returned by `GetObjectPropertyRaw` will always be returned as strings, leaving it up to the programmer to parse them.
 
@@ -124,6 +124,16 @@ var name = client.GetObjectPropertyRaw(1001, "name_");
 Properties can be modified using their raw names via the `SetObjectPropertyRaw` method.
 ```c#
 client.SetObjectPropertyRaw(1001, "name_", "New Name!");
+```
+
+Multiple properties can be modified by specifying an array of `CustomParameter` objects
+
+```c#
+client.SetObjectPropertyRaw(
+    1001,
+    new CustomParameter("name_", "New Name!"),
+    new CustomParameter("interval_", "60|60 seconds")
+);
 ```
 
 If you prefer to extract raw property names straight from PRTG, this can typically be done by inspecting the "name" attribute of the properties `<input>` tag on the Settings page of PRTG.
