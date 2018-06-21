@@ -16,7 +16,7 @@ Uniquely identifiable objects present on a PRTG Server can be retrieved via the 
 var objects = client.GetObjects();
 ```
 
-Objects returned from the `GetObjects` method are always of type `PrtgObject`. The type of a given `PrtgObject` can be identified via the `Type` property.
+Objects returned from the `GetObjects` method are always of type `PrtgObject`. The PRTG object type of a given `PrtgObject` can be identified via the `Type` property.
 
 ```c#
 var sensors = client.GetObjects().Where(o => o.Type == ObjectType.Sensor);
