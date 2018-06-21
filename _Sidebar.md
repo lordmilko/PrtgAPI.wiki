@@ -20,6 +20,7 @@ User Guide
 * [[Probes]]
 * [[Channels]]
 * [[Notification Triggers]]
+* [[Objects]]
 * [[Filters]]
 * [[Progress]]
 * [[State Manipulation]]
