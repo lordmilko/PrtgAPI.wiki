@@ -114,3 +114,7 @@ class Group : GroupOrProbe
 Fortunately, this type system has also proven quite effective when used to restrict the types of objects that can be passed to methods (only want to restrict your method to objects that can *contain* other objects? `DeviceOrGroupOrProbe` is exactly what you need)
 
 All common objects derive from the `PrtgObject` type, which implements the `IPrtgObject` interface
+
+## See Also
+
+* [[Objects]]
