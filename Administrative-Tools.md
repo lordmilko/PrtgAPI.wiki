@@ -1,4 +1,4 @@
-PrtgAPI supports executing a number of administrative operations pertaining to the PRTG Core Server and its associated probes. The following methods and cmdlet correspond with the items found under *Setup -> System Administration -> Administrative Tools* in the PRTG UI.
+PrtgAPI supports executing a number of administrative operations pertaining to the PRTG Core Server and its associated probes. The following methods and cmdlets correspond with the items found under *Setup -> System Administration -> Administrative Tools* in the PRTG UI.
 
 ### Contents
 * [C#](#c)
