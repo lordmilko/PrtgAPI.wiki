@@ -1,5 +1,8 @@
 ### Contents
 * [Core Interfaces](#core-interfaces)
+    * [IPrtgObject](#iprtgobject)
+    * [ISubObject](#isubobject)
+    * [IEventObject](#ieventobject)
 * [Type Hierarchy](#type-hierarchy)
 
 ***Note: This article describes features that are currently in development, and may not fully apply to the currently released version***
