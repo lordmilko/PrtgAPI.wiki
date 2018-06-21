@@ -22,7 +22,7 @@ Objects returned from the `GetObjects` method are always of type `PrtgObject`. T
 var sensors = client.GetObjects().Where(o => o.Type == ObjectType.Sensor);
 ```
 
-Object types known to `PrtgAPI` are modeled by the `ObjectType` enum. If an object is returned of an object type not currently known to PrtgAPI, it is possible to treat the `Type` object as containing string instead.
+The `Type` property acts as a hybrid string/enum. Object types known to `PrtgAPI` are modeled by the `ObjectType` enum. If an object is returned of an object type not currently known to PrtgAPI, it is possible to treat the `Type` object as being a string.
 
 ```c#
 objs = client.GetObjects().Where(o => o.Type == "customobj");
