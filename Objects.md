@@ -4,7 +4,7 @@
 
 ***Note: This article describes a feature that is currently in development***
 
-PrtgAPI is capable of manipulating *any [object](Object-Model#iprtgobject)* defined by PRTG. This extends far beyond typical objects such as [[Sensors]], [[Devices]] and [[Groups]], covering nodes such as *web server options*, *libraries* and *system nodes*.
+PrtgAPI is capable of manipulating *any [object](Object-Model#iprtgobject)* stored by PRTG. This extends far beyond typical objects such as [[Sensors]], [[Devices]] and [[Groups]], covering nodes such as *web server options*, *libraries* and *system nodes*.
 
 Using PrtgAPI's interfaces for [retrieving and modifying raw properties](Property-Manipulation), it is possible to write applications capable of remotely toggling insane options like whether the PRTG web server should use SSL then forcing a restart of your PRTG Core Service!
 
