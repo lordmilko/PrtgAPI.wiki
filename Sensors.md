@@ -33,7 +33,7 @@ var sensors = client.GetSensors(Property.Name, "Ping");
 var sensors = client.GetSensors(Property.Device, FilterOperator.Contains, "dc");
 ```
 
-When retrieving a particular sensor you insist should exist, it is possible to use the singular `GetSensor` method, returning a singular `Sensor` rather than a `List<Sensor>` as with `GetSensors`.
+When retrieving a particular sensor you insist should exist, it is possible to use the singular `GetSensor` method, returning a singular `Sensor` rather than a `List<Sensor>` as with `GetSensors`. (***From PrtgAPI 0.9.0***)
 
 ```c#
 var sensor = client.GetSensor(1234);
