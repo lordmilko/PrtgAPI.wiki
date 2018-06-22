@@ -131,7 +131,7 @@ Get-Probe micro* | Get-Sensor
 Get-Group | Select -First 1 | Get-Sensor -Status Warning
 ```
 
-All properties found on `Sensor` objects (excluding `InheritInterval` and `NotificationTypes`, which do not work server side) can be specified as *dynamic parameters* to `Get-Sensor`
+All properties found on `Sensor` objects (excluding `InheritInterval` and `NotificationTypes`, which do not work server side) can be specified as *dynamic parameters* to `Get-Sensor` (***From PrtgAPI 0.9.0***)
 
 ```powershell
 # Get all Ping or Exchange sensors that are the first
