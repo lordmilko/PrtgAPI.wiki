@@ -33,6 +33,21 @@ var sensors = client.GetSensors(Property.Name, "Ping");
 var sensors = client.GetSensors(Property.Device, FilterOperator.Contains, "dc");
 ```
 
+When retrieving a particular sensor you insist should exist, it is possible to use the singular `GetSensor` method, returning a singular `Sensor` rather than a `List<Sensor>` as with `GetSensors`.
+
+```c#
+var sensor = client.GetSensor(1234);
+```
+
+If a sensor with the specified object ID cannot be found (or somehow *multiple* objects were found) `GetSensor` will throw an `InvalidOperationException`. If you are not sure whether a sensor exists, you should use `GetSensors` instead and check for the presence of any results
+
+```c#
+var sensor = client.GetSensors(Property.Id, 1234).FirstOrDefault();
+
+if (sensor != null)
+    Console.WriteLine($"Found sensor {sensor}!");
+```
+
 ### Advanced Filtering
 
 Filters are implemented internally via the `SearchFilter` class. One or more `SearchFilter` objects can be specified to filter on multiple properties
