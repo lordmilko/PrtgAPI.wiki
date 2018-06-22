@@ -33,6 +33,14 @@ var sensors = client.GetSensors(Property.Name, "Ping");
 var sensors = client.GetSensors(Property.Device, FilterOperator.Contains, "dc");
 ```
 
+Queries can also be specified via LINQ style query expressions, allowing high performance queries to be executed via dynamically generated request parameters. (***From PrtgAPI 0.9.0***)
+
+```c#
+var names = client.QuerySensors(s => s.LastUp > DateTime.Now.AddHours(-1)).Select(s => s.Name).Take(20);
+```
+
+For more information on using LINQ style queries, see [Queries](Requests#query).
+
 When retrieving a particular sensor you insist should exist, it is possible to use the singular `GetSensor` method, returning a singular `Sensor` rather than a `List<Sensor>` as with `GetSensors`. (***From PrtgAPI 0.9.0***)
 
 ```c#
