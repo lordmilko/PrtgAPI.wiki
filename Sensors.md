@@ -131,6 +131,14 @@ Get-Probe micro* | Get-Sensor
 Get-Group | Select -First 1 | Get-Sensor -Status Warning
 ```
 
+All properties found on `Sensor` objects (excluding `InheritInterval` and `NotificationTypes`, which do not work server side) can be specified as *dynamic parameters* to `Get-Sensor`
+
+```c#
+# Get all Ping or Exchange servers that are the first
+# or second sensor under a device
+Get-Sensor -Position 1,2 -Type ping,exch*
+```
+
 ### Advanced Filtering
 
 To filter by custom fields the `New-SearchFilter` cmdlet can be used (alias: `flt`).
