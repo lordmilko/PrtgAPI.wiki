@@ -133,7 +133,7 @@ If you are interested to learn more about how queries work, see [[Query]]
 
 ### Strict
 
-By default, PrtgAPI tries to *give you what you want*. It is extremely permissible with what it will accept in an expression; barring manual `Expression` tree construction, PrtgAPI will accept `IQueryable` expression considered legal by the compiler. However, in order to achieve this freedom PrtgAPI will freely disregard parts of your expression if it determines they cannot be executed server side, instead opting to filter a broader set of results client side.
+By default, PrtgAPI tries to *give you what you want*. It is extremely permissible with what it will accept in an expression; barring manual `Expression` tree construction, PrtgAPI will accept any `IQueryable` expression considered legal by the compiler. However, in order to achieve this freedom PrtgAPI will freely disregard parts of your expression if it determines they cannot be executed server side, instead opting to filter a broader set of results client side.
 
 While this may offer a greater degree of flexibility when programming, this can come at the cost of performance (requesting potentially *many* more records than will actually be required) when an expression is not well formed. If you are writing an extremely performance sensitive application and wish to be protected from yourself, this can be achieved by instructing PrtgAPI to use *strict evaluation mode*
 
