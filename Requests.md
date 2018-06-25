@@ -170,4 +170,4 @@ The following table outlines expressions that cannot be executed server side. In
 | Unsupported expression type    | `.Where(s => s.Tags.Length == 3)`                                   |
 | Unsupported cast               | `.Where(s => ((CustomType)s.Id) == 3000)`                           |
 | Unsupported method             | `.Where(s => CheckId(s.Id))`                                        |
-| Invalid `ToString` target      | `.Where(s => s.LastUp.ToString().Contains("2018"))`                 |
+| Unsupported type `ToString`    | `.Where(s => s.LastUp.ToString().Contains("2018"))`                 |
