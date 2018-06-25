@@ -157,7 +157,7 @@ client.QuerySensors(true)
     .ToList();
 ```
 
-The following table outlines expressions that canot be executed server side. In general, when constructing an expression, you can easily identify whether it will be valid by simply asking yourself: *do you really think PRTG can evaluate that?*
+The following table outlines expressions that cannot be executed server side. In general, when constructing an expression, you can easily identify whether it will be valid by simply asking yourself: *do you really think PRTG can evaluate that?*
 
 | Expression                     | Example                                                             |
 | ------------------------------ | ------------------------------------------------------------------- |
