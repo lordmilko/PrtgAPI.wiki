@@ -159,7 +159,7 @@ Like `Pause-Object`, `Acknowledge-Sensor` allows you to specify the duration to 
 Get-Sensor -Id 3134 | Acknowledge-Sensor -Until (Get-Date).AddDays(1)
 ```
 ```powershell
-# Acknowledge all Down sensors under devices named *exch* forever
+# Acknowledge all Down sensors whose device name contains "exch" forever
 Get-Device *exch* | Get-Sensor -Status Down | Acknowledge-Sensor -Forever -Message "Who needs email anyway?"
 ```
 
