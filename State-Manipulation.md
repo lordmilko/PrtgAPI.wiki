@@ -60,7 +60,7 @@ Like `PauseObject`, the duration and message are optional. If the duration is no
 
 Regardless of how long a sensor is acknowledged for, PRTG will continue attempting to monitor it. If the sensor returns to an `Up` status, in the event the sensor goes `Down` again the sensor will need to be re-acknowledged.
 
-If you wish to removed an acknowledged state from a sensor, this can be done indirectly by pausing and then resuming the sensor. For more information, see the *Pause* and *Resume* sections above and below.
+If you wish to remove an acknowledged state from a sensor, this can be done indirectly by pausing and then resuming the sensor. For more information, see the *Pause* and *Resume* sections above and below.
 
 ### Simulate Error
 
