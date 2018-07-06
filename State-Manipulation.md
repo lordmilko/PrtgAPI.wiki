@@ -42,6 +42,12 @@ When pausing an object, the duration and pause message are optional. If a durati
 client.PauseObject(1001);
 ```
 
+Multiple objects can be paused in a single request by specifying an array of object IDs
+```c#
+//Pause all sensors
+client.PauseObject(client.GetSensors().Select(s => s.Id).ToArray());
+```
+
 ### Acknowledge
 
 Sensors can be acknowledged with the `AcknowledgeSensor` method.
@@ -56,7 +62,7 @@ foreach(var sensor in downSensors)
 }
 ```
 
-Like `PauseObject`, the duration and message are optional. If the duration is not specified or is null, the sensor will be acknowledged indefinitely.
+Like `PauseObject`, the duration and message are optional. If the duration is not specified or is null, the sensor will be acknowledged indefinitely. Multiple objects can be acknowledged in a single request by specifying an array of object IDs.
 
 Regardless of how long a sensor is acknowledged for, PRTG will continue attempting to monitor it. If the sensor returns to an `Up` status, in the event the sensor goes `Down` again the sensor will need to be re-acknowledged.
 
@@ -72,6 +78,8 @@ client.SimulateError(1001);
 ```
 
 When a sensor has been put into a simulated error state, it will remain in that state (even if it becomes paused) the sensor has been resumed (using the PRTG UI, or via the `ResumeObject` method). Even if the sensor is manually paused and resumed, the sensor will still need to receive an additional resume command to clear the simulated error status.
+
+Multiple objects can be put into a simulated error state in a single request by specifying an array of object IDs.
 
 ### Resume
 
@@ -89,6 +97,8 @@ foreach(var sensor in pausedSensors)
 }
 ```
 
+Multiple objects can be resumed in a single request by specifying an array of object IDs.
+
 ### Refresh
 
 Sensor objects will automatically periodically refresh themselves according to their defined `Interval`. If you wish to manually force a refresh of a sensor however (or on all child sensors of a parent object) this can be performed via the `RefreshObject` method
@@ -97,6 +107,8 @@ Sensor objects will automatically periodically refresh themselves according to t
 //Refresh the object with ID 3002
 client.RefreshObject(3002);
 ```
+
+Multiple objects can be refreshed in a single request by specifying an array of object IDs.
 
 ## PowerShell
 
