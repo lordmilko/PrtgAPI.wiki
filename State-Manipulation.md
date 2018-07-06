@@ -145,7 +145,7 @@ Sensors can be acknowledged via the `Acknowledge-Sensor` cmdlet
 
 ```powershell
 # Acknowledge all Down sensors for 10 minutes
-Get-Sensor -Status Down | Acknowledge-Sensor -Duration 10 "Nothing to see here"
+Get-Sensor -Status Down | Acknowledge-Sensor -Duration 10 -Message "Nothing to see here"
 ```
 
 Like `Pause-Object`, `Acknowledge-Sensor` allows you to specify the duration to acknowledge for in three different ways
