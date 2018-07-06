@@ -22,7 +22,7 @@ PrtgAPI is capable of performing a variety of state manipulation operations agai
 * Simulating an error status on sensors
 * Resuming monitoring on objects that have previously been paused, or have been put into a simulated error state
 
-When manipulating object's states, the state reported by PRTG may not update until the object has next refreshed. As such, if you wish to for the status to update immediately you can invoke the `RefreshObject` method (C#) or `Refresh-Object` cmdlet (PowerShell).
+When manipulating object states, the state reported by PRTG may not update until the object has next refreshed. As such, if you wish to for the status to update immediately you can invoke the `RefreshObject` method (C#) or `Refresh-Object` cmdlet (PowerShell).
 
 ## C&#35;
 
