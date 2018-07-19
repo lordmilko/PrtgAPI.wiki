@@ -65,7 +65,7 @@ For information on creating custom sensor parameter objects for creating sensor 
 
 A brand new device can be created under an existing group or probe via the `AddDevice` method.
 
-The easiest way to create a new device is to call `AddDevice` with a parent ID, name, host and optional auto-discovery mode.
+The easiest way to create a new device is to call `AddDevice` with a parent ID and name, optionally specifying the host and optional auto-discovery mode. If the host is not specified, the name of the device will be used as a hostname.
 
 ```c#
 var device = client.AddDevice(3001, "dc-1", "192.168.0.1", AutoDiscoveryMode.Automatic);
