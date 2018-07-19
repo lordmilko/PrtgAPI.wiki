@@ -89,7 +89,7 @@ By default PrtgAPI will resolve any new devices to their resultant `Device` obje
 
 ```c#
 //Add a new device without resolving it
-client.AddDevice(1001, "dc-1", "192.168.0.1", resolve: false);
+client.AddDevice(1001, "dc-1", resolve: false);
 ```
 
 ### Group Creation
