@@ -28,7 +28,7 @@ All notification triggers that are applied to an object (including any inherited
 var triggers = client.GetNotificationTriggers(1234);
 ```
 
-All notification trigger types (state, volume, threshold, etc) share a common `NotificationTrigger` type. `NotificationTrigger` objects can be further used as templates for creating new triggers and identifying a trigger to modify or remove. For more information, see Add, Modify and Remove sections below.
+All notification trigger types (state, volume, threshold, etc) share a common `NotificationTrigger` type. `NotificationTrigger` objects can be further used as templates for creating new triggers and identifying a trigger to modify or remove. For more information, see the [Add](#add), [Modify](#modify) and [Remove](#remove) sections below.
 
 ### Add
 
@@ -66,17 +66,17 @@ Or can be based on an existing trigger
 var trigger = client.GetNotificationTriggers(1001).First(t => t.TriggerType == TriggerType.Threshold);
 
 //Get the "Ticket Notification" NotificationAction
-var action = client.GetNotificationActions().First(a => a.Name == "Ticket Notification");
+var action = client.GetNotificationActions(Property.Name, "Ticket Notification").First();
 
 //Create a new set of threshold trigger parameters for applying a threshold trigger on the
 //object with ID 2002 using the settings of an existing notification trigger
-var params = new ThresholdTriggerParameters(2002, trigger)
+var parameters = new ThresholdTriggerParameters(2002, trigger)
 {
     OnNotificationAction = action
 };
 
 //Add the trigger to the target object
-var newTrigger = client.AddNotificationTrigger(params);
+var newTrigger = client.AddNotificationTrigger(parameters);
 ```
 
 Not all objects support all notification trigger types. When a new notification trigger is added, PrtgAPI will automatically perform a lookup against the target object to determine the notification trigger types that are supported. If the specified trigger type is not applicable, an `InvalidTriggerTypeException` will be thrown listing the types that are supported. Special rules apply when creating notification triggers that contain `Channel` properties. For more information, see [Trigger Channels](#trigger-channels) below.
@@ -85,7 +85,7 @@ By default PrtgAPI will resolve any new triggers to their resultant `Notificatio
 
 ```c#
 //Add a new trigger without resolving it
-client.AddNotificationTrigger(params, false);
+client.AddNotificationTrigger(parameters, false);
 ```
 
 ### Modify
@@ -96,24 +96,24 @@ Notification triggers can be modified by passing a `TriggerParameters` object to
 //Set the latency of a state notification trigger on the object with ID 1001 to 40 seconds
 var trigger = client.GetNotificationTriggers(1001).First(t => t.Type == TriggerType.State);
 
-var params = new StateTriggerParameters(trigger)
+var parameters = new StateTriggerParameters(trigger)
 {
     Latency = 40
 };
 
-client.SetNotificationTrigger(params);
+client.SetNotificationTrigger(parameters);
 ```
 
 Any trigger parameter property that has been assigned a value can be assigned `null` to remove that property and prevent it from being modified when the modification request is executed. `NotificationAction` properties (including `OnNotificationAction`, `OffNotificationAction` and `EscalationNotificationAction` can be explicitly assigned `null` to set their actions to the "None" notification action.
 
 ```c#
 //Remove the "on trigger activated" notification action applied to a trigger
-var params = new SpeedTriggerParameters(trigger)
+var parameters = new SpeedTriggerParameters(trigger)
 {
     OnNotificationAction = null
 };
 
-client.SetNotificationTrigger(params);
+client.SetNotificationTrigger(parameters);
 ```
 
 As notification action properties treat explicit assignment of `null` differently to other properties, once a notification action has been assigned `null` it is not possible to remove a value from this property without creating a new `TriggerParameters` object.
@@ -122,7 +122,7 @@ For safety, PrtgAPI will prevent you from modifying a trigger that has been inhe
 
 ```c#
 //Modify an inherited notification trigger
-var params = new StateTriggerParameters(trigger.ParentId, trigger.SubId);
+var parameters = new StateTriggerParameters(trigger.ParentId, trigger.SubId);
 ```
 
 ### Remove
