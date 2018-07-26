@@ -80,7 +80,7 @@ Sensor Targets for use in creating new sensors can be identified in PowerShell v
 
 * The slow way
 * The fast way
-* The best way!
+* The awesome way!
 
 ```powershell
 # List all EXE/Script files that can be used for creating EXE/Script Advanced sensors
