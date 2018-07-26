@@ -15,7 +15,7 @@ Note: PrtgAPI does not support retrieving sensor targets for sensor types that r
 
 ## C#
 
-PrtgAPI provides native support for a number of different sensor types. For types not currently supported by PrtgAPI, a general purpose *GetSensorTargets* method can be used to retrieve a *generic* set of sensor parameters that can still be used for creating new sensors.
+PrtgAPI provides native support for retrieving the targets of a number of different sensor types. For types not currently supported by PrtgAPI, a general purpose *GetSensorTargets* method can be used to retrieve a *generic* set of sensor parameters that can still be used for creating new sensors.
 
 | Method              | Sensor Type | Description                                     |
 | ------------------- | ----------- | ----------------------------------------------- |
