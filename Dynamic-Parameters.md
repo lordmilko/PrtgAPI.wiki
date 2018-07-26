@@ -99,7 +99,7 @@ Sensor sensor = client.AddSensor(2002, parameters)[0];
 
 ### Targets
 
-When constructing a sensor type's `DynamicSensorParameters`, any [sensor targets](Object-Creation#sensor-targets) that were identified will be cached in a dictionary on the parameters object.
+When constructing a sensor type's `DynamicSensorParameters`, any [sensor targets](Sensor-Targets) that were identified will be cached in a dictionary on the parameters object.
 
 ```c#
 //Create a new set of parameters for adding one or more VMware Datastore sensors
@@ -250,7 +250,7 @@ $val = $params["blah"] # InvalidOperationException
 
 ### Targets
 
-[Sensor Targets](Sensor-Target) identified for the specified sensor type are stored in a dictionary accessible via the `Targets` parameter. Each dictionary key corresponds with the field its values belong to.
+[Sensor Targets](Sensor-Targets) identified for the specified sensor type are stored in a dictionary accessible via the `Targets` parameter. Each dictionary key corresponds with the field its values belong to.
 
 ```powershell
 # Add specific VMware Datastores to the set of sensor parameters
