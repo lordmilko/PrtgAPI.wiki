@@ -62,6 +62,14 @@ Parameters that are specific to a particular sensor type can be accessed via an 
 var parameters = client.GetDynamicSensorParameters(2002, "exchangepsdatabase");
 parameters["remount"] = 1;
 ```
+
+To identify the name of the parameter that corresponds with the setting seen in the Add Sensor page of the PRTG UI, you can press Ctrl+Shift+C to activate the *selector* of the Chrome Developer Tools, then select the input field on the page to inspect the underlying `name` property.
+
+```html
+<!-- SQL Server Version textbox of a WMI SQL Server 2016 sensor -->
+<input class="text valid" type="text" name="sqlversion_" id="sqlversion_" autocomplete="off" value="2016">
+```
+
 Parameters are accessed from `DynamicSensorParameters` case insensitively. In addition, trailing underscores that may be present on the parameter's internal name do not need to be included when accessing the parameter.
 
 `DynamicSensorParameters` can also be used in conjunction with `dynamic`
