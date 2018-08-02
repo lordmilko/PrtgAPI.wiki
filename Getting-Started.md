@@ -2,6 +2,8 @@
 * [C#](#c)
 * [PowerShell](#powershell)
 
+Before you can use PrtgAPI, you must first install it. Please see [[Installation]] for instructions on how to do this and verify your installation is working.
+
 ## C&#35;
 
 All interactions performed by PrtgAPI are accessed via the `PrtgClient` class. To create a `PrtgClient`, specify the server, username and password you wish to connect to PRTG with. All classes in PrtgAPI can be found under the `PrtgAPI` namespace.
