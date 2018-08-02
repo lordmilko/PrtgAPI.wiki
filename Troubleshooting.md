@@ -5,6 +5,16 @@
 
 ## Common Errors
 
+### Command was found in the module 'PrtgAPI', but the module could not be loaded
+
+Your execution policy is likely set to `Restricted`, which prevents the execution of all scripts, including those downloaded from the PSGallery. To execute scripts on your local machine you must relax your execution policy to either `RemoteSigned` or `Unrestricted`
+
+```powershell
+Set-ExecutionPolicy RemoteSigned
+```
+
+The exact reason the PrtgAPI module cannot be loaded can be confirmed by running the command `Import-Module PrtgAPI`
+
 ### Server rejected connection on port 443
 
 Your server does not support HTTPS. Manually specify `http://` instead
