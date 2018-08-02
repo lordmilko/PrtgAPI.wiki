@@ -12,6 +12,12 @@ When installing into PowerShell, if you have both the nuget.org and PowerShell G
 Install-Package PrtgAPI -Source PSGallery
 ```
 
+You can confirm PrtgAPI has installed properly by invoking the command `Import-Module PrtgAPI`. If you get an error about your execution policy, you may need to relax your execution policy to either `RemoteSigned` or `Unrestricted`
+
+```powershell
+Set-ExecutionPolicy RemoteSigned
+```
+
 To update to the latest release, use the `Update-Module` cmdlet (`Update-Package` in Visual Studio)
 
 ```powershell
