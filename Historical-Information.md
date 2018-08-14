@@ -277,7 +277,7 @@ All channels displayed in `Get-SensorHistory` results contain their units displa
 Get-Sensor -Tags wmicpu* -count 1 | Get-SensorHistory -EndDate (Get-Date).AddHours(-3) | where Total -gt 30
 ```
 
-Results returned by `Get-SensorHistory` can optionally be limited to a specified `-Count`. Note that when using `-Count`, records will be limited based on the number of results returned within the specified time period. As such, if a count is specified higher than the number of records returned, all records will be displayed
+Results returned by `Get-SensorHistory` can optionally be limited to a specified `-Count`. Note that when using `-Count`, records will be limited based on the number of results returned within the specified time period. As such, if you ask for 120 records in a 1 hour period for a sensor with a 60 second interval, you will only get 60 records.
 
 ```powershell
 # Retrieve the last 3 results of the sensor with ID 2004
