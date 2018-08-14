@@ -284,7 +284,7 @@ Results returned by `Get-SensorHistory` can optionally be limited to a specified
 Get-Sensor -Id 2004 | Get-SensorHistory -Count 3
 ```
 
-Note: while `GetSensorHistory` treats the `startDate` as closest to now and the `endDate` as the furthest from now, the PRTG API actually inverts this, with the "start date" of logs as the point in time *furthest* away from now, and the "end date" as the point in time *closest* to now. PrtgAPI flips the meaning of these values for consistency with other methods within PrtgAPI (such as `GetLogs`). Keep this in mind in the event you specify `-Verbose` to `Get-SensorHistory`, as your start and end date values will actually be the other way around.
+Note: while `Get-SensorHistory` treats the `-StartDate` as closest to now and the `-EndDate` as the furthest from now, the PRTG API actually inverts this, with the "start date" of logs as the point in time *furthest* away from now, and the "end date" as the point in time *closest* to now. PrtgAPI flips the meaning of these values for consistency with other cmdlets within PrtgAPI (such as `Get-ObjectLog`). Keep this in mind in the event you specify `-Verbose` to `Get-SensorHistory`, as your start and end date values will actually be the other way around.
 
 ### Modification History
 
