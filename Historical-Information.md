@@ -268,7 +268,7 @@ Get-Sensor -Id 1001 | Get-SensorHistory -End "3am"
 
 Records returned by `GetSensorHistory` are ordered newest to oldest. As such, `-StartDate` represents the *closest time to now*, while *-EndDate* represents *the furthest point to retrieve to*. If only an `-EndDate` is specified, logs will be retrieved between now and then.
 
-PrtgAPI dynamically generates a table and list view for sensor requested, for ease of display. Attempting to retrieve multiple historic records of different sensor types at once is not recommended, as PrtgAPI will be unable to display these records in a table together.
+PrtgAPI dynamically generates a table and list view for each sensor requested, for ease of display. Attempting to retrieve multiple historic records of different sensor types at once is not recommended, as PrtgAPI will be unable to display these records in a table together.
 
 All channels displayed in `Get-SensorHistory` results contain their units displayed in brackets next to their column names. This is for display purposes only, and as such should be omitted if you wish to filter the results based on a channel
 
