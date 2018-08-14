@@ -15,7 +15,7 @@
 
 PRTG supports the creation of a wide variety of objects. While PrtgAPI natively supports many of these object types, for others (such as sensors) it is impractical to include native support for every single variant available within PRTG from now until forever.
 
-In order to support as many parameter types as possible, PrtgAPI supports the creation of *dynamic parameters*, wherein PrtgAPI will interrogate PRTG to determine the components that are required in the API request that is used to create the object.
+In order to support as many parameter types as possible, PrtgAPI supports the creation of *dynamic parameters*, wherein PrtgAPI will interrogate PRTG to determine the components that are required by the API request that is used to create the object.
 
 Note: PrtgAPI does not support retrieving dynamic parameters for sensor types that require additional information be provided before querying the target device (such as Oracle Tablespace). In order to create sensors for these types, a set of [[Custom Parameters]] must be manually constructed instead.
 
