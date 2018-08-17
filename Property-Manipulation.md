@@ -268,6 +268,12 @@ Property values can be modified via their raw names by passing the `-RawProperty
 Get-Sensor ping | Set-ObjectProperty -RawProperty name_ -RawValue "Ping"
 ```
 
+By default, `Set-ObjectProperty` will warn you when attempting to modify raw properties to ensure you understand that this is a risky operation. This prompt can be bypassed by specifying the `-Force` parameter
+
+```powershell
+Get-Sensor ping | Set-ObjectProperty -RawProperty name_ -RawValue "Ping" -Force
+```
+
 Multiple raw properties can be modified at once by specifying a hashtable
 
 ```powershell
