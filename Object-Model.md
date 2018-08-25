@@ -5,9 +5,7 @@
     * [IEventObject](#ieventobject)
 * [Type Hierarchy](#type-hierarchy)
 
-***Note: This article describes features that are currently in development, and may not fully apply to the currently released version***
-
-In PrtgAPI, objects returned from PRTG Servers including logs, sensors, channels and notification triggers are modeled within a type hierarchy, based on what the object is and how it exists in relation to other objects.
+In PrtgAPI, objects returned from PRTG servers including logs, sensors, channels and notification triggers are modeled within a type hierarchy, based on *what the object represents* and *how it relates to other objects*.
 
 There are two types of objects that can be returned by a PrtgAPI request:
 * *Nodes* of the PRTG Network Monitor tree hierarchy
@@ -66,11 +64,11 @@ Objects of type `IPrtgObject` are the first class citizens of PRTG. These object
 Examples of types that implement `IPrtgObject` include
 * [[Sensors]]
 * [Notification Actions](Notification-Triggers#actions)
-* Schedules
+* [[Schedules]]
 
 ### ISubObject
 
-`ISubObject` types are second class citizens. These types cannot exist on their own, but rather must exist as a "child" (or *sub-object*) of a uniquely identifiable `IPrtgObject`. The identifier of an `ISubObject` will generally only uniquely identify it within the `ISubObjects` *of that type* under the parent object.
+`ISubObject` types are second class citizens. These types cannot exist on their own, but rather must exist as a "child" (or *sub-object*) of a uniquely identifiable `IPrtgObject`. The identifier of an `ISubObject` will generally only uniquely identify it within the sub-objects *of that particular type* under the parent object.
 
 Examples of types that implement `ISubObject` include
 * [[Channels]]
