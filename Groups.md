@@ -159,6 +159,20 @@ Get-Probe micro* | Get-Group
 Get-Group | Select -First 1 | Get-Group *serv*
 ```
 
+For group properties that are not explicitly defined as parameters on `Get-Group`, these properties can still can be specified as *dynamic parameters*
+
+```powershell
+# Get all devices that are the first or second object under their parent
+Get-Group -Position 1,2
+```
+
+Cmdlet parameters that are typically used for accepting pipeline input (e.g. `-Probe`) can also be used for filtering by a single object name
+
+```powershell
+# Get all devices under all groups whose name includes "contoso"
+Get-Group -Probe *contoso*
+```
+
 ### Advanced Filtering
 
 To filter by custom fields the `New-SearchFilter` cmdlet can be used (alias: `flt`)
