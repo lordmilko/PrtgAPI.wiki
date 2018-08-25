@@ -23,6 +23,23 @@ Your server does not support HTTPS. Manually specify `http://` instead
 
 Your server's SSL certificate is invalid, or you are attempting to connect to an SSL-enabled server via an IP Address. If your server has not properly been configured to use HTTPS, you must configure it to use HTTP instead. This can be done in the PRTG UI under *Setup -> System Administration -> User Interface -> Web Server: TCP Port for Web Server*
 
+Alternatively, you can specify that PrtgAPI should ignore SSL errors when communicating with your PRTG server. This will affect all requests for the life of your process.
+
+```c#
+//C#
+var client = new PrtgClient("prtg.example.com", "username", "password", ignoreSSL: true);
+```
+```powershell
+# PowerShell
+
+# Specify to ignore SSL errors upon establishing a connection
+C:\> Connect-PrtgServer prtg.example.com -IgnoreSSL
+
+# Update an existing PRTG connection
+C:\> goprtg
+C:\> Set-PrtgClient -IgnoreSSL
+```
+
 ## C# Logging
 
 PrtgAPI is capable of emitting verbose logging information via the `LogVerbose` event handler of a `PrtgClient`
@@ -35,6 +52,13 @@ client.LogVerbose (sender, args) => {
 
 The most common type of logging used by PrtgAPI is emitting the HTTP URL that was constructed and how it is going to be executed (synchronously, asynchronously or via streaming). By copying and pasting this URL from the event handler directly into your web browser, it is possible to tweak and modify requests and see exactly what the output is. This can be quite useful when you're the lead developer on a C#/PowerShell module that basically revolves around executing web requests.
 
+The types of events logged by PrtgAPI can be controlled via the `LogLevel` property of the `PrtgClient`. By default, only `Request` and `Trace` messages are logged.
+
+```c#
+//Log only request/response messages
+client.LogLevel = LogLevel.Request | LogLevel.Response
+```
+
 ## PowerShell Logging
 
 PrtgAPI cmdlets are capable of emitting verbose logging information, including the HTTP URL they are executing, based on the value of the *Verbose Action Preference*, controlled via `$VerboseActionPreference` or by specifying `-Verbose` to the cmdlet you wish to analyze
@@ -43,3 +67,10 @@ PrtgAPI cmdlets are capable of emitting verbose logging information, including t
 C:\> Get-Device -Verbose | Get-Sensor | Pause-Object -Forever -Verbose
 
 VERBOSE: Get-Device: Synchronously executing request http://prtg.example.com/api/table.xml?content=devices...
+```
+
+By default, only `Request` and `Trace` messages are logged. This can be modified by specifying a `-LogLevel` to `Connect-PrtgServer` or calling `Set-PrtgClient` after a session has been established
+
+```powershell
+Set-PrtgClient -LogLevel All
+```
