@@ -189,6 +189,9 @@ Notification triggers can be applied to new objects using the `Add-NotificationT
 ```powershell
 # Create a set of trigger parameters for creating a state trigger on the Object with ID 1001
 $params = New-TriggerParameters 1001 State
+
+# Create a set of trigger parameters via a piped object
+$params = Get-Device -Id 1001 | New-TriggerParameters State
 ```
 ```powershell
 C:\> $params
