@@ -204,6 +204,6 @@ UndefinedSensors        : 2
 * [[Devices]]
 * [[Groups]]
 * [[Probes]]
-* [[Object Model]]
+* [[Objects]]
 * [[Filters]]
 * [[Object Creation]]
