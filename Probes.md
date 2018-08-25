@@ -152,6 +152,13 @@ Get-Probe -Tag manhattan,queens
 Get-Probe *contoso* | Get-Sensor
 ```
 
+For probe properties that are not explicitly defined as parameters on `Get-Probe`, these properties can still can be specified as *dynamic parameters*
+
+```powershell
+# Get all devices that are the first or second object under their parent
+Get-Probe -Position 1,2
+```
+
 ### Advanced Filtering
 
 To filter by custom fields the `New-SearchFilter` cmdlet can be used (alias: `flt`)
