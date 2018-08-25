@@ -42,6 +42,17 @@ foreach (var log in logs)
 
 `StreamLogs` returns an `IEnumerable<Log>`. As the enumeration is iterated, logs are retrieved as required 500 items at a time. This allows you to easily retrieve hundreds of thousands of items without killing your server.
 
+Queries can also be specified via LINQ style query expressions, allowing high performance queries to be executed via dynamically generated request parameters.
+
+```c#
+var names = client.QueryLogs(l => l.DateTime > DateTime.Now.AddDays(-2) && l.DateTime < DateTime.Now)
+                  .Select(s => s.Name)
+                  .Take(200)
+                  .Distinct();
+```
+
+For more information on using LINQ style queries, see [Queries](Requests#query).
+
 `GetLogs` supports several parameters for filtering the number of results returned, including
 * ID of the object to retrieve logs from
 * Start and end dates to retrieve logs between
@@ -279,7 +290,7 @@ All channels displayed in `Get-SensorHistory` results contain their units displa
 Get-Sensor -Tags wmicpu* -count 1 | Get-SensorHistory -EndDate (Get-Date).AddHours(-3) | where Total -gt 30
 ```
 
-Results returned by `Get-SensorHistory` can optionally be limited to a specified `-Count`. Note that when using `-Count`, records will be limited based on the number of results returned within the specified time period. As such, if you ask for 120 records in a 1 hour period for a sensor with a 60 second interval, you will only get 60 records.
+Results returned by `Get-SensorHistory` can optionally be limited to a specified `-Count`. If a `-Count` is specified and an `-EndDate` is not specified, PrtgAPI will dynamically calculate the required end date needed to satisfy the channel's `Interval` or the specified `-Average`.
 
 ```powershell
 # Retrieve the last 3 results of the sensor with ID 2004
