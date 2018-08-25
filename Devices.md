@@ -148,6 +148,20 @@ Get-Probe micro* | Get-Device
 Get-Group | Select -First 1 | Get-Device *dc*
 ```
 
+For device properties that are not explicitly defined as parameters on `Get-Device`, these properties can still can be specified as *dynamic parameters*
+
+```powershell
+# Get all devices that are the first or second object under their parent
+Get-Device -Position 1,2
+```
+
+Cmdlet parameters that are typically used for accepting pipeline input (e.g. `-Group`) can also be used for filtering by a single object name
+
+```powershell
+# Get all devices under all groups whose name includes "vmware"
+Get-Group -Group *vmware*
+```
+
 ### Advanced Filtering
 
 To filter by custom fields the `New-SearchFilter` cmdlet can be used (alias: `flt`).
