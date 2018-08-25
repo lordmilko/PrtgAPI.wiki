@@ -1,5 +1,6 @@
 ### Contents
 * [Overview](#overview)
+    * [Mode](#mode)
 * [C#](#c)
 * [PowerShell](#powershell)
 
@@ -27,6 +28,26 @@ The following operators are supported by PrtgAPI
 
 Care should be taken when deciding whether to filter by `Equals` or `Contains`. When properties such as `Name` are used in conjunction with many other properties, PRTG will treat an `Equals` filter case sensitively. As such, when you don't know the case of the specified search value, it can often be safer to filter based on `Contains`.
 
+### Mode
+
+When a `SearchFilter` is transformed for use in a web request, PrtgAPI may perform a number of transformations on the filter `Value` based on the value type, as well as the required *format* specified by the filter's `Property` value. The extent to which PrtgAPI performs these transformations can be controlled by specifying the `FilterMode` of a search filter.
+
+PrtgAPI specifies the following filter modes:
+* `Normal`: perform all validations/transformations
+* `Illegal`: specifies that filters that cannot be evaluated server side should be allowed
+* `Raw`: specifies `Illegal` filters should be allowed and that no transformations on any values should be performed.
+
+```c#
+// C#
+var filter = new SearchFilter(Property.LastValue, FilterOperator.Equals, 60, FilterMode.Raw);
+```
+```powershell
+# PowerShell
+$filter = flt lastvalue eq 60 -Raw
+```
+
+Generally speaking, you should never need to specify a custom `FilterMode`. In the event you discover your PRTG server conforms to a different specification than implemented in PrtgAPI, these flags will allow you to specify your own custom formatted values without any interference.
+
 ## C&#35;
 
 Objects such as Sensors, Devices, Groups and Probes support server side filters. Each object type contains a number of overloads to simplify common object filtering scenarios
@@ -35,6 +56,7 @@ Objects such as Sensors, Devices, Groups and Probes support server side filters.
 | -------------------------------------------- | ---------------------------------------------------------------- |
 | GetSensors(Property, object)                 | Create a single SearchFilter, wherein the Property Equals Value  |
 | GetSensors(Property, FilterOperator, object) | Create a single SearchFilter, specifying the Property, Operator and Value |
+| GetSensors(Property, FilterOperator, object, FilterMode) | Create a single SearchFilter, specifying the Property, Operator, Value and Filter Mode |
 | GetSensors(params SearchFilter[])            | Manually specify one or more SearchFilter objects to filter with |
 
 ```c#
@@ -107,6 +129,6 @@ PrtgAPI internally uses `SearchFilter` objects for all specifiable parameters (s
 1. You have group with ID 1234 ("Servers")
 2. Other groups named "Servers" exist in the system
 3. You request all sensors of group with ID 1234
-4. In response, you get all the sensors of every group named Servers
+4. In response, you get all the sensors of every group named Servers (filter used group name, not group ID)
 
 PrtgAPI overcomes this issue via the `-Recurse` parameter (enabled by default). If not disabled (via `-Recurse:$false`) PrtgAPI will automatically retrieve all `Device` objects in between the `Group` and desired sensors, and then execute a request for all sensors belonging to the parent device IDs. These issues are not present when performing parent-child queries (get the sensors of the device, the devices of the probe, etc) as the `ParentId` property can be specified explicitly.
