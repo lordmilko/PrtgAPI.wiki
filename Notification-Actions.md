@@ -55,7 +55,7 @@ When synchronously retrieving `NotificationAction` objects via the `GetNotificat
 
 ## PowerShell
 
-Notification Actions supported by PRTG can be retrieved via the `Get-NotificationAction` method
+Notification Actions supported by PRTG can be retrieved via the `Get-NotificationAction` cmdlet
 
 ```powershell
 C:\> Get-NotificationAction
