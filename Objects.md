@@ -120,7 +120,7 @@ All common objects derive from the `PrtgObject` type, which implements the `IPrt
 * [[Groups]]
 * [[Probes]]
 * [[Channels]]
-* [Notification Actions](Notification-Triggers#actions)
+* [[Notification Actions]]
 * [[Notification Triggers]]
 * [[Schedules]]
 * [[Other Objects]]
