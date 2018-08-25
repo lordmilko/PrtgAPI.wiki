@@ -66,7 +66,7 @@ The schedule `TimeTable` provides a variety of different *views* which can be us
 // Indexers
 var tuesday = timetable[DayOfWeek.Tuesday];
 
-var wednesday1am = timetable[1, DayOfWeek.Wednesday]
+var wednesday1am = timetable[1, DayOfWeek.Wednesday];
 
 var oneAM = timetable[1];
 ```
