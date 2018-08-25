@@ -118,5 +118,5 @@ Sensor           Sensor             {System Health, Core Health, Probe Health, D
 * [[Devices]]
 * [[Groups]]
 * [[Probes]]
-* [[Object Model]]
+* [[Objects]]
 * [[Filters]]
