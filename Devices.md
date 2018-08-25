@@ -159,7 +159,7 @@ Cmdlet parameters that are typically used for accepting pipeline input (e.g. `-G
 
 ```powershell
 # Get all devices under all groups whose name includes "vmware"
-Get-Group -Group *vmware*
+Get-Device -Group *vmware*
 ```
 
 ### Advanced Filtering
