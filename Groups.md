@@ -29,6 +29,31 @@ var groups = client.GetGroups(Property.Name, "Servers");
 var groups = client.GetGroups(Property.Probe, FilterOperator.Contains, "office");
 ```
 
+Queries can also be specified via LINQ style query expressions, allowing high performance queries to be executed via dynamically generated request parameters.
+
+```c#
+var names = client.QueryGroups(g => g.Name == "Servers")
+                  .Select(s => s.Name)
+                  .Take(20);
+```
+
+For more information on using LINQ style queries, see [Queries](Requests#query).
+
+When retrieving a particular group you insist should exist, it is possible to use the singular `GetGroup` method, returning a single `Group` rather than a `List<Group>` as with `GetGroups`.
+
+```c#
+var group = client.GetGroup(1234);
+```
+
+If a group with the specified object ID cannot be found (or somehow *multiple* objects were found) `GetGroup` will throw an `InvalidOperationException`. If you are not sure whether a group exists, you should use `GetGroups` instead and check for the presence of any results.
+
+```c#
+var group = client.GetGroups(Property.Id, 1234).FirstOrDefault();
+
+if (group != null)
+    Console.WriteLine($"Found group {group}!");
+```
+
 ### Advanced Filtering
 
 Filters are implemented internally via the `SearchFilter` class. One or more `SearchFilter` objects can be specified to filter on multiple properties.
