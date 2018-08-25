@@ -121,6 +121,13 @@ Raw properties can also be retrieved via the `GetObjectPropertyRaw` method. Prop
 ```c#
 var name = client.GetObjectPropertyRaw(1001, "name_");
 ```
+
+When retrieving *option properties*, by default PRTG will return the internal numeric value that is used to represent the value. The *label* of the selected value (as displayed in the PRTG UI) can alternatively be retrieved by specifying `text: true`
+
+```c#
+var rights = client.GetObjectPropertyRaw(1001, "sshelevatedrights", true);
+```
+
 Properties can be modified using their raw names via the `SetObjectPropertyRaw` method.
 ```c#
 client.SetObjectPropertyRaw(1001, "name_", "New Name!");
