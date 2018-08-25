@@ -19,6 +19,7 @@ User Guide
     * [[Groups]]
     * [[Probes]]
     * [[Channels]]
+    * [[Notification Actions]]
     * [[Notification Triggers]]
     * [[Schedules]]
     * [[Historical Information]]
