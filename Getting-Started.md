@@ -1,10 +1,16 @@
 ### Contents
 * [C#](#c)
+    * [Connecting](#connecting)
+    * [Session Management](#session-management)
 * [PowerShell](#powershell)
+    * [Connecting](#connecting-1)
+    * [Session Management](#session-management-1)
 
 Before you can use PrtgAPI, you must first install it. Please see [[Installation]] for instructions on how to do this and verify your installation is working.
 
 ## C&#35;
+
+### Connecting
 
 All interactions performed by PrtgAPI are accessed via the `PrtgClient` class. To create a `PrtgClient`, specify the server, username and password you wish to connect to PRTG with. All classes in PrtgAPI can be found under the `PrtgAPI` namespace.
 
@@ -26,6 +32,8 @@ If you wish to use your PassHash instead of your password, you can instruct the 
 var client = new PrtgClient("prtg.example.com", "username", "123456", AuthMode.PassHash);
 ```
 
+### Session Management
+
 Depending on the performance of your PRTG install, PRTG may time out while handling a request, causing your program to throw an exception. You can tell PrtgAPI to automatically retry timed out requests by specifying the `RetryCount` and `RetryDelay` properties of your `PrtgClient`.
 
 ```c#
@@ -46,6 +54,8 @@ As the PRTG API is stateless, there is no need to dispose of your client after y
 To begin retrieving data from PRTG, please see [[Sensors]]
 
 ## PowerShell
+
+### Connecting
 
 To connect to a PRTG Server, call the `Connect-PrtgServer` cmdlet.
 
@@ -75,6 +85,8 @@ Connect-PrtgServer prtg.mycoolsite.com (New-Credential username 1234567890) -Pas
 
 Once connected to a PRTG Server, you can optionally [store your credentials](Store-Credentials) for future use
 
+### Session Management
+
 To view your current client, invoke the `Get-PrtgClient` cmdlet
 
 ```powershell
@@ -85,6 +97,13 @@ Username   : username
 PassHash   : 1234567890
 RetryCount : 1
 RetryDelay : 3
+LogLevel   : Trace, Request
+```
+
+Properties defined on your `PrtgClient` can be modified after your session has been established by accessing your `PrtgClient` directly, or in a more PowerShell friendly manor via the `Set-PrtgClient` cmdlet
+
+```
+Set-PrtgClient -LogLevel All -RetryCount 3
 ```
 
 By default, if a connection times out (such as because PRTG is currently under high load), PrtgAPI will wait 3 seconds before making an additional attempt. The `RetryCount` and `RetryDelay` can also be specified when initializing your `PrtgClient`, or can also be modified afterwards
