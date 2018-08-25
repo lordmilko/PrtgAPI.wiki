@@ -5,7 +5,7 @@
     * [IEventObject](#ieventobject)
 * [Type Hierarchy](#type-hierarchy)
 
-In PrtgAPI, objects returned from PRTG servers including logs, sensors, channels and notification triggers are modeled within a type hierarchy, based on *what the object represents* and *how it relates to other objects*.
+In PrtgAPI, objects returned from PRTG servers including logs, sensors, channels and notification triggers are modeled within a *type hierarchy*, based on **what the object represents** and **how it relates to other objects**.
 
 There are two types of objects that can be returned by a PrtgAPI request:
 * *Nodes* of the PRTG Network Monitor tree hierarchy
