@@ -37,7 +37,7 @@ When retrieving a particular notification action you insist should exist, it is 
 var action = client.GetNotificationAction(300);
 ```
 ```c#
-var action = client.GetNotificationAction(1001, "Ticket Notification");
+var action = client.GetNotificationAction("Ticket Notification");
 ```
 
 If exactly one notification action with the specified ID or name is not returned, `GetNotificationAction` will throw an `InvalidOperationException`. If you are not sure whether exactly one notification action with the specified ID or name exists, you should use `GetNotificationActions` instead and check for the presence of any results.
