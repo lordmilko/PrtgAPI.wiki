@@ -2,7 +2,7 @@
 The PrtgAPI project provides a .NET library exposing C# and PowerShell interfaces for
 
 * Serializion of requests sent to PRTG Servers, and
-* Deserializion of responses received from PRTG Servers
+* Deserializion of their resulting responses
 
 ```powershell
 C:\> Get-Sensor ping
