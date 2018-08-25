@@ -423,5 +423,5 @@ When a notification trigger containing a `TriggerChannel` is added or modified, 
 * [[Devices]]
 * [[Groups]]
 * [[Probes]]
-* [[Object Model]]
+* [[Objects]]
 * [[Filters]]
