@@ -33,7 +33,7 @@ var sensors = client.GetSensors(Property.Name, "Ping");
 var sensors = client.GetSensors(Property.Device, FilterOperator.Contains, "dc");
 ```
 
-Queries can also be specified via LINQ style query expressions, allowing high performance queries to be executed via dynamically generated request parameters. (***From PrtgAPI 0.9.0***)
+Queries can also be specified via LINQ style query expressions, allowing high performance queries to be executed via dynamically generated request parameters.
 
 ```c#
 var names = client.QuerySensors(s => s.LastUp > DateTime.Now.AddHours(-1))
@@ -43,7 +43,7 @@ var names = client.QuerySensors(s => s.LastUp > DateTime.Now.AddHours(-1))
 
 For more information on using LINQ style queries, see [Queries](Requests#query).
 
-When retrieving a particular sensor you insist should exist, it is possible to use the singular `GetSensor` method, returning a singular `Sensor` rather than a `List<Sensor>` as with `GetSensors`. (***From PrtgAPI 0.9.0***)
+When retrieving a particular sensor you insist should exist, it is possible to use the singular `GetSensor` method, returning a singular `Sensor` rather than a `List<Sensor>` as with `GetSensors`.
 
 ```c#
 var sensor = client.GetSensor(1234);
@@ -156,12 +156,19 @@ Get-Probe micro* | Get-Sensor
 Get-Group | Select -First 1 | Get-Sensor -Status Warning
 ```
 
-All properties found on `Sensor` objects (excluding `InheritInterval` and `NotificationTypes`, which do not work server side) can be specified as *dynamic parameters* to `Get-Sensor` (***From PrtgAPI 0.9.0***)
+All properties found on `Sensor` objects (excluding `InheritInterval` and `NotificationTypes`, which do not work server side) can be specified as *dynamic parameters* to `Get-Sensor`
 
 ```powershell
 # Get all Ping or Exchange sensors that are the first
 # or second sensor under a device
 Get-Sensor -Position 1,2 -Type ping,exch*
+```
+
+Cmdlet parameters that are typically used for accepting pipeline input (e.g. `-Device`) can also be used for filtering by a single object name
+
+```powershell
+# Get all sensors under all devices that start with "dc"
+Get-Sensor -Device dc*
 ```
 
 ### Advanced Filtering
@@ -204,6 +211,6 @@ UndefinedSensors        : 2
 * [[Devices]]
 * [[Groups]]
 * [[Probes]]
-* [[Objects]]
+* [[Other Objects]]
 * [[Filters]]
 * [[Object Creation]]
