@@ -9,6 +9,7 @@ Notification Actions supported by PRTG can be retrieved via the `GetNotification
 ```c#
 var actions = client.GetNotificationActions();
 ```
+
 Settings specific to each notification type (i.e. Email, SMS, etc) are grouped under corresponding sub-properties of the `NotificationAction` object
 
 ```c#
@@ -25,7 +26,7 @@ When retrieving Notification Actions, one or more `SearchFilter` objects can be 
 
 ```c#
 //Get the notification action with ID 301
-var action = client.GetNotificationActions(Property.Id, 301);
+var action = client.GetNotificationActions(Property.Id, 301).FirstOrDefault();
 ```
 
 When retrieving a particular notification action you insist should exist, it is possible to use the singular `GetNotificationAction` method, returning a single `NotificationAction` rather than a `List<NotificationAction>` as with `GetNotificationActions`.
