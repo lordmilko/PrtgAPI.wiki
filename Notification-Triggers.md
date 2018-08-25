@@ -64,7 +64,7 @@ Or can be based on an existing trigger
 var trigger = client.GetNotificationTriggers(1001).First(t => t.TriggerType == TriggerType.Threshold);
 
 //Get the "Ticket Notification" NotificationAction
-var action = client.GetNotificationActions(Property.Name, "Ticket Notification").First();
+var action = client.GetNotificationAction("Ticket Notification");
 
 //Create a new set of threshold trigger parameters for applying a threshold trigger on the
 //object with ID 2002 using the settings of an existing notification trigger
