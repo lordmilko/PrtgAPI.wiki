@@ -15,7 +15,27 @@ var channels = client.GetChannels(1234);
 var channel = client.GetChannels(1234, "Total").First();
 ```
 
-When interfacing with the `LastValue` and `LastValueNumeric` properties of a channel, it is important to note that the `LastValue` represents the *display value* of the channel e.g. 2000 kbit/s whereas the `LastValueNumeric` property represents the value using the lowest possible unit (i.e. bits, bytes, seconds, etc). If want to be able to retrieve a numeric representation of the `LastValue` in its *display unit*, you can optionally write an [extension method](https://github.com/lordmilko/PrtgAPI/issues/7#issuecomment-367130282) to do this for you
+When retrieving a particular channel you insist should exist, it is possible to use the singular `GetChannel` method, returning a single `Channel` rather than a `List<Channel>` as with `GetChannels`.
+
+`GetChannel` supports filtering by either the channel name or channel ID
+
+```c#
+var channel = client.GetChannel(1001, 1);
+```
+```c#
+var channel = client.GetChannel(1001, "Total");
+```
+
+If exactly one channel with the specified ID or name is not returned, `GetChannel` will throw an `InvalidOperationException`. If you are not sure whether exactly one channel with the specified ID or name exists, you should use `GetChannels` instead and check for the presence of any results.
+
+```c#
+var channel = client.GetChannels(1001, 1).SingleOrDefault();
+
+if (channel != null)
+    Console.WriteLine($"Found exactly one channel: '{channel}'!");
+```
+
+When interfacing with channels, it is important to note that the `DisplayLastValue` property represents the *display value* of the channel e.g. 2000 kbit/s whereas the `LastValue` property represents the value using the lowest possible unit (i.e. bits, bytes, seconds, etc). If want to be able to retrieve a numeric representation of the `DisplayLastValue` in its *display unit*, you can optionally write an [extension method](https://github.com/lordmilko/PrtgAPI/issues/7#issuecomment-367130282) to do this for you
 
 For information on modifying the properties of a channel, please see [[Property Manipulation]]
 
@@ -52,18 +72,18 @@ ErrorLimitMessage   : PANIC!!
 WarningLimitMessage : PANIC!
 ```
 
-When interfacing with the `LastValue` and `LastValueNumeric` properties of a channel, it is important to note that the `LastValue` represents the *display value* of the channel e.g. 2000 kbit/s whereas the `LastValueNumeric` property represents the value using the lowest possible unit (i.e. bits, bytes, seconds, etc).
+When interfacing channels, it is important to note that the `LastValue` property displayed in table view represents the `DisplayLastValue` of of the `Channel`. The true `LastValue` property contains the raw last value of the channel using the lowest possible unit (i.e. bits, bytes, seconds, etc).
 
 ```powershell
-C:\> Get-Sensor *mem* | Get-Channel *mem* | fl Name,Last*
+C:\> Get-Sensor *mem* | Get-Channel *mem* | fl Name,*Last*
 
 Name             : Percent Available Memory
-LastValue        : 27 %
-LastValueNumeric : 27
+DisplayLastValue : 27 %
+LastValue        : 27
 
 Name             : Available Memory
-LastValue        : 1,116 MByte
-LastValueNumeric : 1169711104
+DisplayLastValue : 1,116 MByte
+LastValue        : 1169711104
 ```
 
 `Channel` objects returned by `Get-Channel` only contain the ID of the sensor they belong to. If you wish to include the sensor name in your query, this can easily be achieved via the `Add-Member` cmdlet
