@@ -27,6 +27,31 @@ var devices = client.GetDevices(Property.Name, "dc-1");
 var devices = client.GetDevices(Property.Probe, FilterOperator.Contains, "office");
 ```
 
+Queries can also be specified via LINQ style query expressions, allowing high performance queries to be executed via dynamically generated request parameters.
+
+```c#
+var names = client.QueryDevices(d => d.Host.Contains("192.168"))
+                  .Select(d => d.Name)
+                  .Take(20);
+```
+
+For more information on using LINQ style queries, see [Queries](Requests#query).
+
+When retrieving a particular device you insist should exist, it is possible to use the singular `GetDevice` method, returning a single `Device` rather than a `List<Device>` as with `GetDevices`.
+
+```c#
+var device = client.GetDevice(1234);
+```
+
+If a device with the specified object ID cannot be found (or somehow *multiple* objects were found) `GetDevice` will throw an `InvalidOperationException`. If you are not sure whether a device exists, you should use `GetDevices` instead and check for the presence of any results.
+
+```c#
+var device = client.GetDevices(Property.Id, 1234).FirstOrDefault();
+
+if (device != null)
+    Console.WriteLine($"Found device {device}!");
+```
+
 ### Advanced Filtering
 
 Filters are implemented internally via the `SearchFilter` class. One or more `SearchFilter` objects can be specified to filter on multiple properties.
@@ -47,15 +72,11 @@ var devices = client.GetDevices(filters);
 `GetDevices` can be used in conjunction with other methods in order to chain results together.
 
 ```c#
-//Get all sensors for all devices whose name contains "exch"
-var sensors = client.GetDevices(Property.Name, FilterOperator.Contains, "exch").SelectMany(
+//Get all sensors for all devices that have the "chicago" tag
+var sensors = client.GetDevices(Property.Tags, FilterOperator.Contains, "chicago").SelectMany(
     device => client.GetSensors(Property.ParentId, device.Id)
 );
 ```
-
-When chaining results, consider whether your results could be acquired quicker by constructing an array of filters containing the criteria you are after; i.e. you do not need to ask for probe and group objects before devices if you know the name of the probes and groups you'd like to find devices under.
-
-Note that special traversal logic may be required when requesting child sensors belonging to group objects. For more information, see [Group Recursion](Groups#group-recursion).
 
 ## PowerShell
 
