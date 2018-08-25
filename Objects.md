@@ -63,7 +63,7 @@ Objects of type `IPrtgObject` are the first class citizens of PRTG. These object
 
 Examples of types that implement `IPrtgObject` include
 * [[Sensors]]
-* [Notification Actions](Notification-Triggers#actions)
+* [[Notification Actions]]
 * [[Schedules]]
 
 ### ISubObject
