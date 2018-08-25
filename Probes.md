@@ -27,6 +27,31 @@ var groups = client.GetProbes(Property.Name, "Contoso (Head Office)");
 var groups = client.GetProbes(Property.TotalDevices, FilterOperator.GreaterThan, 20);
 ```
 
+Queries can also be specified via LINQ style query expressions, allowing high performance queries to be executed via dynamically generated request parameters.
+
+```c#
+var names = client.QueryProbes(s => s.Name == "Contoso")
+                  .Select(s => s.Name)
+                  .Take(20);
+```
+
+For more information on using LINQ style queries, see [Queries](Requests#query).
+
+When retrieving a particular probe you insist should exist, it is possible to use the singular `GetProbe` method, returning a single `Probe` rather than a `List<Probe>` as with `GetProbes`.
+
+```c#
+var probe = client.GetProbe(1234);
+```
+
+If a probe with the specified object ID cannot be found (or somehow *multiple* objects were found) `GetProbe` will throw an `InvalidOperationException`. If you are not sure whether a probe exists, you should use `GetProbes` instead and check for the presence of any results.
+
+```c#
+var probe = client.GetProbes(Property.Id, 1234).FirstOrDefault();
+
+if (probe != null)
+    Console.WriteLine($"Found probe {probe}!");
+```
+
 ### Advanced Filtering
 
 Filters are implemented internally via the `SearchFilter` class. One or more `SearchFilter` objects can be specified to filter on multiple properties.
