@@ -95,3 +95,88 @@ foreach (var day in timetable.Grid)
 ```
 
 ## PowerShell
+
+Schedules supported by PRTG can be retrieved via the `Get-PrtgSchedule` cmdlet
+
+```powershell
+C:\> Get-PrtgSchedule
+
+Name                     Id   TimeTable
+----                     --   ---------
+Weekdays [GMT+0800]      620  {00:00 Weekdays, 01:00 Weekdays, 02:00...
+Weekends [GMT+0800]      621  {00:00 Weekends, 01:00 Weekends, 02:00...
+Sundays [GMT+0800]       622  {00:00 Sunday, 01:00 Sunday, 02:00 Sun...
+...
+```
+
+Schedules can be filtered to those with a specific `-Name`
+
+```powershell
+C:\> Get-PrtgSchedule week*
+
+Name                     Id   TimeTable
+----                     --   ---------
+Weekdays [GMT+0800]      620  {00:00 Weekdays, 01:00 Weekdays, 02:00...
+Weekends [GMT+0800]      621  {00:00 Weekends, 01:00 Weekends, 02:00...
+```
+
+or `-Id`
+
+```powershell
+C:\> Get-PrtgSchedule -Id 620
+
+Name                     Id   TimeTable
+----                     --   ---------
+Weekdays [GMT+0800]      620  {00:00 Weekdays, 01:00 Weekdays, 02:00...
+```
+
+While `Get-PrtgSchedule` also supports the use of advanced [[Filters]], note however that not all `Property` values supported by PRTG are compatible with schedule queries. As such, if you find your specified filter does not work, you may want to filter within your script instead of within PRTG.
+
+When retrieving `Schedule` objects via the `Get-PrtgSchedule` cmdlet, PrtgAPI will automatically populate all *enhanced* object properties (including the TimeTable, Active status, etc). When retrieving actions via any other cmdlet (for example `Get-NotificationTrigger` or `Get-NotificationAction`) PrtgAPI will defer loading these properties (and invoking a web request) until these properties are actually accessed.
+
+### TimeTables
+
+By inspecting the `TimeTable` property of a schedule, it is possible to get a graphical display of the days it is active
+
+```powershell
+C:\> (Get-PrtgSchedule -Id 620).TimeTable
+
+Time  Monday Tuesday Wednesday Thursday Friday Saturday Sunday
+----  ------ ------- --------- -------- ------ -------- ------
+00:00 True   True    True      True     True   False    False
+01:00 True   True    True      True     True   False    False
+02:00 True   True    True      True     True   False    False
+03:00 True   True    True      True     True   False    False
+04:00 True   True    True      True     True   False    False
+05:00 True   True    True      True     True   False    False
+06:00 True   True    True      True     True   False    False
+07:00 True   True    True      True     True   False    False
+...
+```
+
+`TimeTable` objects automatically convert themselves to an `IEnumerable<TimeSlotRow>` for display in PowerShell. It is still possible to interact with the `TimeTable` object however via its usual `Rows`, `Grid` and indexer members
+
+```powershell
+C:\> $timetable = (Get-PrtgClient -Id 620).TimeTable
+C:\> $timetable[[DayOfWeek]::Sunday]
+
+Hour    Day Active
+----    --- ------
+   0 Sunday   True
+   1 Sunday   True
+   2 Sunday   True
+   3 Sunday   True
+...
+```
+```powershell
+C:\> $timetable[1, [DayOfWeek]::Sunday]
+
+Hour    Day Active
+----    --- ------
+   1 Sunday   True
+```
+
+## See Also
+
+* [[Notification Actions]]
+* [[Notification Triggers]]
