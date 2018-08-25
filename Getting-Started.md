@@ -18,7 +18,7 @@ If a protocol is not specified, PrtgAPI assumes HTTPS. If your server does not s
 var client = new PrtgClient("http://prtg.mycoolsite.com", "username", "password");
 ```
 
-When called with a password, PrtgAPI will immediately attempt to resolve your _PassHash_ - an alternate authentication scheme used by PRTG. Once your PassHash has been retrieved, your password is discarded.
+When called with a password, PrtgAPI will immediately attempt to resolve your _PassHash_ - an alternate authentication scheme used by PRTG. Once your PassHash has been retrieved, your password is discarded. If you receive an exception upon trying to establish your `PrtgClient`, please see [[Troubleshooting]] for a list of common errors.
 
 If you wish to use your PassHash instead of your password, you can instruct the `PrtgClient` constructor to treat the `password` field as a PassHash by specifying the `AuthMode` parameter.
 
@@ -64,6 +64,8 @@ Note that if a protocol is not specified, PrtgAPI assumes HTTPS. If your server 
 ```powershell
 Connect-PrtgServer http://prtg.mycoolsite.com
 ```
+
+If you receive an exception upon trying to connect to your PRTG server, please see [[Troubleshooting]] for a list of common errors.
 
 If you wish to connect using your PassHash instead of your password, you can specify the `-PassHash` parameter
 
