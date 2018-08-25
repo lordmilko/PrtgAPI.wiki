@@ -170,6 +170,6 @@ Note that PrtgAPI implements special traversal behavior when requesting child de
 * [[Sensors]]
 * [[Groups]]
 * [[Probes]]
-* [[Object Model]]
+* [[Objects]]
 * [[Filters]]
 * [[Object Creation]]
