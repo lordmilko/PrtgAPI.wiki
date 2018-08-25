@@ -1,5 +1,7 @@
 ## NuGet
 
+### Installation
+
 PrtgAPI can be installed in Visual Studio or PowerShell 5+ via the `Install-Package` cmdlet
 
 ```powershell
@@ -18,6 +20,8 @@ You can confirm PrtgAPI has installed properly by invoking the command `Import-M
 Set-ExecutionPolicy RemoteSigned
 ```
 
+### Update
+
 To update to the latest release, use the `Update-Module` cmdlet (`Update-Package` in Visual Studio)
 
 ```powershell
@@ -25,6 +29,8 @@ Update-Module PrtgAPI
 ```
 
 If PrtgAPI has already been loaded into the current PowerShell session, you will need to close and re-open PowerShell in order to load the new version.
+
+### Uninstall
 
 To uninstall PrtgAPI, use the `Uninstall-Package` cmdlet
 
