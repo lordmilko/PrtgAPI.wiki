@@ -19,7 +19,7 @@ var sensors = client.GetSensors();
 
 Sensors of a specific status can be requested. `GetSensors` supports `params`, allowing you to specify multiple sensor statuses by adding a comma.
 ```c#
-var sensors = client.GetSensors(SensorStatus.Warning, SensorStatus.Down);
+var sensors = client.GetSensors(Status.Warning, Status.Down);
 ```
 
 If you wish to filter for sensors that meet certain search criteria you can specify a `Property` to filter on using one of several overloads
