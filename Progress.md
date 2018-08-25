@@ -28,7 +28,7 @@ If you do not wish to display PrtgAPI Progress, this can be overridden by either
 Connect-PrtgServer prtg.example.com -Progress:$false
 ```
 ```powershell
-Set-PrtgClient -Progress:$true
+Set-PrtgClient -Progress
 ```
 ```powershell
 Enable-PrtgProgress
