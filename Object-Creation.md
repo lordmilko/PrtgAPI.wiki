@@ -25,6 +25,8 @@ PrtgAPI natively supports the creation of the following sensor types:
 * WMI Service
 * HTTP
 
+For all other sensor types please see [[Dynamic Parameters]]
+
 ```c#
 //Create a new EXE/Script Advanced sensor under the device with ID 1001
 var parameters = new ExeXmlSensorParameters("testScript.ps1");
