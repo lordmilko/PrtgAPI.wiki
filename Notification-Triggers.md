@@ -5,14 +5,12 @@
     * [Modify](#modify)
     * [Remove](#remove)
     * [Types](#types)
-    * [Actions](#actions)
 * [PowerShell](#powershell)
     * [Get](#get-1)
     * [Add](#add-1)
     * [Modify](#modify-1)
     * [Remove](#remove-1)
     * [Types](#types-1)
-    * [Actions](#actions-1)
 * [Trigger Channels](#trigger-channels)
 
 ## C&#35;
@@ -149,34 +147,6 @@ When attempting to add a new notification trigger to an object, PrtgAPI will aut
 //Get a list of all trigger types supported by the object with ID 1001
 var types = client.GetNotificationTriggerTypes(1001);
 ```
-
-### Actions
-
-Notification Actions supported by PRTG can be retrieved via the `GetNotificationActions` method
-
-```c#
-var actions = client.GetNotificationActions();
-```
-Settings specific to each notification type (i.e. Email, SMS, etc) are grouped under corresponding sub-properties of the `NotificationAction` object
-
-```c#
-foreach (var action in actions)
-{
-    if(action.Email.Enabled)
-    {
-        Console.WriteLine($"Emails are sent to {action.Email.Address} with subject {action.Email.Subject}");
-    }
-}
-```
-
-When retrieving Notification Actions, one or more `SearchFilter` objects can be specified to limit the returned results. Note however that not all `Property` values supported by PRTG are compatible with notification action queries. As such, if you find your specified filter does not work, you may want to filter within your application instead of within PRTG.
-
-```c#
-//Get the notification action with ID 301
-var action = client.GetNotificationActions(Property.Id, 301);
-```
-
-When retrieving `NotificationAction` objects via the `GetNotificationActions` method, PrtgAPI will automatically populate all *enhanced* object properties (including the details of each notification type - i.e. `Email`, `SMS`, `Ticket`, etc). When retrieving actions via any other method (for example `GetNotificationTriggers`) PrtgAPI will defer loading these properties (and invoking a web request) until these properties are actually accessed.
 
 ## PowerShell
 
@@ -325,52 +295,6 @@ Name              ObjectId  State  Speed  Volume  Threshold  Change
 Disk IO _Total    2001      True   False  False   True       False
 ```
 
-### Actions
-
-Notification Actions supported by PRTG can be retrieved via the `Get-NotificationAction` method
-
-```powershell
-C:\> Get-NotificationAction
-
-Name                                            Id       Active     Email
-----                                            --       ------     -----
-Ticket Notification                             302      True       None (Disabled)
-Email to all members of group PRTG Users Group  301      True       PRTG Users Group
-Email and push notification to admin            300      True       PRTG System Administrator
-```
-
-By default, `Get-NotificationAction` will display all contacts of the `Email` notification action. Additional actions can be viewed by inspecting a specific object
-
-```powershell
-C:\> Get-NotificationAction ticket*
-
-Name           : Ticket Notification
-Id             : 302
-Ticket         : PRTG System Administrator, PRTG Administrators
-Email          : None (Disabled)
-Push           : None (Disabled)
-SMS            : None (Disabled)
-...
-```
-
-Individual action properties can be inspected to gain a bigger picture of that action's configuration
-
-```powershell
-C:\> (Get-NotificationAction ticket*).ticket
-
-IsUserGroup : True
-UserAccount : PRTG System Administrator
-UserGroup   : PRTG Administrators
-Subject     : %device %name %status %down (%message)
-Message     : Sensor: %name went down!
-              Crisis alert!
-AutoClose   : True
-Enabled     : True
-```
-`Get-NotificationAction` allows filtering by `-Name`, `-Id` and `-Tags`. While `Get-NotificationAction` also supports the use of advanced [[Filters]], note however that not all `Property` values supported by PRTG are compatible with notification action queries. As such, if you find your specified filter does not work, you may want to filter within your script instead of within PRTG.
-
-When retrieving `NotificationAction` objects via the `GetNotificationActions` method, PrtgAPI will automatically populate all *enhanced* object properties (including the details of each notification type - i.e. `Email`, `SMS`, `Ticket`, etc). When retrieving actions via any other method (for example `GetNotificationTriggers`) PrtgAPI will defer loading these properties (and invoking a web request) until these properties are actually accessed.
-
 ## Trigger Channels
 
 Certain trigger types (including Threshold, Speed and Volume) support specifying specific channels that should be used to alert on. When a trigger is defined on a container object (Device, Group or Probe) PRTG supports specifying **high level identifiers**, including the following
@@ -418,6 +342,7 @@ When a notification trigger containing a `TriggerChannel` is added or modified, 
 
 ## See Also
 
+* [[Notification Actions]]
 * [[Channels]]
 * [[Sensors]]
 * [[Devices]]
