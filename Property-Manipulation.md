@@ -233,18 +233,18 @@ Get-Probe | Add-Device esxi-1 | Set-ObjectProperty -VMwareUserName root -VMwareP
 
 PrtgAPI will automatically attempt to coerce the specified value to the property's target type. If the specified value cannot be parsed, PrtgAPI will throw an exception alerting you of the specified and expected type.
 
-When using `Set-ChannelProperty` on channels that use custom units, take into account the unit when specifying your value. e.g. a sensor may have a "display value" in megabytes, however its actual value may be in *bytes*. You can confirm the numeric value of a channel by referring to the `LastValueNumeric` property.
+When using `Set-ChannelProperty` on channels that use custom units, take into account the unit when specifying your value. e.g. a sensor may have a "display value" in megabytes, however its actual value may be in *bytes*. You can confirm the numeric value of a channel by referring to the `LastValue` property.
 
 ```powershell
-C:\> Get-Sensor *mem* | Get-Channel *mem* | fl Name,Last*
+C:\> Get-Sensor *mem* | Get-Channel *mem* | fl Name,*Last*
 
 Name             : Percent Available Memory
-LastValue        : 27 %
-LastValueNumeric : 27
+DisplayLastValue : 27 %
+LastValue        : 27
 
 Name             : Available Memory
-LastValue        : 1,116 MByte
-LastValueNumeric : 1169711104
+DisplayLastValue : 1,116 MByte
+LastValue        : 1169711104
 ```
 
 When entering decimal numbers with `Set-ChannelProperty` it is important the number format matches that of the PRTG Server (determined by your PRTG server language); i.e. if PRTG uses commas to represent decimal places, you too must use commas to represent decimal places. If the correct number format is not used, PRTG will likely truncate the specified value, leading to undesirable results. As PowerShell treats commas as arrays, it is important to indicate to PowerShell your value is not an array, such as by representing it as a string.
@@ -267,6 +267,14 @@ C:\> Get-Sensor *sql* | Get-ObjectProperty -RawProperty name_,sqlquery_
 
 name     : Microsoft SQL
 sqlquery : test.sql
+```
+
+When retrieving *option properties*, by default PRTG will return the internal numeric value that is used to represent the value. The *label* of the selected value (as displayed in the PRTG UI) can alternatively be retrieved by specifying `-Text`
+
+```c#
+C:\> Get-Probe -Count 1 | Get-ObjectProperty -RawProperty sshelevatedrights -Text
+
+Run the command as the user connecting (default)
 ```
 
 Property values can be modified via their raw names by passing the `-RawProperty` and `-RawValue` parameters to `Set-ObjectProperty
