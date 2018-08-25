@@ -26,10 +26,11 @@ The PrtgAPI repo consists of three projects
 
 _PrtgAPI_ contains the core library, while the _UnitTests_ and _IntegrationTests_ projects contain a variety of tests to validate the functionality of the library.
 
-Clients are able to interface with PRTG via three types of requests
+Clients are able to interface with PRTG via four types of requests
 
 * Synchronous
 * Asynchronous
 * Stream
+* Query
 
 For more information on each type, please see the [Requests](Requests) page.
