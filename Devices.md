@@ -112,8 +112,11 @@ Wildcards can also be used
 Get-Device *dc*
 ```
 
-`Get-Device` can filter on a number of properties, including `Id`, `Tags`
+`Get-Device` can filter on a number of properties, including `-Host`, `Id` and `Tags`
 
+```powershell
+C:\> Get-Device -Host 192*,172*
+```
 ```powershell
 C:\> Get-Device -Id 2197
 
