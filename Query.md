@@ -34,7 +34,7 @@ client.QuerySensors().AsEnumerable().GroupBy(s => s.Device);
 
 This is arguably even *worse*, as now you're expected to keep tracking of what is and isn't supported by your provider, as well as stick `AsEnumerable()` in there every time you want to do something mildly complicated.
 
-PrtgAPi solves these problems by defining a *hybrid query provider*. Upon parsing the request
+PrtgAPI solves these problems by defining a *hybrid query provider*. Upon parsing the request
 1. The content and order of the specified queries are analyzed to determine how much of the expression is a valid query
 2. As many illegal sub-components of the valid query are removed as possible
 3. The maximal *legal* query is executed against PRTG
