@@ -7,8 +7,6 @@
 * [Execute!](#phase-3-execute)
 * [Post-Process](#phase-4-post-process)
 
-***Note: This article describes a feature that is currently in development***
-
 ## Introduction
 
 Typically when requesting objects from PRTG such as sensors, devices and groups, PrtgAPI must construct a collection of *request parameters* specifying things such as
