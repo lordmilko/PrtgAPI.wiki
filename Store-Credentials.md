@@ -14,7 +14,7 @@ PrtgAPI stores your server address and username in plain text, however encrypts 
 
 It is not recommended to store credentials anywhere other than your work PC. For scripting purposes it is recommended to use `Get-Credential` or `New-Credential` to retrieve your login details.
 
-If your password changes this may cause your PRTG PassHash to change also. Your GoPrtg credential can be updated via the Update-GoPrtgCredential cmdlet (see below)
+If your password changes this may cause your PRTG PassHash to change also. Your GoPrtg credential can be updated via the `Update-GoPrtgCredential` cmdlet (see below)
 
 ## Installation
 
