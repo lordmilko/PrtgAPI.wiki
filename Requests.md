@@ -187,7 +187,7 @@ The following table outlines expressions that cannot be executed server side. In
 | Unsupported cast               | `.Where(s => ((CustomType)s.Id) == 3000)`                           |
 | Unsupported method             | `.Where(s => CheckId(s.Id))`                                        |
 | Unsupported type `ToString`    | `.Where(s => s.LastUp.ToString().Contains("2018"))`                 |
-| Unsupported filter operator    | `.Where(s => s.Name != "Ping") //Strings don't support !=           |
+| Unsupported filter operator    | `.Where(s => s.Name != "Ping") //Strings don't support !=`          |
 | Unsupported filter value       | `.Where(s => s.LastUp == null)`                                     |
 | Unsupported equality           | `.Where(s => ((Enum) s.Status).Equals((Enum) RetryMode.Retry))`     |
 | Unwrappable expression         | `.Where(s => (bool?)(s.Id == 4000) == false)`                       |
