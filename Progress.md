@@ -20,7 +20,7 @@ Get-Group -Count 1 | Get-Device
 Get-Group -Count 1 | Get-Device | Get-Sensor
 ```
 
-With the exception of the `Where-Object` cmdlet, if PrtgAPI detects that a third party cmdlet (such as `Foreach-Object`) is sitting between two PrtgAPI cmdlets, progress from all cmdlets to the right of of this third party cmdlet will not attempt to display progress. If a script block is used in conjunction with a cmdlet in a PrtgAPI pipeline (such as Where-Object) containing further PrtgAPI cmdlets, a second hierarchy of progress will be created separate from the first.
+With the exception of the `Where-Object` cmdlet and certain parameter combinations of `Select-Object`, if PrtgAPI detects that a third party cmdlet (such as `Foreach-Object`) is sitting between two PrtgAPI cmdlets, progress from all cmdlets to the right of of this third party cmdlet will not attempt to display progress. If a script block is used in conjunction with a cmdlet in a PrtgAPI pipeline (such as Where-Object) containing further PrtgAPI cmdlets, a second hierarchy of progress will be created separate from the first.
 
 If you do not wish to display PrtgAPI Progress, this can be overridden by either setting the `$ProgressPreference` within PowerShell, specifying the `-Progress` parameter with `Connect-PrtgServer`, updating the progress with `Set-PrtgClient` or by using the `Enable-PrtgProgress` and `Disable-PrtgProgress` cmdlets respectively.
 
