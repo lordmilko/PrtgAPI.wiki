@@ -35,19 +35,19 @@ Install-GoPrtgServer dev
 To connect to your server, run `Connect-GoPrtgServer` (alias: `GoPrtg`)
 
 ```powershell
-GoPrtg
+goprtg
 ```
 
 If you do not specify an argument to `GoPrtg`, `GoPrtg` will automatically connect to the first server listed in your profile. To connect to a specific server, specify a server name, alias or wildcard that matches part of the server name.
 
 ```powershell
-GoPrtg dev
+goprtg dev
 ```
 ```powershell
-GoPrtg prtgdev*
+goprtg prtgdev*
 ```
 ```powershell
-GoPrtg prtgdev.example.com
+goprtg prtgdev.example.com
 ```
 
 ## Modification
