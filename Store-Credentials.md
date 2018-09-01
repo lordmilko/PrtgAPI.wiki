@@ -24,7 +24,7 @@ To register a connection in your PowerShell profile, once connected to your serv
 Install-GoPrtgServer
 ```
 
-If you have multiple PRTG Servers you may wish to switch between, you can define an optional alias to refer to your connection
+If you have multiple PRTG Servers in your environment, you can define an optional alias to refer to your connection
 
 ```powershell
 Install-GoPrtgServer dev
