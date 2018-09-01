@@ -65,7 +65,7 @@ Update-GoPrtgCredential
 ```
 `Update-GoPrtgCredential` operates on the currently active GoPrtg credential, with the implication being that after connecting with GoPrtg, PrtgAPI's cmdlets are complaining you are not properly authenticated.
 
-Update-GoPrtgCredential will automatically populate the username of the currently active credential. a `PSCredential` can alternatively be passed to `Update-GoPrtgCredential` to update the stored credential without prompting for the password.
+`Update-GoPrtgCredential` will automatically populate the username of the currently active credential. a `PSCredential` can alternatively be passed to `Update-GoPrtgCredential` to update the stored credential without prompting for the password.
 
 ```powershell
 Update-GoPrtgCredential (New-Credential username password)
