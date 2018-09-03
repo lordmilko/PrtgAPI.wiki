@@ -181,7 +181,7 @@ esxserverhealthsensorextern VMware Host Hardware Status (SOAP) Monitors the hard
 esxserversensorextern       VMware Host Performance (SOAP)     Monitors the performanc...
 vcenterserverextern         VMware Virtual Machine (SOAP)      Monitors virtual machin...
 ```
-
+When you have identified the raw sensor type identifier, the `New-SensorParameters` cmdlet can be used to construct a set of `DynamicSensorParameters` from any device that supports the creation of the specified sensor type.
 ```powershell
 C:\> $params = Get-Device esxi-1 | New-SensorParameters -RawType vmwaredatastoreextern
 C:\> $params
@@ -198,6 +198,7 @@ InheritTriggers      : True
 InheritInterval      : True
 ...
 ```
+Finally, you can apply your parameters to any device you like within PRTG.
 ```powershell
 C:\> Get-Device esxi* | Add-Sensor $params
 ```
