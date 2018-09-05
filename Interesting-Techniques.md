@@ -188,6 +188,63 @@ internal PSObject PSObject => psObject;
 
 ### Inter-Cmdlet Progress
 
+TODO
+
+### Multi-Typed PowerShell Parameters
+
+Normally when you define a cmdlet parameter you will give it some sort of specific type
+
+```c#
+[Cmdlet(VerbsCommon.Get, "Sensor"]
+public class GetSensor : PSCmdlet
+{
+    [Parameter(Mandatory = false, ValueFromPipeline = true)]
+    public Device Device { get; set; }
+}
+```
+
+When the value of your argument doesn't exactly match that of the parameter (such as specifying an `int` for a `string`) PowerShell is able to perform one of several [*type coercions*](https://github.com/PowerShell/PowerShell/blob/d886c1b2b5ab31a49f3c075f753d73814cd95093/src/System.Management.Automation/engine/LanguagePrimitives.cs#L249) to make your value fit with the specified type of the parameter.
+
+While you can always accept any old value by simply defining your parameter as type `object`, by abusing type coercion you can is possible to define *type safe parameters* that take *one of several specified values*. The easiest coercion to manipulate is *constructor coercion*.
+
+```c#
+public class Either<TLeft, TRight>
+{
+    public TLeft Left { get; }
+    public TRight Right { get; }
+    public bool IsLeft { get; }
+
+    public Either(TLeft value)
+    {
+        // ...
+    }
+
+    public Either(TRight value)
+    {
+        // ...
+    }
+}
+```
+When the *left* constructor is called, it assigns its value to `Left` and sets `IsLeft` to true. Conversely, *right* assigns `Right` and sets `Isleft` to false. By inspecting the value of `IsLeft` within your cmdlet, you can determine which of the two values was specified (if the parameter even had a value at all)
+
+To utilize the `Either` class, simply declare it as your parameter's type along with the generic type arguments of the types you want to accept.
+
+```c#
+public class GetSensor : PSCmdlet
+{
+    [Parameter(Mandatory = false, ValueFromPipeline = true)
+    public Either<Device, string> Device { get; set; }
+}
+```
+
+```powershell
+# Get all sensors under devices named "dc-1"
+Get-Sensor -Device dc-1
+
+# Get all sensors under the device with ID 1001
+Get-Device -Id 1001 | Get-Sensor
+```
+
 ## PrtgAPI.Tests
 
 ### Test Startup/Startdown
