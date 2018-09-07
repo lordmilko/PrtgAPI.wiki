@@ -159,8 +159,8 @@ Notification triggers that have been applied to an object can be retrieved via t
 ```powershell
 C:\> Get-Probe | Get-NotificationTrigger
 
-Type        ObjectId SubId Inherited ParentId Latency Condition Threshold Units      OnNotificationAction
-----        -------- ----- --------- -------- ------- --------- --------- -----      --------------------
+Type        ObjectId SubId Inherited ParentId Latency Condition Threshold Unit       OnNotificationAction
+----        -------- ----- --------- -------- ------- --------- --------- ----       --------------------
 Change      1        8     False     1                Change                         Ticket Notification
 State       1        1     True      0        600     Equals    Down                 Email Administrator
 Threshold   1        7     False     1        60      NotEquals 5                    Email PRTG Alerts Mailbox
