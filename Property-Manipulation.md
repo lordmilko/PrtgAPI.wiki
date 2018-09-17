@@ -277,7 +277,7 @@ C:\> Get-Probe -Count 1 | Get-ObjectProperty -RawProperty sshelevatedrights -Tex
 Run the command as the user connecting (default)
 ```
 
-Property values can be modified via their raw names by passing the `-RawProperty` and `-RawValue` parameters to `Set-ObjectProperty
+Property values can be modified via their raw names by passing the `-RawProperty` and `-RawValue` parameters to `Set-ObjectProperty`
 
 ```powershell
 Get-Sensor ping | Set-ObjectProperty -RawProperty name_ -RawValue "Ping"
