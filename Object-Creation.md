@@ -328,8 +328,10 @@ By default Add-Group will attempt to resolve the new group created under the par
 Sensors, Devices, Groups and Triggers can be cloned with PrtgAPI via the `Clone-Object` cmdlet.
 
 `Clone-Object` supports two modes of cloning
-* *Clone To*: `<source> | Clone-Object <destination>`
+* *Clone To*: `<source> | Clone-Object -DestinationId <destination>`
 * *Clone From*: `<destination> | Clone-Object -SourceId <source>`
+
+If neither `-DestinationId` or `-SourceId` are specified (i.e. `$obj | Clone-Object 1234`) `Clone-Object` will default to *Clone To* mode.
 
 #### Clone To
 
@@ -337,7 +339,7 @@ In *Clone To* mode, one or more source objects are cloned to a specified destina
 
 ```powershell
 # Clone a ping sensor into the device with ID 1001
-$newSensor = Get-Sensor ping -count 1 | Clone-Object 1001
+$newSensor = Get-Sensor ping -count 1 | Clone-Object -DestinationId 1001
 ```
 
 When cloning sensors and groups, typically you want the new object to be the same as the old (just present under a new parent). As such, if a custom name is not specified PrtgAPI will automatically use the name of the input object. When cloning devices however you typically wish to modify the device to point to a new system; as such, if a custom device name is not specified PrtgAPI will automatically name the new object *Clone of &lt;device name&gt;*
@@ -345,19 +347,19 @@ When cloning sensors and groups, typically you want the new object to be the sam
 ```powershell
 # Clone all WMI CPU Load sensors to under the device with ID 1001, naming each
 # sensor "CPU"
-$newSensors = Get-Sensor -Tags wmicpu* | Clone-Object 1001 "CPU"
+$newSensors = Get-Sensor -Tags wmicpu* | Clone-Object -DestinationId 1001 "CPU"
 ```
 ```powershell
 # Clone all WMI CPU Load sensors to under the device with ID 1001, naming each
 # sensor "CPU (<deviceName>)"
 $newSensors = Get-Sensor -Tags wmicpu* | foreach {
-    $_ | Clone-Object 1001 "CPU ($($_.Device))"
+    $_ | Clone-Object -DestinationId 1001 "CPU ($($_.Device))"
 }
 ```
 ```powershell
 # Clone the device with ID 1000 into the group or probe with ID 2001 naming the
 # device "dc-2" and setting its hostname to "dc-2.contoso.local"
-$newDevice = Get-Device -Id 1000 | Clone-Object 2001 "dc-2" "dc-2.contoso.local"
+$newDevice = Get-Device -Id 1000 | Clone-Object -DestinationId 2001 "dc-2" "dc-2.contoso.local"
 ```
 If a host is not specified for a device, PrtgAPI will automatically use the `Host` property of the input object.
 
@@ -367,7 +369,7 @@ For scenarios in which you simply wish to copy a `NotificationTrigger` from one 
 
 ```powershell
 # Copy all triggers from the contoso probe to the object with ID 5678
-Get-Probe contoso | Get-Trigger | Clone-Object 5678
+Get-Probe contoso | Get-Trigger | Clone-Object -DestinationId 5678
 ```
 
 #### Clone From
@@ -396,7 +398,7 @@ Depending on the speed of your PRTG install, it may take several seconds for the
 If you wish to disable object resolution, you can specify `-Resolve:$false`. This will cause PrtgAPI to provide a general overview of the cloned object using the information already available to it.
 
 ```powershell
-C:\> Get-Sensor -Id 1001 | Clone-Object 2001 "New Sensor" -Resolve:$false
+C:\> Get-Sensor -Id 1001 | Clone-Object -DestinationId 2001 "New Sensor" -Resolve:$false
 
 Id    Name
 --    ----
