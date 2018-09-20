@@ -328,14 +328,14 @@ By default Add-Group will attempt to resolve the new group created under the par
 Sensors, Devices, Groups and Triggers can be cloned with PrtgAPI via the `Clone-Object` cmdlet.
 
 `Clone-Object` supports two modes of cloning
-* *Clone To*: `<source> | Clone-Object -DestinationId <destination>`
-* *Clone From*: `<destination> | Clone-Object -SourceId <source>`
+* *Clone From*: `<source> | Clone-Object -DestinationId <destination>`
+* *Clone To*: `<destination> | Clone-Object -SourceId <source>`
 
-If neither `-DestinationId` or `-SourceId` are specified (i.e. `$obj | Clone-Object 1234`) `Clone-Object` will default to *Clone To* mode.
+If neither `-DestinationId` or `-SourceId` are specified (i.e. `$obj | Clone-Object 1234`) `Clone-Object` will default to *Clone From* mode.
 
-#### Clone To
+#### Clone From
 
-In *Clone To* mode, one or more source objects are cloned to a specified destination ID
+In *Clone From* mode, one or more source objects are cloned *from* somewhere *to* a specified destination ID
 
 ```powershell
 # Clone a ping sensor into the device with ID 1001
@@ -372,16 +372,16 @@ For scenarios in which you simply wish to copy a `NotificationTrigger` from one 
 Get-Probe contoso | Get-Trigger | Clone-Object -DestinationId 5678
 ```
 
-#### Clone From
+#### Clone To
 
-In *Clone From* mode, a single sensor, device or group is cloned to one or more probes, groups or devices.
+In *Clone To* mode, a single sensor, device or group is cloned *to* one or more probes, groups or devices.
 
 ```powershell
 # Clone the sensor with ID 2002 to all of your Exchange Servers
 Get-Device *exch* | Clone-Object -SourceId 2002
 ```
 
-When operating in *Clone From* mode, you'll typically be cloning your source object similar to those you'll be cloning to (i.e. you created a sensor on one Exchange Server, now want to copy it to all the others). To avoid creating duplicate sensors, you should filter out the parent of the object you're cloning from
+When operating in *Clone To* mode, you'll typically be cloning your source object similar to those you'll be cloning to (i.e. you created a sensor on one Exchange Server, now want to copy it to all the others). To avoid creating duplicate sensors, you should filter out the parent of the object you're cloning from
 
 ```powershell
 # Clone the sensor with ID 2002 from the Exchange Server named exch-1
