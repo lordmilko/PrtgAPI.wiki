@@ -92,6 +92,8 @@ LastValue        : 1169711104
 Get-Sensor | foreach { $_ | Get-Channel | Add-Member SensorName $_.Name -PassThru }
 ```
 
+For information on modifying the properties of a channel, please see [[Property Manipulation]]
+
 ## See Also
 
 * [[Sensors]]
