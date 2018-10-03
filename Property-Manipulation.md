@@ -44,6 +44,8 @@ var query = client.GetObjectProperty(1001, ObjectProperty.SqlServerQuery);
 
 Values returned by `GetObjectProperty` will always be of their true type, as defined by the `SensorSettings`/`DeviceSettings`/`GroupSettings`/`ProbeSettings` objects returned by `Get<object>Properties`. If you know the true type of the value you are retrieving, you can instead call `GetObjectProperty<T>` to have PrtgAPI cast the returned value for you. Attempting to cast a value to anything other than its true type will generate an exception stating the actual type that was expected.
 
+When retrieving individual object properties, please note that if your PRTG server is not in English and you attempt to retrieve an individual property that does not exist on the target object, due to limitations of the PRTG API you may receive a deserialization error or the string "(Property does not exist)" in your server's native language.
+
 Channel objects do not have a separate method for retrieving their properties, as these details are included in the standard channel response. For more information on retrieving channels, please see [[Channels]].
 
 ### Modifying Properties
@@ -128,6 +130,8 @@ When retrieving *option properties*, by default PRTG will return the internal nu
 var rights = client.GetObjectPropertyRaw(1001, "sshelevatedrights", true);
 ```
 
+When retrieving individual object properties, please note that if your PRTG server is not in English and you attempt to retrieve an individual property that does not exist on the target object, due to limitations of the PRTG API you may receive the string "(Property does not exist)" in your server's native language.
+
 Properties can be modified using their raw names via the `SetObjectPropertyRaw` method.
 ```c#
 client.SetObjectPropertyRaw(1001, "name_", "New Name!");
@@ -184,6 +188,8 @@ Certain properties (often fields considered "read-only") can only be retrieved b
 C:\> Get-Sensor -Id 1001 | Get-ObjectProperty SqlServerQuery
 CalculateUptime.sql
 ```
+
+When retrieving individual object properties, please note that if your PRTG server is not in English and you attempt to retrieve an individual property that does not exist on the target object, due to limitations of the PRTG API you may receive a deserialization error or the string "(Property does not exist)" in your server's native language.
 
 Object properties currently supported by PrtgAPI are documented across several PowerShell help articles. For more information, please see the following documents
 
@@ -278,6 +284,8 @@ C:\> Get-Probe -Count 1 | Get-ObjectProperty -RawProperty sshelevatedrights -Tex
 
 Run the command as the user connecting (default)
 ```
+
+When retrieving individual object properties, please note that if your PRTG server is not in English and you attempt to retrieve an individual property that does not exist on the target object, due to limitations of the PRTG API you may receive the string "(Property does not exist)" in your server's native language.
 
 Property values can be modified via their raw names by passing the `-RawProperty` and `-RawValue` parameters to `Set-ObjectProperty`
 
