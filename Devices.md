@@ -208,20 +208,20 @@ Note that PrtgAPI implements special traversal behavior when requesting child de
 PrtgAPI supports the retrieval of device system information (including hardware, software, processes, services, etc) via the `Get-SystemInfo` cmdlet
 
 ```powershell
-C:\> Get-SystemInfo -Id 1001 -Type Hardware
+C:\> Get-SystemInfo -Id 1001 Hardware
 
 Name                       DeviceId   Class            State  Capacity   SerialNumber
 ----                       --------   -----            -----  --------   ------------
-\\.\PHYSICALDRIVE0         40         DiskDrive        OK
-Intel(R) Xeon(R) CPU X...  40         Processor        OK                Intel64 Fami...
-Microsoft ISATAP Adapter   40         NetworkAdapter
-Microsoft Kernel Debug...  40         NetworkAdapter
-Microsoft Print to PDF     40         Printer          Unknown
+\\.\PHYSICALDRIVE0         1001       DiskDrive        OK
+Intel(R) Xeon(R) CPU X...  1001       Processor        OK                Intel64 Fami...
+Microsoft ISATAP Adapter   1001       NetworkAdapter
+Microsoft Kernel Debug...  1001       NetworkAdapter
+Microsoft Print to PDF     1001       Printer          Unknown
 ...
 ```
 If more than one `-Type` is specified, `Get-SystemInfo` will wrap info results up in a `PSObject`. If no `-Type` is specified, all types will be retrieved.
 ```powershell
-C:\> Get-Device -Count 1 | Get-SystemInfo -Id 1001
+C:\> Get-Device -Count 1 | Get-SystemInfo
 
 System    : {Bios Serial Number, vmxnet3 Ethernet Adapter, vmxnet3 Ether...
 Software  : {Microsoft Visual C++ 2008 Redistributable - x64 9...
