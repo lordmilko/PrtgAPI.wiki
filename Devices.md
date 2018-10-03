@@ -75,9 +75,8 @@ var devices = client.GetDevices(filters);
 
 ```c#
 //Get all sensors for all devices that have the "chicago" tag
-var sensors = client.GetDevices(Property.Tags, FilterOperator.Contains, "chicago").SelectMany(
-    device => client.GetSensors(Property.ParentId, device.Id)
-);
+var sensors = client.GetDevices(Property.Tags, FilterOperator.Contains, "chicago")
+    .SelectMany(device => client.GetSensors(Property.ParentId, device.Id));
 ```
 
 ### System Information
@@ -215,7 +214,7 @@ C:\> Get-SystemInfo -Id 1001 Hardware
 Name                       DeviceId   Class            State   Capacity   SerialNumber
 ----                       --------   -----            -----   --------   ------------
 \\.\PHYSICALDRIVE0         1001       DiskDrive        OK
-Intel(R) Xeon(R) CPU X...  1001       Processor        OK                Intel64 Fami...
+Intel(R) Xeon(R) CPU X...  1001       Processor        OK                 Intel64 Fami...
 Microsoft ISATAP Adapter   1001       NetworkAdapter
 Microsoft Kernel Debug...  1001       NetworkAdapter
 Microsoft Print to PDF     1001       Printer          Unknown
