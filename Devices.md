@@ -212,8 +212,8 @@ PrtgAPI supports the retrieval of device system information (including hardware,
 ```powershell
 C:\> Get-SystemInfo -Id 1001 Hardware
 
-Name                       DeviceId   Class            State  Capacity   SerialNumber
-----                       --------   -----            -----  --------   ------------
+Name                       DeviceId   Class            State   Capacity   SerialNumber
+----                       --------   -----            -----   --------   ------------
 \\.\PHYSICALDRIVE0         1001       DiskDrive        OK
 Intel(R) Xeon(R) CPU X...  1001       Processor        OK                Intel64 Fami...
 Microsoft ISATAP Adapter   1001       NetworkAdapter
