@@ -69,9 +69,33 @@ var logs = client.GetLogs(2034, endDate: DateTime.AddDays(-3), count: 400);
 var logs = client.GetLogs(3015, RecordAge.LastMonth, status: LogStatus.Disconnected);
 ```
 
-Logs are always retrieved ordered from newest to oldest. As such, when specifying date ranges, the "start date" is the point in time closest to now you want to retrieve records *from*, and the "end date" is the point in time furthest away from now you want to retrieve records *to*. Note that the PRTG API actually inverts this, with the "start date" of logs as the point in time *furthest* away from now, and the "end date" as the point in time *closest* to now. As logs are ordered from newest to oldest however, this is very confusing. Keep this in mind in the event you ever wish to interface with the underlying API.
+If you wish to continuously display new logs as they are created, this can be achieved via the `WatchLogs` method.
 
-Note that when streaming in parallel, logs will be ordered according to the speed at which they are returned. If you wish to stream logs that are already in the proper order, you must stream serially by specifying `serial: true`.
+```c#
+var logs = client.WatchLogs(status: new[]{LogStatus.Connected, LogStatus.Disconnected});
+
+foreach (var log in logs)
+{
+    Console.WriteLine("Probe {log.Name} {log.Status} at {log.DateTime}"
+}
+```
+
+Unlike other `GetLogs` methods, logs returned from `WatchLogs` are always ordered *oldest to newest*.
+
+By default, `WatchLogs` will poll for new logs once every second. `WatchLogs` will continue to request new logs from PRTG until one of the following conditions is met
+* You stop enumerating the collection (while `WatchLogs` isn't waiting for a new log)
+* The optional `progressCallback` parameter returns `false`
+* The optional `CancellationToken` is cancelled via its `CancellationTokenSource`
+
+PrtgAPI always ensures the meaning of `startDate` and `endDate` mirror the direction with which results are displayed. This contrasts with the underlying PRTG API where the items you ask to "end" with end up being displayed "first". Please keep this in mind in the event you are debugging with `PrtgClient.OnLogVerbose`.
+
+|               | GetLogs           | WatchLogs         | PRTG API          |
+| ------------- | ----------------- | ----------------- | ----------------- |
+| **Output**    | Newest -> Oldest  | Oldest -> Newest  | Newest -> Oldest  |
+| **StartDate** | Closest to now    | Furthest from now | Furthest from now |
+| **EndDate**   | Furthest from now | N/A               | Closest to now    |
+
+Note that when streaming in parallel (with `StreamLogs`), logs will be ordered according to the speed at which they are returned. If you wish to stream logs that are already in the proper order, you must stream serially by specifying `serial: true`.
 
 ### Sensor History
 
@@ -180,7 +204,7 @@ DateTime              Id    Name    Device  Status            Message
 # Retrieve the last 5000 logs from the device named "dc-1"
 Get-Device dc-1 | Get-ObjectLog -count 5000
 ```
-`Get-ObjectLog` allows specifying date ranges to retrieve logs from via the `-StartDate` and `-EndDate` parameters as well as the `-Since` parameter.
+`Get-ObjectLog` allows specifying date ranges to retrieve logs from via the `-StartDate` and `-EndDate` parameters as well as the `-Period` parameter.
 
 By specifying a `-EndDate` it is possible to limit results between now and a specified time.
 
@@ -196,24 +220,24 @@ By specifying a `-StartDate` it is possible to limit results to from before a pa
 Get-ObjectLog -StartDate (get-date).AddDays(-1)
 ```
 
-The `-Since` parameter allows you to retrieve all logs between now and a predefined time period.
+The `-Period` parameter allows you to retrieve all logs between now and a predefined time period.
 
 ```powershell
 # Retrieve all logs from all probes whose name contains "contoso" for the last 30 days
-Get-Probe *contoso* | Get-ObjectLog -Since LastMonth
+Get-Probe *contoso* | Get-ObjectLog -Period LastMonth
 ```
 
-If you wish to retrieve all logs ever, you can specify `-Since AllTime`
+If you wish to retrieve all logs ever, you can specify `-Period All`
 
 ```powershell
 # Retrieve all logs ever on all probes whose name contains "contoso"
-Get-Probe *contoso* | Get-ObjectLog -Since AllTime
+Get-Probe *contoso* | Get-ObjectLog -Period All
 ```
 Logs can be filtered to those containing certain status types using the `-Status` parameter.
 
 ```powershell
 # How long did that internet outage on the Contoso Head Office last for yesterday?
-C:\> Get-Probe "Contoso (Head Office)" | Get-ObjectLog -Status Connected,Disconnected -Since Yesterday
+C:\> Get-Probe "Contoso (Head Office)" | Get-ObjectLog -Status Connected,Disconnected -Period Yesterday
 
 DateTime              Id    Name                  Device  Status         Message
 --------              --    ----                  ------  ------         -------
@@ -231,7 +255,15 @@ Get-ObjectLog "probe health" -Count 3
 Get-ObjectLog "probe health" | select -first 3
 ```
 
-Logs are always retrieved ordered from newest to oldest. As such, when specifying date ranges, the "start date" is the point in time closest to now you want to retrieve records *from*, and the "end date" is the point in time furthest away from now you want to retrieve records *to*. Note that the PRTG API actually inverts this, with the "start date" of logs as the point in time *furthest* away from now, and the "end date" as the point in time *closest* to now. As logs are ordered from newest to oldest however, this is very confusing. Keep this in mind in the event you specify `-Verbose` to `Get-ObjectLog`, as your start and end date values will actually be the other way around.
+Logs can be continuously monitored on an object by specifying the `-Wait` parameter. When `-Wait` is specified, `Get-ObjectLog` will continuously poll PRTG for new logs according to a specified `-Interval` (default: 1 second), returning logs in order from *oldest to newest*. A `-StartDate` can optionally be specified to show logs before the current date and time before `Get-ObjectLog` begins to wait for new records. Note that as `-Wait` causes logs to ordered from oldest to newest, the meaning of `-StartDate` is flipped to mean the point in time *furthest away from now*.
+
+PrtgAPI always ensures the meaning of `-StartDate` and `-EndDate` mirror the direction with which results are displayed. This contrasts with the underlying PRTG API where the items you ask to "end" with end up being displayed "first". Please keep this in mind in the event you are debugging with the `-Verbose` parameter.
+
+|               | Normal            | -Wait             | PRTG API          |
+| ------------- | ----------------- | ----------------- | ----------------- |
+| **Output**    | Newest -> Oldest  | Oldest -> Newest  | Newest -> Oldest  |
+| **StartDate** | Closest to now    | Furthest from now | Furthest from now |
+| **EndDate**   | Furthest from now | N/A               | Closest to now    |
 
 While `Get-ObjectLog` does support the `-Filter` parameter, PRTG ignores most filter properties that are specified on log objects. For filtering on properties without native parameters (`-Status`, `-Name`, etc) it is recommended to filter client side with `Where-Object` instead.
 
