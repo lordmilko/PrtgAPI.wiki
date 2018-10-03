@@ -100,6 +100,8 @@ When you only require a specific type of system information, it is recommended t
 var processes = client.GetSystemInfo<DeviceProcessInfo>(2001).Select(p => p.Name);
 ```
 
+PRTG automatically updates device system information once every 24 hours. Please note that not all devices may support providing system information, and may not support all providing all information types.
+
 ## PowerShell
 
 ### Basic Requests
@@ -231,6 +233,8 @@ Users     : {PRTG-1\ANONYMOUS LOGON, PRTG-1\DWM-1, PRTG-1\DWM-2...
 Processes : {System Idle Process (PID: 0), System (PID: 4), winlogon.exe...
 Services  : {AJRouter, ALG, AppIDSvc, Appinfo...}
 ```
+
+PRTG automatically updates device system information once every 24 hours. Please note that not all devices may support providing system information, and may not support all providing all information types.
 
 ## See Also
 
