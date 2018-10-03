@@ -2,9 +2,11 @@
 * [C#](#c)
     * [Basic Requests](#basic-requests)
     * [Advanced Filtering](#advanced-filtering)
+    * [System Information](#system-information)
 * [PowerShell](#powershell)
     * [Basic Requests](#basic-requests-1)
     * [Advanced Filtering](#advanced-filtering-1)
+    * [System Information](#system-information-1)
 
 ## C&#35;
 
@@ -76,6 +78,26 @@ var devices = client.GetDevices(filters);
 var sensors = client.GetDevices(Property.Tags, FilterOperator.Contains, "chicago").SelectMany(
     device => client.GetSensors(Property.ParentId, device.Id)
 );
+```
+
+### System Information
+
+PrtgAPI supports the retrieval of device system information (including hardware, software, processes, services, etc) via the `GetSystemInfo` method
+
+```c#
+//Retrieve all info from the object with ID 1001
+var info = client.GetSystemInfo(1001);
+```
+
+PrtgAPI provides several `GetSystemInfo` overloads for retrieving system information
+* `GetSystemInfo(int)`: retrieve all system information for an object
+* `GetSystemInfo<T>(int)`: retrieve a specific type of system info based on its object type (such as `DeviceHardwareInfo`)
+* `GetSystemInfo(int, SystemInfoType)`: retrieve a specific type of system info based on its enum type (such as `SystemInfoType.Hardware`)
+
+When you only require a specific type of system information, it is recommended to use `GetSystemInfo<T>` for maximum performance.
+
+```c#
+var processes = client.GetSystemInfo<DeviceProcessInfo>(2001).Select(p => p.Name);
 ```
 
 ## PowerShell
@@ -180,6 +202,35 @@ For more information on `New-SearchFilter` see [[Filters]]
 `Device` objects can also be used as the input to cmdlets (including cmdlets retrieving sensors and manipulating state). For more information see the _See Also_ section below.
 
 Note that PrtgAPI implements special traversal behavior when requesting child devices belonging to group objects. For more information, see [Group Recursion](Groups#group-recursion-1).
+
+### System Information
+
+PrtgAPI supports the retrieval of device system information (including hardware, software, processes, services, etc) via the `Get-SystemInfo` cmdlet
+
+```powershell
+C:\> Get-SystemInfo -Id 1001 -Type Hardware
+
+Name                       DeviceId   Class            State  Capacity   SerialNumber
+----                       --------   -----            -----  --------   ------------
+\\.\PHYSICALDRIVE0         40         DiskDrive        OK
+Intel(R) Xeon(R) CPU X...  40         Processor        OK                Intel64 Fami...
+Microsoft ISATAP Adapter   40         NetworkAdapter
+Microsoft Kernel Debug...  40         NetworkAdapter
+Microsoft Print to PDF     40         Printer          Unknown
+...
+```
+If more than one `-Type` is specified, `Get-SystemInfo` will wrap info results up in a `PSObject`. If no `-Type` is specified, all types will be retrieved.
+```powershell
+C:\> Get-Device -Count 1 | Get-SystemInfo -Id 1001
+
+System    : {Bios Serial Number, vmxnet3 Ethernet Adapter, vmxnet3 Ether...
+Software  : {Microsoft Visual C++ 2008 Redistributable - x64 9...
+            Redistributable - x86 9.0.30729.4148, PRTG Network Monitor...
+Hardware  : {\\.\PHYSICALDRIVE0, Intel(R) Xeon(R) CPU X5650 @ 2.10GHz,...
+Users     : {PRTG-1\ANONYMOUS LOGON, PRTG-1\DWM-1, PRTG-1\DWM-2...
+Processes : {System Idle Process (PID: 0), System (PID: 4), winlogon.exe...
+Services  : {AJRouter, ALG, AppIDSvc, Appinfo...}
+```
 
 ## See Also
 
