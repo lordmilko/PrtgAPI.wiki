@@ -18,6 +18,13 @@ client.GetSensors();
 
 Synchronous requests are ideal when writing a Console Application, or some other application where the PRTG processing has a thread to itself. Synchronous requests use an asynchronous `HttpClient` internally, however return to synchronous methods as soon as the request has completed.
 
+When executing methods that take request parameters (such as `GetSensors`) as well as potentially long running methods (such as `GetSensorTargets`) it is possible to specify an optional `CancellationToken` to abort execution from another thread.
+
+```c#
+//Request sensor targets in conjunction with a CancellationTokenSource
+var targets = client.Targets.GetSensorTargets(1001, "vmwaredatastoreextern", token: cts.Token);
+```
+
 All PowerShell cmdlets operate as synchronous requests.
 
 ### Batch
@@ -71,6 +78,12 @@ Asynchronous requests are implemented using `await`/`async`. All internal async 
 
 ```c#
 var sensors = await client.GetSensorsAsync();
+```
+
+All asynchronous methods support specifying an optional `CancellationToken`. Methods that contain any optional parameters will also contain an optional `CancellationToken` parameter, while all others will contain a separate `CancellationToken` specific overload.
+
+```c#
+var sensors = await client.GetSensorsAsync(cts.Token);
 ```
 
 ## Stream
