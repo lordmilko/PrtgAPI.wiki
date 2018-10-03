@@ -259,7 +259,7 @@ Logs can be continuously monitored on an object by specifying the `-Wait` parame
 
 PrtgAPI always ensures the meaning of `-StartDate` and `-EndDate` mirror the direction with which results are displayed. This contrasts with the underlying PRTG API where the items you ask to "end" with end up being displayed "first". Please keep this in mind in the event you are debugging with the `-Verbose` parameter.
 
-|               | Normal            | -Wait             | PRTG API          |
+|               | Normal            | Wait              | PRTG API          |
 | ------------- | ----------------- | ----------------- | ----------------- |
 | **Output**    | Newest -> Oldest  | Oldest -> Newest  | Newest -> Oldest  |
 | **StartDate** | Closest to now    | Furthest from now | Furthest from now |
