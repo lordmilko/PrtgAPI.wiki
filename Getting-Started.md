@@ -32,6 +32,8 @@ If you wish to use your PassHash instead of your password, you can instruct the 
 var client = new PrtgClient("prtg.example.com", "username", "123456", AuthMode.PassHash);
 ```
 
+PrtgAPI provides a number of request types that can be used for interfacing with PRTG. At a minimum, all methods provide synchronous and asynchronous overloads. For more information, see [[Requests]].
+
 ### Session Management
 
 Depending on the performance of your PRTG install, PRTG may time out while handling a request, causing your program to throw an exception. You can tell PrtgAPI to automatically retry timed out requests by specifying the `RetryCount` and `RetryDelay` properties of your `PrtgClient`.
