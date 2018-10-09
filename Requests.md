@@ -1,4 +1,4 @@
-PrtgAPI supports four types of requests
+### Contents
 
 * [C#](#c)
     * [Synchronous](#synchronous)
@@ -11,6 +11,8 @@ PrtgAPI supports four types of requests
     * [PassThru](#passthru-powershell-only)
 
 ## C&#35;
+
+PrtgAPI supports four types of requests
 
 ### Synchronous
 
