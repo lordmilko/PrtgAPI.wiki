@@ -1,14 +1,18 @@
 PrtgAPI supports four types of requests
 
-* [Synchronous](#synchronous)
-    * [Batch](#batch)
-    * [PassThru](#passthru)
-* [Asynchronous](#asynchronous)
-* [Stream](#stream)
-* [Query](#query)
-    * [Strict](#strict)
+* [C#](#c)
+    * [Synchronous](#synchronous)
+    * [Asynchronous](#asynchronous)
+    * [Stream](#stream)
+    * [Query](#query)
+        * [Strict](#strict)
+* [PowerShell](#powershell)
+    * [Batch](#batch-powershell-only)
+    * [PassThru](#passthru-powershell-only)
 
-## Synchronous
+## C&#35;
+
+### Synchronous
 
 Synchronous requests block the current thread until their results have returned
 
@@ -27,52 +31,7 @@ var targets = client.Targets.GetSensorTargets(1001, "vmwaredatastoreextern", tok
 
 All PowerShell cmdlets operate as synchronous requests.
 
-### Batch
-
-Certain operations allow you to operate against multiple Object IDs in a single request. This can provide a substantial performance improvement over executing an individual request for each item. Care should be taken when processing multiple operations in a single request, as there will be a much shorter time frame during which execution can be aborted in the event you have made a mistake.
-
-```c#
-// Pause the objects with IDs 1001, 1002 and 1003 forever
-client.PauseObject(new[] {1001, 1002, 1003});
-```
-
-All [State](State-Manipulation) and [[Property Manipulation]] cmdlets as well as `Rename-Object` operate in batch mode by default. This can be overridden by specifying `-Batch:$false`
-
-```powershell
-# Pause the sensors with IDs 1001, 1002 and 1003 forever, one at a time
-Get-Sensor -Id 1001,1002,1003 | Pause-Object -Forever -Batch:$false
-```
-
-If `Remove-Object` is invoked with `-Force` and `-Batch:$false` has not otherwise been specified, `Remove-Object` will automatically enable batch mode to speed up the request. If `Remove-Object` is invoked without any parameters, PrtgAPI will prompt for confirmation and execute removal one by one.
-
-```powershell
-# Batch
-Get-Sensor ping | Remove-Object -Force
-
-# Serial
-Get-Sensor ping | Remove-Object -Force -Batch:$false
-
-# Prompt (Serial)
-Get-Sensor ping | Remove-Object
-```
-
-PrtgAPI will process up to 1500 objects per request. If more than 1500 objects are detected, PrtgAPI will split the request into multiple batches (1501 objects = 2 requests, 3001 objects = 3 requests, etc)
-
-### PassThru
-
-When piping commands together in PowerShell, it is sometimes desirable to perform *multiple operations* against a single source object (for example, unpausing an object and then refreshing it). While this can be achieved by executing multiple separate commands, it is also possible to perform multiple operations in a *single command* via the `-PassThru` parameter.
-
-When `-PassThru` is specified, PrtgAPI will output the input object of a cmdlet for use in the next cmdlet in the pipeline.
-
-```powershell
-# Resume and refresh all paused WMI CPU Load sensors
-Get-Sensor -Tags wmicpu* -Status Paused | Resume-Object -PassThru | Refresh-Object
-```
-Objects are output from operation cmdlets as they are processed. As such, when operating in Batch Mode, objects will be output to the next cmdlet only after all input objects have been read.
-
-Note that when executing in `-PassThru` mode, PrtgAPI always outputs the *original* `object` that was piped into the cmdlet. This is due to the fact that API requests are handled asynchronously by PRTG; as such, by the time a request has completed, there is no guarantee that the target object has updated when you attempt to re-retrieve it.
-
-## Asynchronous
+### Asynchronous
 
 Asynchronous requests are implemented using `await`/`async`. All internal async calls are decorated with `ConfigureAwait(false)`, and so are safe to use in Synchronization Contexts (such as WinForms and ASP.NET)
 
@@ -86,7 +45,7 @@ All asynchronous methods support specifying an optional `CancellationToken`. Met
 var sensors = await client.GetSensorsAsync(cts.Token);
 ```
 
-## Stream
+### Stream
 
 Stream requests allow you to process data from PRTG as it is returned, instead of waiting for all of the data to come back at once. This is performed by splitting large requests up into several smaller requests and returning the responses to the caller in the order they come in.
 
@@ -127,7 +86,7 @@ Stream requests are supported on the following object types
 * [Logs](Historical-Information#logs)
 * [Sensor History](Historical-Information#sensor-history)
 
-## Query
+### Query
 
 PrtgAPI implements a custom LINQ Provider, allowing complex API requests to be defined *as part of the language*, rather than having to specify `enum` values and `SearchFilter` objects to request parameters.
 
@@ -157,7 +116,7 @@ var unambiguousResults = client.QuerySensors().Where(s => s.Id > 4000).Skip(1);
 
 If you are interested to learn more about how queries work, see [[Query]]
 
-### Strict
+#### Strict
 
 By default, PrtgAPI tries to *give you what you want*. It is extremely permissible with what it will accept in an expression; barring manual `Expression` tree construction, PrtgAPI will accept any `IQueryable` expression considered legal by the compiler. However, in order to achieve this freedom PrtgAPI will freely disregard parts of your expression if it determines they cannot be executed server side, opting instead to filter a broader set of results client side.
 
@@ -218,3 +177,50 @@ The following table outlines expressions that cannot be executed server side. In
 | Unsupported filters            | `.Where(l => l.Name == "Ping")`                                     |
 | Multiple IDs                   | `.Where(l => l.Id == 1001 \|\| l.Id == 1002)`                       |
 | Multiple ranges                | `.Where(l => l.DateTime > a && l.DateTime < b \|\| l.DateTime < c)` |
+
+## PowerShell
+
+### Batch
+
+Certain operations allow you to operate against multiple Object IDs in a single request. This can provide a substantial performance improvement over executing an individual request for each item. Care should be taken when processing multiple operations in a single request, as there will be a much shorter time frame during which execution can be aborted in the event you have made a mistake.
+
+```c#
+// Pause the objects with IDs 1001, 1002 and 1003 forever
+client.PauseObject(new[] {1001, 1002, 1003});
+```
+
+All [State](State-Manipulation) and [[Property Manipulation]] cmdlets as well as `Rename-Object` operate in batch mode by default. This can be overridden by specifying `-Batch:$false`
+
+```powershell
+# Pause the sensors with IDs 1001, 1002 and 1003 forever, one at a time
+Get-Sensor -Id 1001,1002,1003 | Pause-Object -Forever -Batch:$false
+```
+
+If `Remove-Object` is invoked with `-Force` and `-Batch:$false` has not otherwise been specified, `Remove-Object` will automatically enable batch mode to speed up the request. If `Remove-Object` is invoked without any parameters, PrtgAPI will prompt for confirmation and execute removal one by one.
+
+```powershell
+# Batch
+Get-Sensor ping | Remove-Object -Force
+
+# Serial
+Get-Sensor ping | Remove-Object -Force -Batch:$false
+
+# Prompt (Serial)
+Get-Sensor ping | Remove-Object
+```
+
+PrtgAPI will process up to 1500 objects per request. If more than 1500 objects are detected, PrtgAPI will split the request into multiple batches (1501 objects = 2 requests, 3001 objects = 3 requests, etc)
+
+### PassThru
+
+When piping commands together in PowerShell, it is sometimes desirable to perform *multiple operations* against a single source object (for example, unpausing an object and then refreshing it). While this can be achieved by executing multiple separate commands, it is also possible to perform multiple operations in a *single command* via the `-PassThru` parameter.
+
+When `-PassThru` is specified, PrtgAPI will output the input object of a cmdlet for use in the next cmdlet in the pipeline.
+
+```powershell
+# Resume and refresh all paused WMI CPU Load sensors
+Get-Sensor -Tags wmicpu* -Status Paused | Resume-Object -PassThru | Refresh-Object
+```
+Objects are output from operation cmdlets as they are processed. As such, when operating in Batch Mode, objects will be output to the next cmdlet only after all input objects have been read.
+
+Note that when executing in `-PassThru` mode, PrtgAPI always outputs the *original* `object` that was piped into the cmdlet. This is due to the fact that API requests are handled asynchronously by PRTG; as such, by the time a request has completed, there is no guarantee that the target object has updated when you attempt to re-retrieve it.
