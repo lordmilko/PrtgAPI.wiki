@@ -87,7 +87,7 @@ Examples of types that implement `IEventObject` include
 
 PRTG's most common objects (sensors, devices, groups, probes, etc) are modeled in a type hierarchy used to limit the number of times properties that are shared across multiple types need to be defined (for example, both groups and probes will have a `TotalDevices` property).
 
-Due to the way that properties are split between types, the most perfect way to define all properties would be via multiple inheritance. As C# does not support multiple inheritance however, PrtgAPI does the best it can to define as many properties in a single base class as possible. To avoid any confusion, PrtgAPI names these base classes according to the types that will inherit from them
+Due to the way that properties are split between types, the most perfect way to define all properties would be via multiple inheritance. As C# does not support multiple inheritance however, PrtgAPI does the best it can to define as many properties in a single base class as possible. To avoid any confusion, PrtgAPI names these base classes according to the types that inherit from them
 
 ```c#
 class PrtgObject : IPrtgObject
