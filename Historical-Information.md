@@ -117,7 +117,7 @@ var history = client.GetSensorHistory(1041, 0, DateTime.Now.AddHours(-2), DateTi
 Due to limitations of the PRTG API, channels that contain value lookups will only display their lookup names when an average of 0 is specified. However, PRTG will also only include Downtime information when an average is specified that is *not 0*. As such, care should be taken when considering the average to use based on the desired use case. To manually specify the true interval of a sensor, specify the `Interval.TotalSeconds`
 
 ```c#
-var sensor = client.GetSensors(Property.Id, 1041).Single();
+var sensor = client.GetSensor(1041);
 var history = client.GetSensorHistory(sensor.Id, (int)sensor.Interval.TotalSeconds);
 ```
 
