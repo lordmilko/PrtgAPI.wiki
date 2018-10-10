@@ -9,7 +9,7 @@ In PrtgAPI, objects returned from PRTG servers including logs, sensors, channels
 
 There are two types of objects that can be returned by a PrtgAPI request:
 * *Nodes* of the PRTG Network Monitor tree hierarchy
-* *Models* used to encapsulate miscellaneous collections of data
+* *Models* used to describe details *about nodes*
 
 *Nodes* represent "true objects" that exist within PRTG, including logs, sensors, channels and notification triggers, whereas *Models* represent more miscellaneous items, such as sensor totals, supported notification trigger types and system status reports.
 
