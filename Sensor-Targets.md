@@ -117,7 +117,7 @@ Get-VeeamBackupStatus.ps1  Script
 For added convenience, `Get-SensorTarget` can automatically create a set of sensor parameters for you by specifying the `-Parameters` parameter (alias: `-Params`)
 
 ```powershell
-# Using Get-SensorTarget the awesome way!
+# Using Get-SensorTarget the slightly faster way
 C:\> Get-Device -Id 2002 | Get-SensorTarget ExeXml *veeam* -Params
 
 ExeFile                    : Get-VeeamBackupStatus.ps1
