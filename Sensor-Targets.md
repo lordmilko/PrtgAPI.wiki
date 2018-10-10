@@ -152,7 +152,7 @@ C:\> $params = $device | Get-SensorTarget WmiService -Params
 C:\> $device | Add-Sensor $params
 ```
 
-Sensor Parameters created by `Get-SensorTarget` have a special internal property that records the `Device` the parameters were originally created for. If you don't wish to modify your parameters created by `Get-SensorTarget` before applying them to your device, you can pass these parameters directly to `Add-Sensor`
+Sensor Parameters created by `Get-SensorTarget` record the `Device` the parameters were originally created for in their special `Source` field. If you don't wish to modify your parameters created by `Get-SensorTarget` before applying them to your device, you can pass these parameters directly to `Add-Sensor`
 
 ```powershell
 # The fastest way to use Get-SensorTarget
