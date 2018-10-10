@@ -36,7 +36,7 @@ var logs = client.StreamLogs();
 
 foreach (var log in logs)
 {
-    Console.WriteLine("{log.Name}: {log.Message}");
+    Console.WriteLine($"{log.Name}: {log.Message}");
 }
 ```
 
@@ -76,7 +76,7 @@ var logs = client.WatchLogs(status: new[]{LogStatus.Connected, LogStatus.Disconn
 
 foreach (var log in logs)
 {
-    Console.WriteLine("Probe {log.Name} {log.Status} at {log.DateTime}"
+    Console.WriteLine($"Probe {log.Name} {log.Status} at {log.DateTime}"
 }
 ```
 
