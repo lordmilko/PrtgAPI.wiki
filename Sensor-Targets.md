@@ -159,7 +159,7 @@ Sensor Parameters created by `Get-SensorTarget` record the `Device` the paramete
 C:\ Get-Device -Id 2002 | Get-SensorTarget WmiService *prtg* -Params | Add-Sensor
 ```
 
-Parameters created normally through `New-SensorParameters` cannot be piped to `Add-Sensor` in this way, and instead should be specified as argument to an `Add-Sensor` call that has piped from one or more devices (for usage examples see [Sensor Creation](Object-Creation#sensor-creation-1).
+Parameters created normally through `New-SensorParameters` cannot be piped to `Add-Sensor` in this way, and instead should be specified as argument to an `Add-Sensor` call that has piped from one or more devices (for usage examples see [Sensor Creation](Object-Creation#sensor-creation-1)).
 
 ### Unsupported Types
 
