@@ -87,7 +87,7 @@ By default, `WatchLogs` will poll for new logs once every second. `WatchLogs` wi
 * The optional `progressCallback` parameter returns `false`
 * The optional `CancellationToken` is cancelled via its `CancellationTokenSource`
 
-PrtgAPI always ensures the meaning of `startDate` and `endDate` mirror the direction with which results are displayed. This contrasts with the underlying PRTG API where the items you ask to "end" with end up being displayed "first". Please keep this in mind in the event you are debugging with `PrtgClient.OnLogVerbose`.
+PrtgAPI always ensures the meaning of `startDate` and `endDate` mirror the direction with which results are displayed. This contrasts with the underlying PRTG API where the items you ask to "end" with end up being displayed "first". Please keep this in mind in the event you are debugging with `PrtgClient.LogVerbose`.
 
 |               | GetLogs           | WatchLogs         | PRTG API          |
 | ------------- | ----------------- | ----------------- | ----------------- |
