@@ -405,6 +405,8 @@ Id    Name
 3001  New Sensor
 ```
 
+If you wish to suppress the warning message, this can be achieved by specifying `-WarningAction SilentlyContinue`
+
 ### Auto-Discovery
 
 Auto-discovery operations can be batch initiated on devices using the `Start-AutoDiscovery` cmdlet.
