@@ -7,8 +7,8 @@
     * [Query](#query)
         * [Strict](#strict)
 * [PowerShell](#powershell)
-    * [Batch](#batch-powershell-only)
-    * [PassThru](#passthru-powershell-only)
+    * [Batch](#batch)
+    * [PassThru](#passthru)
 
 ## C&#35;
 
