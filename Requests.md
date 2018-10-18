@@ -187,7 +187,7 @@ The following table outlines expressions that cannot be executed server side. In
 Certain operations allow you to operate against multiple Object IDs in a single request. This can provide a substantial performance improvement over executing an individual request for each item. Care should be taken when processing multiple operations in a single request, as there will be a much shorter time frame during which execution can be aborted in the event you have made a mistake.
 
 ```c#
-// Pause the objects with IDs 1001, 1002 and 1003 forever
+// Pause the objects with IDs 1001, 1002 and 1003 forever (C#)
 client.PauseObject(new[] {1001, 1002, 1003});
 ```
 
