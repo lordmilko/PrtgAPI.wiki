@@ -3,7 +3,7 @@ The PrtgAPI project provides a C#/PowerShell library for interfacing with PRTG N
 
 At its core, PrtgAPI does two things
 
-* Serializes API requests
+* Serializes API requests, then
 * Deserializes their resulting responses!
 
 ```powershell
