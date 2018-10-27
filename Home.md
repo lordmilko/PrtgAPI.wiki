@@ -1,8 +1,10 @@
 ## Welcome to PrtgAPI!
-The PrtgAPI project provides a .NET library exposing C# and PowerShell interfaces for
+The PrtgAPI project provides a C#/PowerShell library for interfacing with PRTG Network Monitor.
 
-* Serializion of requests sent to PRTG Servers, and
-* Deserializion of their resulting responses
+At its core, PrtgAPI does two things
+
+* Serializes API requests
+* Deserializes their resulting responses!
 
 ```powershell
 C:\> Get-Sensor ping
@@ -18,13 +20,14 @@ PrtgAPI features complete XmlDoc/Get-Help documentation. For instructions on ins
 
 ## Project Overview
 
-The PrtgAPI repo consists of three projects
+The PrtgAPI repo consists of four projects
 
 * PrtgAPI
 * PrtgAPI.Tests.UnitTests
 * PrtgAPI.Tests.IntegrationTests
+* PrtgAPI.CodeGenerator
 
-_PrtgAPI_ contains the core library, while the _UnitTests_ and _IntegrationTests_ projects contain a variety of tests to validate the functionality of the library.
+_PrtgAPI_ contains the core library, while the _UnitTests_ and _IntegrationTests_ projects contain a variety of tests to validate the functionality of the library. *PrtgAPI.CodeGenerator* provides automatic code generation functionality used when developing PrtgAPI's external interfaces.
 
 Clients are able to interface with PRTG via four types of requests
 
