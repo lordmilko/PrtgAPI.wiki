@@ -186,6 +186,8 @@ Properties we add on *this* `PSObject` will also be appended to any *other* `PSO
 internal PSObject PSObject => psObject;
 ```
 
+### Debugging Expression Trees as C&#35;
+
 ### Inter-Cmdlet Progress
 
 TODO
