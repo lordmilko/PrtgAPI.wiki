@@ -114,11 +114,14 @@ By default, these `Rename-Object` **does not** in *batch mode*. However, if not 
 
 ### Positioning
 
-Objects can be repositioned under their parent using the `Set-ObjectPosition` cmdlet.
+Objects can be repositioned under their parent using the `Set-ObjectPosition` cmdlet. Objects can either be moved to an absolute position or in a specified direction (`Up`, `Down`, `Top`, `Bottom`)
 
 ```powershell
 # Move the sensor with ID 1001 to be second in the list of objects under its parent
 Get-Sensor -Id 1001 | Set-ObjectPosition 2
+
+# Move the sensor with ID 2002 up a single position
+Get-Sensor -Id 2002 | Set-ObjectPosition Up
 ```
 
 If a position goes beyond the bounds of valid positions (e.g. setting a sensor to position 1000 when there are only 100 sensors under the device) PRTG will automatically move the object to the closest valid position (such as last in the list).
