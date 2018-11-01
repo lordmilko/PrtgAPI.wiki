@@ -101,6 +101,14 @@ var processes = client.GetSystemInfo<DeviceProcessInfo>(2001).Select(p => p.Name
 
 PRTG automatically updates device system information once every 24 hours. Please note that not all devices may support providing system information, and may not support providing all information types.
 
+If you wish to force a refresh of system information for a specified device, this can be done via the `RefreshSystemInfo` method
+
+```c#
+client.RefreshSystemInfo(1001, SystemInfoType.Hardware, SystemInfoType.Software);
+```
+
+If no system information types are specified, by default all types will be refreshed. PRTG can refresh up to 24 system information scans at once. If more than 24 scans are requested, these requests will be queued until a slot becomes available.
+
 ## PowerShell
 
 ### Basic Requests
@@ -234,6 +242,14 @@ Services  : {AJRouter, ALG, AppIDSvc, Appinfo...}
 ```
 
 PRTG automatically updates device system information once every 24 hours. Please note that not all devices may support providing system information, and may not support providing all information types.
+
+If you wish to force a refresh of system information for a specified device, this can be done via the `Refresh-SystemInfo` cmdlet
+
+```c#
+Get-Device exch* | Refresh-SystemInfo -Type Hardware,Software
+```
+
+If no system information types are specified, by default all types will be refreshed. PRTG can refresh up to 24 system information scans at once. If more than 24 scans are requested, these requests will be queued until a slot becomes available.
 
 ## See Also
 
