@@ -72,6 +72,16 @@ Value  StringValue
 Sensor ping
 ```
 
+When searching by `-Type`, please note that not all object types may support filtering server side
+
+```powershell
+# No problem
+C:\> Get-Object -Type System,Device
+
+# Does not work; filter client side instead
+C:\> Get-Object -Type ActiveDirectoryUserOrGroup
+```
+
 Objects can be automatically resolved to their most derived `PrtgObject` type by specifying the `-Resolve` parameter
 
 ```powershell
