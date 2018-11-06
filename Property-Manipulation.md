@@ -166,7 +166,7 @@ When modifying raw properties whose values are populated from dropdown lists, th
 client.SetObjectPropertyRaw(1001, "sqlquery_", "test.sql|test.sql||")
 ```
 
-Note: unsupported channel properties cannot be interacted with.
+Note: unsupported channel properties cannot be modified.
 
 ## PowerShell
 
