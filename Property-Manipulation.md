@@ -45,6 +45,12 @@ var query = client.GetObjectProperty(1001, ObjectProperty.SqlServerQuery);
 Values returned by `GetObjectProperty` will always be of their true type, as seen in the 
  members of the `SensorSettings`/`DeviceSettings`/`GroupSettings`/`ProbeSettings` types returned by `Get<object>Properties`. If you know the true type of the value you are retrieving, you can instead call `GetObjectProperty<T>` to have PrtgAPI cast the returned value for you. Attempting to cast a value to anything other than its true type will generate an exception stating the actual type that was expected.
 
+```c#
+// InvalidCastException! SensorSettings.HttpRequestMethod
+// defines this value as being of type HttpRequestMethod?
+var method = client.GetObjectProperty<bool>(2002, ObjectProperty.HttpRequestMethod)
+```
+
 When retrieving individual object properties, please note that if your PRTG server is not in English and you attempt to retrieve an individual property that does not exist on the target object, due to limitations of the PRTG API you may receive a deserialization error or the string "(Property does not exist)" in your server's native language.
 
 Channel objects do not have a separate method for retrieving their properties, as these details are included in the standard channel response. For more information on retrieving channels, please see [[Channels]].
