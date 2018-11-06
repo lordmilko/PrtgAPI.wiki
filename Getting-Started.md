@@ -104,7 +104,7 @@ LogLevel   : Trace, Request
 
 Properties defined on your `PrtgClient` can be modified after your session has been established by accessing your `PrtgClient` directly, or in a more PowerShell friendly manor via the `Set-PrtgClient` cmdlet
 
-```
+```powershell
 Set-PrtgClient -LogLevel All -RetryCount 3
 ```
 
