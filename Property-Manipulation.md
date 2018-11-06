@@ -330,7 +330,7 @@ Get-Sensor -Tags sqlsensor | Set-ObjectProperty -RawProperty sqlquery_ -RawValue
 
 Care should be taken when interacting with raw properties (especially properties involving radio buttons), as specifying invalid values can cause minor corruption to PRTG (such as no item being selected). Any corruption that may occur can be easily rectified in the PRTG UI.
 
-Note: unsupported channel properties cannot be interacted with.
+Note: unsupported channel properties cannot be modified.
 
 ## See Also
 
