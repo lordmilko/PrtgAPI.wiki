@@ -298,7 +298,7 @@ $params.IPVersion = "IPv6"
 Get-Probe contoso | Add-Device $params
 ```
 
-By default Add-Device will attempt to resolve the new device created under the parent object. As PRTG does not return the ID of the created object, PrtgAPI achieves this by diffing the devices present under the parent before and after the device is created. While this is generally very reliable, in the event something or someone else creates another new device with the same name under the parent object in the time period between the first and second diff, PrtgAPI will throw an `ObjectResolutionException` specifying the names and Object IDs of the objects found. If you do not wish to resolve the created object, this behavior can be disabled by specifying `-Resolve:$false`.
+By default `Add-Device` will attempt to resolve the new device created under the parent object. As PRTG does not return the ID of the created object, PrtgAPI achieves this by diffing the devices present under the parent before and after the device is created. While this is generally very reliable, in the event something or someone else creates another new device with the same name under the parent object in the time period between the first and second diff, PrtgAPI will throw an `ObjectResolutionException` specifying the names and Object IDs of the objects found. If you do not wish to resolve the created object, this behavior can be disabled by specifying `-Resolve:$false`.
 
 ### Group Creation
 
