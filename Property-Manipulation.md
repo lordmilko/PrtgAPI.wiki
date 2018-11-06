@@ -43,7 +43,7 @@ var query = client.GetObjectProperty(1001, ObjectProperty.SqlServerQuery);
 ```
 
 Values returned by `GetObjectProperty` will always be of their true type, as seen in the 
- members of the `SensorSettings`/`DeviceSettings`/`GroupSettings`/`ProbeSettings` types returned by `Get<object>Properties`. If you know the true type of the value you are retrieving, you can instead call `GetObjectProperty<T>` to have PrtgAPI cast the returned value for you. Attempting to cast a value to anything other than its true type will generate an exception stating the actual type that was expected.
+ members of the `SensorSettings`/`DeviceSettings`/`GroupSettings`/`ProbeSettings` types returned by `Get<object>Properties`. If you know the true type of the value you are retrieving, you can instead call `GetObjectProperty<T>` to have PrtgAPI cast the returned value for you. Attempting to cast a value to an invalid type will generate an exception stating the actual type that was expected.
 
 ```c#
 // InvalidCastException! SensorSettings.HttpRequestMethod
