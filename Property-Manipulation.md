@@ -42,7 +42,8 @@ Certain properties (often fields considered "read-only") can only be retrieved b
 var query = client.GetObjectProperty(1001, ObjectProperty.SqlServerQuery);
 ```
 
-Values returned by `GetObjectProperty` will always be of their true type, as seen in the `SensorSettings`/`DeviceSettings`/`GroupSettings`/`ProbeSettings` object members returned by `Get<object>Properties`. If you know the true type of the value you are retrieving, you can instead call `GetObjectProperty<T>` to have PrtgAPI cast the returned value for you. Attempting to cast a value to anything other than its true type will generate an exception stating the actual type that was expected.
+Values returned by `GetObjectProperty` will always be of their true type, as seen in the 
+ members of the `SensorSettings`/`DeviceSettings`/`GroupSettings`/`ProbeSettings` types returned by `Get<object>Properties`. If you know the true type of the value you are retrieving, you can instead call `GetObjectProperty<T>` to have PrtgAPI cast the returned value for you. Attempting to cast a value to anything other than its true type will generate an exception stating the actual type that was expected.
 
 When retrieving individual object properties, please note that if your PRTG server is not in English and you attempt to retrieve an individual property that does not exist on the target object, due to limitations of the PRTG API you may receive a deserialization error or the string "(Property does not exist)" in your server's native language.
 
