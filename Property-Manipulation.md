@@ -53,6 +53,8 @@ var method = client.GetObjectProperty<bool>(2002, ObjectProperty.HttpRequestMeth
 
 When retrieving individual object properties, please note that if your PRTG server is not in English and you attempt to retrieve an individual property that does not exist on the target object, due to limitations of the PRTG API you may receive a deserialization error or the string "(Property does not exist)" in your server's native language.
 
+Note due to the way PrtgAPI retrieves object properties, pluralized property methods (`GetSensorProperties`, etc) will throw an `InvalidOperationException` if the current PRTG user has read-only access to the specified object. Singular property methods (`GetObjectProperty`) can always be used regardless of whether the current user has read or write access.
+
 Channel objects do not have a separate method for retrieving their properties, as these details are included in the standard channel response. For more information on retrieving channels, please see [[Channels]].
 
 ### Modifying Properties
@@ -197,6 +199,8 @@ CalculateUptime.sql
 ```
 
 When retrieving individual object properties, please note that if your PRTG server is not in English and you attempt to retrieve an individual property that does not exist on the target object, due to limitations of the PRTG API you may receive a deserialization error or the string "(Property does not exist)" in your server's native language.
+
+Note due to the way PrtgAPI retrieves object properties, attempting to retrieve all type safe object properties (by invoking `Get-ObjectProperty` with no parameters) will cause a non terminating `InvalidOperationException` exception if the current PRTG user has read-only access to the specified object. Singular property parameter sets (`GetObjectProperty -Property`) can always be used regardless of whether the current user has read or write access.
 
 Object properties currently supported by PrtgAPI are documented across several PowerShell help articles. For more information, please see the following documents
 
