@@ -53,6 +53,8 @@ When synchronously retrieving `NotificationAction` objects via the `GetNotificat
 
 `NotificationAction` objects retrieved via asynchronous requests (including `GetNotificationActionsAsync` / `GetNotificationTriggersAsync`) are always loaded immediately so that any secondary requests can be executed in parallel for multiple objects.
 
+Note that if you are currently authenticated with a read only PRTG user, you may not be able to view all notification actions or notification action properties.
+
 ## PowerShell
 
 Notification Actions supported by PRTG can be retrieved via the `Get-NotificationAction` cmdlet
@@ -98,6 +100,8 @@ Enabled     : True
 `Get-NotificationAction` allows filtering by `-Name`, `-Id` and `-Tags`. While `Get-NotificationAction` also supports the use of advanced [[Filters]], note however that not all `Property` values supported by PRTG are compatible with notification action queries. As such, if you find your specified filter does not work, you may want to filter within your script instead of within PRTG.
 
 When retrieving `NotificationAction` objects via the `Get-NotificationAction` cmdlet, PrtgAPI will automatically populate all *enhanced* object properties (including the details of each notification type - i.e. `Email`, `SMS`, `Ticket`, etc). When retrieving actions via any other cmdlet (for example `Get-NotificationTrigger`) PrtgAPI will defer loading these properties (and invoking a web request) until these properties are actually accessed.
+
+Note that if you are currently authenticated with a read only PRTG user, you may not be able to view all notification actions or notification action properties.
 
 ## See Also
 
