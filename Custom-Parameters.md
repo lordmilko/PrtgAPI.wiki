@@ -249,7 +249,6 @@ C:\> $params.Parameters
 Name       Value
 ----       -----
 name_      New Sensor
-sensortype exexml
 ...
 ```
 
