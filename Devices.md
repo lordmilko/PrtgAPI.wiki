@@ -210,7 +210,7 @@ For more information on `New-SearchFilter` see [[Filters]]
 
 `Device` objects can also be used as the input to cmdlets (including cmdlets retrieving sensors and manipulating state). For more information see the _See Also_ section below.
 
-Note that may special traversal logic may be required requesting child devices belonging to group objects. For more information, see [Group Recursion](Groups#group-recursion).
+Note that special traversal logic may be required when requesting child devices belonging to group objects. For more information, see [Group Recursion](Groups#group-recursion).
 
 ### System Information
 
