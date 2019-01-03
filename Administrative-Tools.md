@@ -1,4 +1,4 @@
-PrtgAPI supports executing a number of administrative operations pertaining to the PRTG Core Server and its associated probes. The following methods and cmdlets correspond with the items found under *Setup -> System Administration -> Administrative Tools* in the PRTG UI.
+PrtgAPI supports executing a number of administrative operations pertaining to the PRTG Core Server and its associated probes. The following methods and cmdlets generally correspond with the items found under *Setup -> System Administration -> Administrative Tools* in the PRTG UI.
 
 ### Contents
 * [C#](#c)
@@ -7,12 +7,14 @@ PrtgAPI supports executing a number of administrative operations pertaining to t
     * [Backup Config Database](#backup-config-database)
     * [Load Config Files](#load-config-files)
     * [Clear System Caches](#clear-system-caches)
+    * [Approve/Deny Probes](#approvedeny-probes)
 * [PowerShell](#powershell)
     * [Restart Core Service](#restart-core-service-1)
     * [Restart Probe Service](#restart-probe-service-1)
     * [Backup Config Database](#backup-config-database-1)
     * [Load Config Files](#load-config-files-1)
     * [Clear System Caches](#clear-system-caches-1)
+    * [Approve/Deny Probes](#approvedeny-probes-1)
 
 ## C&#35;
 
@@ -85,6 +87,27 @@ client.ClearSystemCache(SystemCacheType.General);
 ```
 
 While `General` cache data can be cleared without issue, attempting to clear `GraphData` will cause the PRTG Core Service to completely restart. As such, great care should be used when specifying the cache type to clear.
+
+### Approve/Deny Probes
+
+When the PRTG Probe Service is installed on a new system, the probe must first be approved within PRTG before the probe may begin reporting data back to the core server. Probe approval methods can be specified with the `ApproveProbe` method
+
+```c#
+client.ApproveProbe(1001, ProbeApproval.Allow);
+```
+
+Probes can be approved, approved with auto-discovery, or denied, causing their GID to be blacklisted. Attempting to modify the probe approval of a probe that has already been approved will generate an `InvalidOperationException`. You can check whether a probe has already been approved by checking the `ProbeApproved` property returned from `GetProbeProperties`.
+
+```c#
+// Approve all probes that are unapproved
+var probes = client.GetProbes();
+
+foreach (var probe in probes)
+{
+    if (!client.GetProbeProperties(probe.Id).ProbeApproved)
+        client.ApproveProbe(probe.Id, ProbeApproval.Allow);
+}
+```
 
 ## PowerShell
 
@@ -210,6 +233,26 @@ While `General` cache data can be cleared without issue, clearing `GraphData` wi
 # Clear PRTG's Graph Data cache without displaying a confirmation prompt
 # that this will cause the PRTG Core Service to restart
 Clear-PrtgCache GraphData -Force
+```
+
+### Approve/Deny Probes
+
+When the PRTG Probe Service is installed on a new system, the probe must first be approved within PRTG before the probe may begin reporting data back to the core server. Probe approval methods can be specified with the `Approve-Probe` cmdlet
+
+```powershell
+Approve-Probe -Id 1001
+```
+
+Probes can be approved, approved with auto-discovery, or denied, causing their GID to be blacklisted. Attempting to modify the probe approval of a probe that has already been approved will generate a warning without modifying the probe. You can check whether a probe has already been approved by checking the `ProbeApproved` property returned from `Get-ObjectProperty`.
+
+```powershell
+# Approve all probes. A warning will be emitted if a probe has already been approved
+Get-Probe | Approve-Probe
+```
+
+```powershell
+# Deny all probes that have not yet been approved, ensuring no warnings are emitted
+Get-Probe | where { ($_ | Get-ObjectProperty).ProbeApproved -eq $false } | Approve-Probe -Deny
 ```
 
 ## See Also
