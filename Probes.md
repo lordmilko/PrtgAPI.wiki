@@ -177,3 +177,4 @@ For more information on `New-SearchFilter` see [[Filters]]
 * [[Groups]]
 * [[Objects]]
 * [[Filters]]
+* [Approve/Deny Probes](Administrative-Tools)
