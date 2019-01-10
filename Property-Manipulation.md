@@ -156,7 +156,7 @@ client.SetObjectPropertyRaw(
 );
 ```
 
-If you prefer to extract raw property names straight from PRTG, this can typically be done by inspecting the "name" attribute of the properties `<input>` tag on the Settings page of PRTG.
+If you prefer to extract raw property details straight from PRTG, this can typically be done by inspecting the "name" and "value" attributes of the properties `<input>` tag on the Settings page of PRTG.
 
 ```html
 <input class="text valid" data-rule-required="true" type="text" name="name_"
@@ -321,7 +321,7 @@ Get-Sensor ping | Set-ObjectProperty -RawParameters @{
 }
 ```
 
-If you prefer to extract raw property names straight from PRTG, this can typically be done by inspecting the "name" attribute of the properties `<input>` tag on the Settings page of PRTG.
+If you prefer to extract raw property details straight from PRTG, this can typically be done by inspecting the "name" and "value" attribute of the properties `<input>` tag on the Settings page of PRTG.
 
 ```html
 <input class="text valid" data-rule-required="true" type="text" name="name_"
