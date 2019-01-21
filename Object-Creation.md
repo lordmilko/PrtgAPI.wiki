@@ -61,7 +61,7 @@ By default PrtgAPI will resolve any new sensors to their resultant `Sensor` obje
 client.AddSensor(2001, parameters, false);
 ```
 
-When resolving added sensors, for accuracy and performance purposes PrtgAPI limits its search to sensors that have the same `Type` specified in the `NewSensorParameters` object. If you are creating a sensor with a *dynamic* sensor type that changes based on exact parameters that are specified (such as `snmplibrary`) you should set the `DynamicType` property of the parameters object to true.
+When resolving added sensors, for accuracy and performance purposes PrtgAPI limits its search to sensors that have the same `Type` specified in the `NewSensorParameters` object. If you are creating a sensor with a *dynamic* sensor type that changes based on exact parameters that are specified (such as `snmplibrary`) you should set the `DynamicType` property of the parameters object to `true`.
 
 ```c#
 parameters.DynamicType = true;
