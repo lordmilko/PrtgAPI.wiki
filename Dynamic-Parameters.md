@@ -120,11 +120,13 @@ parameters["datafieldlist__check"] = parameters.Targets["datafieldlist__check"];
 var sensors = client.AddSensor(1001, parameters);
 ```
 
-Note that since most sensor types have at most one sensor target field, it can often be simpler to use LINQ to access the first entry in the dictionary, rather than specifying the key name explicitly
+Note that since most sensor types have at most one sensor target field, it can often be simpler to use LINQ to access the first entry in the dictionary, rather than specifying the key name explicitly.
 
 ```c#
 parameters["datafieldlist__check"] = parameters.Targets.First();
 ```
+
+If believe that the `Targets` list is incorrectly empty, consider whether the specified device actually supports the targets you are trying to retrieve (e.g. just because a device supports SNMP, doesn't guarantee that it supports monitoring SNMP Services). If you believe your device is configured correctly but targets are still not appearing properly, verify whether the targets appear when attempting to create the sensor in the PRTG UI.
 
 ### Adding Parameters
 
