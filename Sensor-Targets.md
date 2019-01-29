@@ -28,7 +28,7 @@ PrtgAPI provides native support for retrieving the targets of a number of differ
 
 All target resolution methods can be accessed via the PrtgClient's `Targets` property.
 
-Note: when using [DynamicSensorParameters](Dynamic-Parameters) there is no need to call any sensor target retrieval methods described on this page, as `DynamicSensorParameters` automatically include all available targets under their special `Targets` property. For more information, see [DynamicSensorParameters: Targets](Dynamic-Parameters#targets)
+Note: when using [DynamicSensorParameters](Dynamic-Parameters) there is no need to call any sensor target retrieval methods described on this page, as `DynamicSensorParameters` automatically include all available targets under their special `Targets` property. For more information, see [DynamicSensorParameters: Targets](Dynamic-Parameters#targets).
 
 ### Supported Types
 
