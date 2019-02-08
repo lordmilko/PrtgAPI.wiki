@@ -115,7 +115,7 @@ C:\> $sensors = Get-Sensor -Tags wmiterminalservice*
 C:\> $sensors | New-SensorFactoryDefinition "Active Sessions" -Aggregator { "$acc + $expr" } 1
 
 #1:Active Sessions
-channel(1001,1) + channel(2002,1) + channel(1010,1) ...
+channel(1001,1) + channel(2002,1) + channel(3001,1) ...
 ```
 ```powershell
 # Determine the highest CPU Load of all CPU Load sensors
