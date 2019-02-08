@@ -179,15 +179,15 @@ Servers are named in the format **&lt;client&gt;**-ts-**xx**
 
 ```powershell
 # Get all the sensors
-$servers = Get-Device contoso-ts* | sort Device | Get-Sensor -Tags wmiterm*
+$sensors = Get-Device contoso-ts* | sort Device | Get-Sensor -Tags wmiterm*
 
 # Create the "Total Sessions" channels
-$servers | New-SensorFactoryDefinition "Total Sessions" -Agg { "$acc+$expr" } 0 -Start 1
-$servers | New-SensorFactoryDefinition { "TS$($_.Device -replace "(.+)(\d\d)",'$2') Total Sessions" } 0 -Start 2
+$sensors | New-SensorFactoryDefinition "Total Sessions" -Agg { "$acc+$expr" } 0 -Start 1
+$sensors | New-SensorFactoryDefinition { "TS$($_.Device -replace "(.+)(\d\d)",'$2') Total Sessions" } 0 -Start 2
 
 # Create the "Active Sessions" channels
-$servers | New-SensorFactoryDefinition "Total Active Sessions" -Agg { "$acc+$expr" } 1 -Start ($servers.Count + 2)
-$servers | New-SensorFactoryDefinition { "TS$($_.Device -replace "(.+)(\d\d)",'$2') Active Sessions" } 1 -Start ($servers.Count + 3)
+$sensors | New-SensorFactoryDefinition "Total Active Sessions" -Agg { "$acc+$expr" } 1 -Start ($sensors.Count + 2)
+$sensors | New-SensorFactoryDefinition { "TS$($_.Device -replace "(.+)(\d\d)",'$2') Active Sessions" } 1 -Start ($sensors .Count + 3)
 ```
 ```
 #1:Total Sessions
