@@ -123,7 +123,7 @@ C:\> $sensors = Get-Sensor -Tags wmicpuloadsensor
 C:\> $sensors | New-SensorFactoryDefinition "Highest CPU Load" -Aggregator { "max($expr,$acc)" } 0
 
 #1:Highest CPU Load
-max(channel(1001,0),max(channel(2001,0),max(channel(1010,0),channel(1100,0))))
+max(channel(1001,0),max(channel(2001,0),max(channel(3001,0),channel(4001,0))))
 ```
 
 When specifying an aggregator, `New-SensorFactoryDefinition` defines three automatic variables that can be accessed inside of your script block
@@ -157,7 +157,7 @@ C:\> $sensors = Get-Sensor -Tags wmicpuloadsensor
 C:\> $sensors | New-SensorFactoryDefinition "Average CPU Load" -Aggregator { "$expr + $acc" } -Finalizer { "($acc)/$($sensors.Count)" } 0
 
 #1:Average CPU Load
-(channel(1001,0) + channel(2001,0) + channel(1010,0) + channel(1100,0))/4
+(channel(1001,0) + channel(2001,0) + channel(3001,0) + channel(4001,0))/4
 ```
 
 ### Examples
