@@ -100,7 +100,7 @@ PrtgAPI defines the following methods for safely storing and retrieving values f
 
 Each method typically contains two overloads, allowing the parameter name to be specified via an `ObjectProperty` known to PrtgAPI, or via the raw parameter name (where the property is currently unsupported).
 
-The following example shows a custom parameter type for adding EXE/Script Advanced sensors, demonstrating how `string`, `bool`, `enum` and `array` types can be safely stored and retrieved from the underlying parameter set. A secondary custom class is also defined to encapsulate the logic needed to serialize the `exefile_` parameter value into the form expected by PRTG. The `ExeFile` property is also marked with the `RequireValue` attribute, which will cause the `AddSensor` method to throw an exception if it determines the specified property has either been assigned `null` or `string.Empty`.
+The following example shows a custom parameter type for adding EXE/Script Advanced sensors, demonstrating how `string`, `bool`, `enum` and `array` types can be safely stored and retrieved from the underlying parameter set. To avoid any well known dependent properties being modified in the constructor (such as `InheritInterval` upon setting the `Interval`) these items are wrapped in a `ConstructorScope` (***from PrtgAPI 0.9.6***). A secondary custom class is also defined to encapsulate the logic needed to serialize the `exefile_` parameter value into the form expected by PRTG. The `ExeFile` property is also marked with the `RequireValue` attribute, which will cause the `AddSensor` method to throw an exception if it determines the specified property has either been assigned `null` or `string.Empty`.
 
 Note that while these parameters choose to represent the `ExeFile` as a string, one could also use a [GenericSensorTarget](Sensor-Targets), eliminating the need for the `ScriptName` wrapper type.
 
@@ -110,11 +110,14 @@ public class ExeXmlRawSensorParameters : RawSensorParameters
     public ExeXmlRawSensorParameters(string sensorName, string sensorType, string exeFile)
         : base(sensorName, sensorType)
     {
-        ExeFile = exeFile;
+        using (ConstructorScope)
+        {
+            ExeFile = exeFile;
 
-        Tags = new[] {"xmlexesensor"};
+            Tags = new[] {"xmlexesensor"};
 
-        //Assign the other properties...
+            //Assign the other properties...
+        }
     }
 
     public string[] Tags
