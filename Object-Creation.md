@@ -34,7 +34,16 @@ var parameters = new ExeXmlSensorParameters("testScript.ps1");
 var sensors = client.AddSensor(1001, parameters);
 ```
 
-All properties of a sensor parameters object can be specified in the object's constructor. Any values that are not specified will be instantiated with their default values (shown via IntelliSense). PrtgAPI is capable of querying PRTG for a list of supported *sensor targets* that can be used with a new sensor (such as a list of EXE/Script files present on a device's probe, or a list of WMI Services that are installed on a device). For more information, see [[Sensor Targets]].
+All properties unique to a given sensor type the parameters object's constructor. Any values that are not specified will be instantiated with their default values (shown via IntelliSense). Properties common to all sensor types will automatically be instantiated with the default values given to them across all sensors, and can be modified via an object initializer or after the object has been instantiated
+
+```c#
+var parameters = new ExeXmlSensorParameters("testScript.ps1")
+{
+    Interval = ScanningInterval.FiveMinutes
+};
+```
+
+PrtgAPI is capable of querying PRTG for a list of supported *sensor targets* that can be used with a new sensor (such as a list of EXE/Script files present on a device's probe, or a list of WMI Services that are installed on a device). For more information, see [[Sensor Targets]].
 
 In order to add a sensor, call the `AddSensor` method with the ID of the device the sensor will apply to, as well as the parameters that define the sensor to create.
 
