@@ -34,7 +34,7 @@ var parameters = new ExeXmlSensorParameters("testScript.ps1");
 var sensors = client.AddSensor(1001, parameters);
 ```
 
-All properties unique to a given sensor type the parameters object's constructor. Any values that are not specified will be instantiated with their default values (shown via IntelliSense). Properties common to all sensor types will automatically be instantiated with the default values given to them across all sensors, and can be modified via an object initializer or after the object has been instantiated
+All properties unique to a given sensor type can be passed to the parameters object's constructor. Any values that are not specified will be instantiated with their default values (shown via IntelliSense). Properties common to all sensor types will automatically be instantiated with the default values given to them across all sensors, and can be modified via an object initializer or after the object has been instantiated
 
 ```c#
 var parameters = new ExeXmlSensorParameters("testScript.ps1")
