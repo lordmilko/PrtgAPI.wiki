@@ -73,7 +73,7 @@ Even properties that appear as "read-only" in PRTG can be modified by `SetObject
 
 ```c#
 //Modify the EXE/Script executed by an EXE/XML Advanced sensor
-client.SetObjectProperty(1003, ObjectProperty.ExeName, "newScript.ps1");
+client.SetObjectProperty(1003, ObjectProperty.ExeFile, "newScript.ps1");
 ```
 
 When modifying a property with `SetObjectProperty`, PrtgAPI performs a type lookup of the specified property and verifies that the specified value is convertable to the target type. Type information is derived from the corresponding property returned from one of the `Get<object>Properties` methods (or in the case of Channels, the type of the property found on the `Channel` object).
