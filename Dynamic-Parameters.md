@@ -92,7 +92,7 @@ var sensors = client.AddSensor(2002, parameters);
 List<Sensor> sensors = client.AddSensor(2002, parameters);
 ```
 
-In addition, extension methods (such as LINQ) cannot be used, since the true return type of the method cannot be known at compile time. This can be circumvented by either calling the extension method directly, or by accessing the desired object using an indexer.
+In addition, extension methods (such as LINQ) cannot be used against `dynamic` objects, since the true return type of the method cannot be known at compile time. This can be circumvented by either calling the extension method directly, or by accessing the desired object using an indexer.
 
 ```c#
 //Will generate a runtime exception that List<Sensor> does not have a method First()
