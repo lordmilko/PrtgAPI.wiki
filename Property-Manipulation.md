@@ -78,7 +78,7 @@ client.SetObjectProperty(1003, ObjectProperty.ExeFile, "newScript.ps1");
 
 When modifying a property with `SetObjectProperty`, PrtgAPI performs a type lookup of the specified property and verifies that the specified value is convertable to the target type. Type information is derived from the corresponding property returned from one of the `Get<object>Properties` methods (or in the case of Channels, the type of the property found on the `Channel` object).
 
-PrtgAPI understands any dependent properties a property may have, and updates the values of these properties as well to make sure the target property takes effect. As the `WindowsDomain` property of an object is not active unless the `InheritWindowsCredentials` property is false, PrtgAPI will update the value of this property as well. This extends to multi-level relationships
+PrtgAPI understands any dependent properties a property may have, and updates the values of these properties as well to make sure the target property takes effect. For example, as the `WindowsDomain` property of an object is not active unless the `InheritWindowsCredentials` property is false, PrtgAPI will update the value of this property as well. This extends to multi-level relationships
 
 ```c#
 //Set the database port under the "Credentials for Database Management Systems" section
@@ -232,7 +232,7 @@ Get-Sensor -Tags xmlexesensor -count 1 | Set-ObjectProperty ExeFile newScript.ps
 
 When modifying a property with `Set-ObjectProperty`, PrtgAPI performs a type lookup of the specified property and verifies that the specified value is convertable to the target type. Type information is derived from the corresponding property returned from `Get-ObjectProperty` (or in the case of Channels, the type of the property found on the `Channel` object returned from `Get-Channel`).
 
-PrtgAPI understands any dependent properties a property may have, and updates the values of these properties as well to make sure the target property takes effect. As the `Interval` property of an object is not active unless the `InheritInterval` property is false, PrtgAPI will update the value of this property as well. This extends to multi-level relationships
+PrtgAPI understands any dependent properties a property may have, and updates the values of these properties as well to make sure the target property takes effect. For example, as the `Interval` property of an object is not active unless the `InheritInterval` property is false, PrtgAPI will update the value of this property as well. This extends to multi-level relationships
 
 ```powershell
 # Set the database port under the "Credentials for Database Management Systems" section
