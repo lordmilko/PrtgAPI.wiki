@@ -172,7 +172,7 @@ Sensors can be put into a simulated error status (for testing notification trigg
 Get-Sensor -Id 1001 | Simulate-ErrorStatus
 ```
 
-When a sensor has been put into a simulated error state, it will remain in that state (even if it becomes paused) the sensor has been resumed (using the PRTG UI, or via the `ResumeObject` method). Even if the sensor is manually paused and resumed, the sensor will still need to receive an additional resume command to clear the simulated error status.
+When a sensor has been put into a simulated error state, it will remain in that state (even if it becomes paused) the sensor has been resumed (using the PRTG UI, or via the `Resume-Object` cmdlet). Even if the sensor is manually paused and resumed, the sensor will still need to receive an additional resume command to clear the simulated error status.
 
 ### Resume
 
