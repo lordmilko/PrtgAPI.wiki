@@ -2,10 +2,12 @@
 * [C#](#c)
     * [Basic Requests](#basic-requests)
     * [Advanced Filtering](#advanced-filtering)
+    * [Creation](#creation)
     * [System Information](#system-information)
 * [PowerShell](#powershell)
     * [Basic Requests](#basic-requests-1)
     * [Advanced Filtering](#advanced-filtering-1)
+    * [Creation](#creation-1)
     * [System Information](#system-information-1)
 
 ## C&#35;
@@ -78,6 +80,10 @@ var devices = client.GetDevices(filters);
 var sensors = client.GetDevices(Property.Tags, FilterOperator.Contains, "chicago")
     .SelectMany(device => client.GetSensors(Property.ParentId, device.Id));
 ```
+
+### Creation
+
+For information on creating new devices please see [[Object Creation]].
 
 ### System Information
 
@@ -211,6 +217,10 @@ For more information on `New-SearchFilter` see [[Filters]]
 `Device` objects can also be used as the input to cmdlets (including cmdlets retrieving sensors and manipulating state). For more information see the _See Also_ section below.
 
 Note that special traversal logic may be required when requesting child devices belonging to group objects. For more information, see [Group Recursion](Groups#group-recursion).
+
+### Creation
+
+For information on creating new sensors please see [[Object Creation]].
 
 ### System Information
 
