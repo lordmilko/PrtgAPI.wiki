@@ -3,10 +3,12 @@
     * [Basic Requests](#basic-requests)
     * [Advanced Filtering](#advanced-filtering)
     * [Group Recursion](#group-recursion)
+    * [Creation](#creation)
 * [PowerShell](#powershell)
     * [Basic Requests](#basic-requests-1)
     * [Advanced Filtering](#advanced-filtering-1)
     * [Group Recursion](#group-recursion-1)
+    * [Creation](#creation-)
 
 ## C&#35;
 
@@ -85,6 +87,10 @@ When chaining results, consider whether your results could be acquired quicker b
 ### Group Recursion
 
 When querying PRTG for the sensors that belong to a specified group, by default PRTG will only traverse the devices directly under the specified group. As such, any groups nested one or more levels deep will not return their child sensors. PrtgAPI does ***not*** automatically account for this via the C# API. This logic can easily be implemented however by analysing the `TotalSensors`, `TotalDevices` and `TotalGroups` properties of the specified parent group. For an example implementation of this, please see the method [GetAdditionalRecords](https://github.com/lordmilko/PrtgAPI/blob/1506ed07da7887bab7a37ea01175184121d4e8b3/PrtgAPI/PowerShell/Cmdlets/ObjectData/GetGroup.cs#L98).
+
+### Creation
+
+For information on creating new groups please see [[Object Creation]].
 
 ## PowerShell
 
@@ -198,6 +204,10 @@ To account for this, the `Get-Sensor`, `Get-Device` and `Get-Group` cmdlets will
 # the group with ID 1001
 Get-Group -Id 1001 | Get-Sensor -Recurse:$false
 ```
+
+### Creation
+
+For information on creating new groups please see [[Object Creation]].
 
 ## See Also
 
