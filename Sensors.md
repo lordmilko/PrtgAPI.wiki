@@ -3,10 +3,14 @@
     * [Basic Requests](#basic-requests)
     * [Advanced Filtering](#advanced-filtering)
     * [Sensor Totals](#sensor-totals)
+    * [Sensor Types](#sensor-types)
+    * [Creation](#creation)
 * [PowerShell](#powershell)
     * [Basic Requests](#basic-requests-1)
     * [Advanced Filtering](#advanced-filtering-1)
     * [Sensor Totals](#sensor-totals-1)
+    * [Sensor Types](#sensor-types-1)
+    * [Creation](#creation-1)
 
 ## C&#35;
 
@@ -81,6 +85,29 @@ If you simply wish to retrieve the total number of each sensor type in the serve
 ```c#
 var totals = client.GetSensorTotals();
 ```
+
+### Sensor Types
+
+Types of sensors supported by your PRTG Server can be identified with the `GetSensorTypes` method
+
+```c#
+var types = client.GetSensorTypes();
+```
+
+Types can be filtered based on their identifier, full name, or description
+
+```c#
+//Identify all sensor types whose name or raw ID contains "exchange"
+var types = client.GetSensorTypes().Where(
+    t => t.Id.Contains("exchange") || t.Name.Contains("exchange")
+).ToList();
+```
+
+The `Id` values defined on objects returned from `GetSensorTypes` can be used for filtering `GetSensors` by `Property.Type`, creating [new sensors](Dynamic-Parameters) and retrieving [sensor targets](Sensor-Targets).
+
+### Creation
+
+For information on creating new sensors please see [[Object Creation]].
 
 ## PowerShell
 
@@ -203,6 +230,28 @@ PartialDownSensors      : 0
 PausedSensors           : 2
 UndefinedSensors        : 2
 ```
+
+### Sensor Types
+
+Types of sensors supported by your PRTG Server can be identified with the `Get-SensorType` cmdlet
+
+```powershell
+C:\> Get-SensorType *exchange*
+
+Id                         Name                                Description
+--                         ----                                -----------
+exchangepsbackup           Exchange Backup (Powershell)        Monitors backups of an...
+exchangepsdatabase         Exchange Database (Powershell)      Monitors database info...
+exchangepsdatabasedag      Exchange Database DAG (Powershell)  Monitors the DAG statu...
+exchangepsmailqueue        Exchange Mail Queue (Powershell)    Monitors the number of...
+...
+```
+
+The `Id` values defined on objects returned from `Get-SensorType` can be used for filtering `Get-Sensor` by `-Type`, creating [new sensors](Dynamic-Parameters) and retrieving [sensor targets](Sensor-Targets).
+
+### Creation
+
+For information on creating new sensors please see [[Object Creation]].
 
 ## See Also
 
