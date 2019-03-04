@@ -221,6 +221,8 @@ Depending on the size of your PRTG installation, auto-discovery operations can c
 
 ### Sensor Creation
 
+#### Parameters
+
 PrtgAPI is capable of creating brand new instances of all sensor types supported by PRTG. Due to the sheer number of available sensor types however, PrtgAPI only includes native support for a limited subset of this range. For all other sensor types, PrtgAPI defines an interface that allows custom sensor parameters to be [generated](Dynamic-Parameters) and [created](Custom-Parameters).
 
 In order to add a sensor you must first create a `NewSensorParameters` object of the sensor type you wish to add.
@@ -255,6 +257,8 @@ $params.ExeFile = "testScript.ps1"
 ```
 
 PrtgAPI is capable of querying PRTG for certain sensor types for a list of all supported *sensor targets* that can be used with that sensor (such as a list of EXE/Script files present on a device's probe, or a list of WMI Services that are installed on a device). For more information, see [[Sensor Targets]].
+
+#### Creation
 
 Once a set of sensor parameters have been constructed, sensors can be added to one or more objects via the `Add-Sensor` cmdlet.
 
