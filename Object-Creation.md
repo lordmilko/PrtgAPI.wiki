@@ -273,6 +273,8 @@ Unlike other sensor types, `New-Sensor` creates sensor factories by specifying a
 To view the parameters `New-Sensor` will use without actually creating your sensor, specify the `-WhatIf` parameter. This can be useful for validating your sensor factory channel definition.
 
 ```powershell
+C:\> Get-Sensor -Tags wmicpu* | New-Sensor -Factory "CPU Overview" { $_.Device } -sn "Average CPU" -se Average -DestinationId 1001 -WhatIf
+
 What if: Performing the operation "New-Sensor Name = 'CPU Overview', ChannelDefinition = '
 
 #1:Average CPU
