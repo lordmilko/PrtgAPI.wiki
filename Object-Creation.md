@@ -239,7 +239,7 @@ The `New-Sensor` cmdlet allows you to easily create sensor types natively suppor
 To a simple sensor of a known type to PRTG, specify the type, name and destination of the sensor. (***From PrtgAPI 0.9.6***)
 
 ```powershell
-Get-Device -Id 1001 | New-Sensor -ExeXml "Veeam Backups" -ExeFile "Get-VeeamBackupStatus.ps1"
+Get-Device -Id 1001 | New-Sensor -ExeXml "Veeam Backups" -ExeFile "DoStuff.ps1"
 ```
 
 PrtgAPI natively supports the creation of the following sensor types:
