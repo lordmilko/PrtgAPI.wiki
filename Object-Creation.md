@@ -248,7 +248,7 @@ PrtgAPI natively supports the creation of the following sensor types:
 * HTTP
 * Sensor Factory (***From PrtgAPI 0.9.6***)
 
-Any property that can be found on the sensor's parameters object (see below) can be specified as a parameter to `New-Sensor`. To view all sensor types that can be created, and the parameters that can be specified for each one, invoke `Get-Help New-Sensor` within PowerShell.
+Any property that can be found on the [sensor's parameters object](#advanced-parameters) can be specified as a parameter to `New-Sensor`. To view all sensor types that can be created, and the parameters that can be specified for each one, invoke `Get-Help New-Sensor` within PowerShell.
 
 All parameter sets found on `New-Sensor` adhere to the following basic rules
 * The first parameter is always a `SwitchParameter` specifying the sensor type
