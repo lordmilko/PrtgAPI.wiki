@@ -7,6 +7,9 @@
     * [Auto-Discovery](#auto-discovery)
 * [PowerShell](#powershell)
     * [Sensor Creation](#sensor-creation-1)
+        * [Simple}(#simple)
+        * [Advanced: Parameters](#advanced-parameters)
+        * [Advanced: Creation](#advanced-creation)
     * [Device Creation](#device-creation-1)
     * [Group Creation](#group-creation-1)
     * [Cloning](#cloning-1)
@@ -24,6 +27,7 @@ PrtgAPI natively supports the creation of the following sensor types:
 * EXE/Script Advanced
 * WMI Service
 * HTTP
+* Sensor Factory (***From PrtgAPI 0.9.6***)
 
 For all other sensor types please see [[Dynamic Parameters]]
 
@@ -221,18 +225,75 @@ Depending on the size of your PRTG installation, auto-discovery operations can c
 
 ### Sensor Creation
 
-#### Parameters
+PrtgAPI provides two ways of creating new sensors on objects
+
+| Cmdlet       | Pro                            | Con                     |
+| ------------ | ------------------------------ | ----------------------- |
+| `New-Sensor` | Outrageously easy<br>One line! | Limited type support    |
+| `Add-Sensor` | Supports all sensor types      | Requires multiple lines |
+
+The `New-Sensor` cmdlet allows you to easily create sensor types natively supported by PrtgAPI. For more advanced scenarios where you wish to create unsupported sensor types or exert more control of your sensor parameters before they are created, the `Add-Sensor` cmdlet can be used.
+
+#### Simple
+
+To a simple sensor of a known type to PRTG, specify the type, name and destination of the sensor. (***From PrtgAPI 0.9.6***)
+
+```powershell
+Get-Device -Id 1001 | New-Sensor -ExeXml "Veeam Backups" -ExeFile "Get-VeeamBackupStatus.ps1"
+```
+
+PrtgAPI natively supports the creation of the following sensor types:
+* EXE/Script Advanced
+* WMI Service
+* HTTP
+* Sensor Factory (***From PrtgAPI 0.9.6***)
+
+Any property that can be found on the sensor's parameters object (see below) can be specified as a parameter to `New-Sensor`. To view all sensor types that can be created, and the parameters that can be specified for each one, invoke `Get-Help New-Sensor` within PowerShell.
+
+All parameter sets found on `New-Sensor` adhere to the following basic rules
+* The first parameter is always a `SwitchParameter` specifying the sensor type
+* The second parameter is always the `Name` (if applicable)
+* Unless otherwise specified, the device the sensor should be created under is always specified via the `Device` parameter, which accepts values via pipeline input
+* Unless otherwise specified, all other parameters are named parameters
+
+When creating *sensor factory* objects, `New-Sensor` incorporates the functionality of the [New-SensorFactoryDefinition](Sensor-Factories#create-sensor-factory-definitions) cmdlet, allowing you to
+
+* dynamically generate the sensor's `ChannelDefinition`
+* specify additional sensor parameters, and
+* create the sensor
+
+all in one line.
+
+```powershell
+Get-Sensor -Tags wmicpu* | New-Sensor -Factory "CPU Overview" { $_.Device } -sn "Average CPU" -se Average -FactoryErrorMode WarnOnError -DestinationId 1001
+```
+
+Unlike other sensor types, `New-Sensor` creates sensor factories by specifying a `-DestinationId`, allowing the pipeline to be used for piping in a collection of sensors to make a factory out of.
+
+To view the parameters `New-Sensor` will use without actually creating your sensor, specify the `-WhatIf` parameter. This can be useful for validating your sensor factory channel definition.
+
+```powershell
+What if: Performing the operation "New-Sensor Name = 'CPU Overview', ChannelDefinition = '
+
+#1:Average CPU
+avg(channel(2020,0), channel(2047,0), channel(2059,0))
+#2:dc-1
+channel(2020,0)
+#3:prtg-1
+channel(2047,0)
+#4:fs-1
+channel(2059,0)
+
+'" on target "Device ID: 1001".
+```
+
+#### Advanced: Parameters
 
 PrtgAPI is capable of creating brand new instances of all sensor types supported by PRTG. Due to the sheer number of available sensor types however, PrtgAPI only includes native support for a limited subset of this range. For all other sensor types, PrtgAPI defines an interface that allows custom sensor parameters to be [generated](Dynamic-Parameters) and [created](Custom-Parameters).
 
 In order to add a sensor you must first create a `NewSensorParameters` object of the sensor type you wish to add.
 
 Sensor parameters can be created with the `New-SensorParameters` cmdlet.
-
-PrtgAPI natively supports the creation of the following sensor types:
-* EXE/Script Advanced
-* WMI Service
-* HTTP
 
 ```powershell
 # Create a new set of parameters for creating a new EXE/Script Advanced sensor
@@ -258,7 +319,7 @@ $params.ExeFile = "testScript.ps1"
 
 PrtgAPI is capable of querying PRTG for certain sensor types for a list of all supported *sensor targets* that can be used with that sensor (such as a list of EXE/Script files present on a device's probe, or a list of WMI Services that are installed on a device). For more information, see [[Sensor Targets]].
 
-#### Creation
+#### Advanced: Creation
 
 Once a set of sensor parameters have been constructed, sensors can be added to one or more objects via the `Add-Sensor` cmdlet.
 
