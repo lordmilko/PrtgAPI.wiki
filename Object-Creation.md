@@ -7,7 +7,7 @@
     * [Auto-Discovery](#auto-discovery)
 * [PowerShell](#powershell)
     * [Sensor Creation](#sensor-creation-1)
-        * [Simple}(#simple)
+        * [Simple](#simple)
         * [Advanced: Parameters](#advanced-parameters)
         * [Advanced: Creation](#advanced-creation)
     * [Device Creation](#device-creation-1)
