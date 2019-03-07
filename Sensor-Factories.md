@@ -4,6 +4,7 @@
     * [Custom Expressions](#custom-expressions)
     * [Aggregation](#aggregation)
     * [Finalizers](#finalizers)
+    * [Summary](#summary)
     * [Examples](#examples)
 * [Get Sensor Factory Sources](#get-sensor-factory-sources)
 
@@ -11,7 +12,7 @@
 
 PrtgAPI can assist in the creation of complex sensor factories via the `New-SensorFactoryDefinition` cmdlet.
 
-`New-SensorFactoryDefinition` can be used to automatically create channel definition records for a collection of PRTG Sensors.
+`New-SensorFactoryDefinition` can be used to automatically create channel definition records for a collection of PRTG Sensors. As a shorthand, the `New-SensorFactoryDefinition` cmdlet can be invoked via the `fdef` cmdlet ***(from PrtgAPI 0.9.6)***
 
 ### Basic Usage
 
@@ -126,7 +127,13 @@ C:\> $sensors | New-SensorFactoryDefinition "Highest CPU Load" -Aggregator { "ma
 max(channel(1001,0),max(channel(2001,0),max(channel(3001,0),channel(4001,0))))
 ```
 
-When specifying an aggregator, `New-SensorFactoryDefinition` defines three automatic variables that can be accessed inside of your script block
+When specifying an `-Aggregator`, either a custom `ScriptBlock` expression or well known aggregation function (`Sum`, `Min`, `Max`, `Average`) can be used. ***(from PrtgAPI 0.9.6)***
+
+```powershell
+$sensors | fdef "Highest CPU Load" -Aggregator Max
+```
+
+When specifying a custom aggregator, `New-SensorFactoryDefinition` defines three automatic variables that can be accessed inside of your script block
 * `$_` - the current sensor in the pipeline
 * `$expr` - the default channel definition/expression of the current sensor
 * `$acc` - the accumulator, containing the entire channel definition so far.
@@ -148,6 +155,8 @@ As specifying a custom `-Expression` allows you to override the channel ID for i
 
 If you do wish to perform a second level expression modification (beyond the initial modifications in the `-Expression` function) you may wish to ensure that the `-ChannelID` passed to `New-SensorFactoryDefinition` is the right value for the first sensor you pipe in, allowing you to redefine the expression for all subsequent sensors without issue.
 
+If you are trying to generate a sensor factory definition consisting of *aggregation* channels as well as the *individual channels each aggregation consists of*, this can be achieved via multiple varying invocations of the `New-SensorFactoryDefinition` cmdlet. For the most common case however of a leading aggregation channel followed by its constituents, this can be done in a single invocation via the [Summary](#summary) parameter set.
+
 ### Finalizers
 
 For scenarios requiring post processing actions be performed on accumulated results the `-Finalizer` parameter can be used. `-Finalizer` makes it possible to perform slightly more complex calculations, such as calculating an average
@@ -158,6 +167,38 @@ C:\> $sensors | New-SensorFactoryDefinition "Average CPU Load" -Aggregator { "$e
 
 #1:Average CPU Load
 (channel(1001,0) + channel(2001,0) + channel(3001,0) + channel(4001,0))/4
+```
+
+A `-Finalizer` can only be applied when `-Aggregator` is a `ScriptBlock`. If a well known aggregation function is specified in conjunction with a `-Finalizer`, an exception will be raised.
+
+### Summary
+
+While it is possible to generate *aggregated* channels in addition to *individual* channels via multiple invocations of `New-SensorFactoryDefinition`, this can be somewhat tedious for the common case of desiring a leading *aggregation* channel followed by its constituents. ***(from PrtgAPI 0.9.6)***
+
+To assist with this scenario, PrtgAPI allows specifying an optional `-SummaryName` / `-SummaryExpression`.
+
+```powershell
+C:\> Get-Sensor -Tags wmicpu* | fdef { $_.Device } -SummaryName "Highest CPU Load" -SummaryExpression max
+
+#1:Highest CPU Load
+max(max(channel(2020,0), channel(2047,0)), channel(2059,0))
+#2:dc-1
+channel(2020,0)
+#3:prtg-1
+channel(2047,0)
+#4:fs-1
+channel(2059,0)
+```
+
+`-SummaryExpression` functions identically to the [-Aggregator](#aggregation) parameter. Either a well known aggregation function or a `ScriptBlock` can be specified to the `-SummaryExpression`. If a custom `ScriptBlock` expression is specified, an optional [[-SummaryFinalizer](#finalizers)] can be specified too.
+
+For convenience, all summary parameters can be referred to via the following aliases
+* `-SummaryName`: `-sn`
+* `-SummaryExpression`: `-se`
+* `-SummaryFinalizer`: `-sf`
+
+```powershell
+Get-Sensor -Tags wmicpu* | fdef { $_.Device } -sn "Highest CPU Load" -se max
 ```
 
 ### Examples
