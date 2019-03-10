@@ -254,6 +254,7 @@ All parameter sets found on `New-Sensor` adhere to the following basic rules
 * The first parameter is always a `SwitchParameter` specifying the sensor type
 * The second parameter is always the `Name` (if applicable)
 * Unless otherwise specified, the device the sensor should be created under is always specified via the `Device` parameter, which accepts values via pipeline input
+* Required values are positional parameters, unless they would conflict with another parameter set
 * Unless otherwise specified, all other parameters are named parameters
 
 When creating *sensor factory* objects, `New-Sensor` incorporates the functionality of the [New-SensorFactoryDefinition](Sensor-Factories#create-sensor-factory-definitions) cmdlet, allowing you to
@@ -268,7 +269,7 @@ all in one line.
 Get-Sensor -Tags wmicpu* | New-Sensor -Factory "CPU Overview" { $_.Device } -sn "Average CPU" -se Average -FactoryErrorMode WarnOnError -DestinationId 1001
 ```
 
-Unlike other sensor types, `New-Sensor` creates sensor factories by specifying a `-DestinationId`, allowing the pipeline to be used for piping in a collection of sensors to make a factory out of.
+Unlike other sensor types, `New-Sensor` creates sensor factories by specifying a `-DestinationId` rather than a `-Device`, allowing the pipeline to be used for piping in a collection of sensors to make a factory out of.
 
 To view the parameters `New-Sensor` will use without actually creating your sensor, specify the `-WhatIf` parameter. This can be useful for validating your sensor factory channel definition.
 
