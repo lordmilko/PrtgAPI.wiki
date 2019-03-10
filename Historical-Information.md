@@ -333,7 +333,7 @@ Note: while `Get-SensorHistory` treats the `-StartDate` as closest to now and th
 
 ### Modification History
 
-Details of every setting modification done to an object (as listed on the *History* tab within the PRTG UI) can be retrieved using the `GetModificationHistory` cmdlet.
+Details of every setting modification done to an object (as listed on the *History* tab within the PRTG UI) can be retrieved using the `Get-ModificationHistory` cmdlet.
 
 ```powershell
 ObjectId DateTime              UserName                  Message
