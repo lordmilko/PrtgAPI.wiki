@@ -275,7 +275,7 @@ When creating *sensor factory* objects, `New-Sensor` incorporates the functional
 * specify additional sensor parameters, and
 * create the sensor
 
-all in one line.
+all in one line!
 
 ```powershell
 Get-Sensor -Tags wmicpu* | New-Sensor -Factory "CPU Overview" { $_.Device } -sn "Average CPU" -se Average -FactoryErrorMode WarnOnError -DestinationId 1001
@@ -288,7 +288,7 @@ To view the parameters `New-Sensor` will use without actually creating your sens
 ```powershell
 C:\> Get-Sensor -Tags wmicpu* | New-Sensor -Factory "CPU Overview" { $_.Device } -sn "Average CPU" -se Average -DestinationId 1001 -WhatIf
 
-What if: Performing the operation "New-Sensor Name = 'CPU Overview', ChannelDefinition = '
+What if: Performing the operation "New-Sensor: Name = 'CPU Overview', ChannelDefinition = '
 
 #1:Average CPU
 avg(channel(2020,0), channel(2047,0), channel(2059,0))
