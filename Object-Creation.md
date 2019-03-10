@@ -239,7 +239,7 @@ The `New-Sensor` cmdlet allows you to easily create sensor types natively suppor
 To a simple sensor of a known type to PRTG, specify the type, name and destination of the sensor. (***From PrtgAPI 0.9.6***)
 
 ```powershell
-Get-Device -Id 1001 | New-Sensor -ExeXml "Veeam Backups" -ExeFile "DoStuff.ps1"
+Get-Device -Id 1001 | New-Sensor -ExeXml "Veeam Backups" "DoStuff.ps1" -Mutex mutex1
 ```
 
 PrtgAPI natively supports the creation of the following sensor types:
@@ -256,6 +256,18 @@ All parameter sets found on `New-Sensor` adhere to the following basic rules
 * Unless otherwise specified, the device the sensor should be created under is always specified via the `Device` parameter, which accepts values via pipeline input
 * Required values are positional parameters, unless they would conflict with another parameter set
 * Unless otherwise specified, all other parameters are named parameters
+
+Sensor types require the use of [[Sensor Targets]] can either specify the target objects directly or specify a wildcard expression to have `New-Sensor` lookup these targets for you. If a wildcard expression is specified when creating sensors on multiple objects, note that `New-Sensor` will lookup the targets on each individual device, which could be time consuming.
+
+```powershell
+# Create the same Exchange WMI Service sensors on all Exchange servers
+$targets = Get-Device exch-1 | Get-SensorTarget WmiService *exchange*
+Get-Device *exch* | New-Sensor -WmiService $targets
+
+# Create WMI Service sensors for all Exchange servers using whatever
+# Exchange services exist on each server
+Get-Device *exch* | New-Sensor -WmiService *exchange*
+```
 
 When creating *sensor factory* objects, `New-Sensor` incorporates the functionality of the [New-SensorFactoryDefinition](Sensor-Factories#create-sensor-factory-definitions) cmdlet, allowing you to
 
