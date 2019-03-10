@@ -257,7 +257,7 @@ All parameter sets found on `New-Sensor` adhere to the following basic rules
 * Required values are positional parameters, unless they would conflict with another parameter set
 * Unless otherwise specified, all other parameters are named parameters
 
-Sensor types require the use of [[Sensor Targets]] can either specify the target objects directly or specify a wildcard expression to have `New-Sensor` lookup these targets for you. If a wildcard expression is specified when creating sensors on multiple objects, note that `New-Sensor` will lookup the targets on each individual device, which could be time consuming.
+Sensor types that require the use of [[Sensor Targets]] can either specify the target objects directly or specify a wildcard expression to have `New-Sensor` lookup these targets for you. If a wildcard expression is specified when creating sensors on multiple objects, note that `New-Sensor` will lookup the targets on each individual device, which could be time consuming.
 
 ```powershell
 # Create the same Exchange WMI Service sensors on all Exchange servers
