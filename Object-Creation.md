@@ -251,11 +251,11 @@ PrtgAPI natively supports the creation of the following sensor types:
 Any property that can be found on the [sensor's parameters object](#advanced-parameters) can be specified as a parameter to `New-Sensor`. To view all sensor types that can be created, and the parameters that can be specified for each one, invoke `Get-Help New-Sensor` within PowerShell.
 
 All parameter sets found on `New-Sensor` adhere to the following basic rules
-* The first parameter is always a `SwitchParameter` specifying the sensor type
-* The second parameter is always the `Name` (if applicable)
-* Unless otherwise specified, the device the sensor should be created under is always specified via the `Device` parameter, which accepts values via pipeline input
-* Required values are positional parameters, unless they would conflict with another parameter set
-* Unless otherwise specified, all other parameters are named parameters
+1. The first parameter is always a `SwitchParameter` specifying the sensor type
+2. The second parameter is always the `Name` (if applicable)
+3. Unless otherwise specified, the device the sensor should be created under is always specified via the `Device` parameter, which accepts values via pipeline input
+4. Required values are positional parameters, unless they would conflict with another parameter set
+5. Unless otherwise specified, all other parameters are named parameters
 
 Sensor types that require the use of [[Sensor Targets]] can either specify the target objects directly or specify a wildcard expression to have `New-Sensor` lookup these targets for you. If a wildcard expression is specified when creating sensors on multiple objects, note that `New-Sensor` will lookup the targets on each individual device, which could be time consuming.
 
