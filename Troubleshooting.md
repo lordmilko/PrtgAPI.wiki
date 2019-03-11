@@ -40,6 +40,22 @@ C:\> goprtg
 C:\> Set-PrtgClient -IgnoreSSL
 ```
 
+### The underlying connection was closed: An unexpected error occurred on send
+
+Your PRTG server has been locked down to only support TLS 1.2, however you are running on a version of .NET Framework that doesn't support TLS by default.
+
+To communicate with servers running TLS 1.2, you must manually instruct .NET to use this protocol
+
+```c#
+//C#
+ServicePointManager.SecurityProtocol = SecurityProtocolType.Tls12
+```
+
+```powershell
+# PowerShell
+[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
+```
+
 ## C# Logging
 
 PrtgAPI is capable of emitting verbose logging information via the `LogVerbose` event handler of a `PrtgClient`
