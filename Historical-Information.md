@@ -19,7 +19,7 @@ Historical information about events that have occurred on objects (sensors going
 var logs = client.GetLogs();
 ```
 
-By default, `GetLogs` will attempt to retrieve the last 500 logs from the root node for the past seven days. A custom number of items can be retrieved using the `count` parameter.
+By default, `GetLogs` will attempt to retrieve the last 500 logs from the root node for the past seven days. A custom number of items can be retrieved using the `count` parameter. If `count` is `null`, all logs within the specified time period for the specified object will be retrieved.
 
 ```c#
 // Retrieve the last 30,000 logs from the root node within the last 7 days
