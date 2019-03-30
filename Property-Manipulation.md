@@ -4,6 +4,7 @@
     * [Retrieving Properties](#retrieving-properties)
     * [Modifying Properties](#modifying-properties)
     * [Wrapper Types](#wrapper-types)
+    * [Channel Units](#channel-units)
     * [Unsupported Properties](#unsupported-properties)
 * [PowerShell](#powershell)
     * [Retrieving Properties](#retrieving-properties-1)
@@ -59,15 +60,22 @@ Channel objects do not have a separate method for retrieving their properties, a
 
 ### Modifying Properties
 
-Properties for all supported object types can be modified using the `SetObjectProperty` method.
+Properties for all supported *first class* object types can be modified using the `SetObjectProperty` method.
 
 ```c#
 //Change the Windows Domain of the device with ID 1001 to "contoso"
 client.SetObjectProperty(1001, ObjectProperty.WindowsDomain, "contoso");
 ```
+
+Channel properties can be modified using the `SetChannelProperty` method
+
 ```c#
 //Change the UpperErrorLimit of the channel with ID 2 on the sensor with ID 1002 to 100
-client.SetObjectProperty(1002, 2, ChannelProperty.UpperErrorLimit, 100);
+client.SetChannelProperty(1002, 2, ChannelProperty.UpperErrorLimit, 100);
+
+//Change the LowerErrorLimit of all channels on the sensor with ID 1001
+var channels = client.GetChannels(1001);
+client.SetChannelProperty(channels, ChannelProperty.LowerErrorLimit, 50);
 ```
 Even properties that appear as "read-only" in PRTG can be modified by `SetObjectProperty`
 
@@ -76,7 +84,7 @@ Even properties that appear as "read-only" in PRTG can be modified by `SetObject
 client.SetObjectProperty(1003, ObjectProperty.ExeFile, "newScript.ps1");
 ```
 
-When modifying a property with `SetObjectProperty`, PrtgAPI performs a type lookup of the specified property and verifies that the specified value is convertable to the target type. Type information is derived from the corresponding property returned from one of the `Get<object>Properties` methods (or in the case of Channels, the type of the property found on the `Channel` object).
+When modifying a property with `SetObjectProperty` or `SetChannelProperty`, PrtgAPI performs a type lookup of the specified property and verifies that the specified value is convertable to the target type. Type information is derived from the corresponding property returned from one of the `Get<object>Properties` methods (or in the case of Channels, the type of the property found on the `Channel` object).
 
 PrtgAPI understands any dependent properties a property may have, and updates the values of these properties as well to make sure the target property takes effect. For example, as the `WindowsDomain` property of an object is not active unless the `InheritWindowsCredentials` property is false, PrtgAPI will update the value of this property as well. This extends to multi-level relationships
 
@@ -97,9 +105,38 @@ client.SetObjectProperty(
 );
 ```
 
-When using `SetObjectProperty` on channels that use custom units, take into account the unit when specifying your value. e.g. a sensor may have a `LastValue` in megabytes, however its actual value may be in *bytes*. You can confirm the numeric value of a channel by referring to the `LastValueNumeric` property.
-
 Note: from PRTG 18.1.38 it is no longer possible to enable channel limits or set an error or warning message without having first set a limit value on at least one limit field (`UpperErrorLimit`, `LowerErrorLimit`, `UpperWarningLimit` or `LowerWarningLimit`). If PrtgAPI detects you are using version 18.1 or higher it will automatically validate all target channels have an existing limit value when trying to modify the `ErrorLimitMessage`, `WarningLimitMessage` or set `LimitsEnabled` to true. If any channels do not contain a limit value, an `InvalidOperationException` will be thrown, specifying the IDs of the sensors whose channel was missing a value.
+
+### Channel Units
+
+PRTG allows the *unit factor* of channels to be controlled via the *Channel Unit Configuration* section found on the Settings page of devices, groups and probes. Based on the current factor that is defined for a channel, this can influence how values are interpreted when modifying channel properties that relate to the channel's unit (e.g. a channel under a device whose a *Bytes (Disk)* is set to `MByte` should interpret setting an `UpperErrorLimit` of `100` differently than a channel under a device whose *Bytes (Disk)* is set to `GByte`).
+
+Both PRTG and PrtgAPI work around this issue by specifying the *unit factor* of a channel when executing a request. Unit factors can be viewed by inspecting the `Factor` property of `Channel` objects. While there is absolutely no need for you to utilize this property directly, as a consequence of this behavior it is important to note that
+1. Modifying the *Channel Unit Configuration* properties may invalidate the `Factor` any descendant `Channel` objects you currently hold reference to
+2. When modifying properties that require specifying a *unit factor*, PrtgAPI will inspect the `Factor` of all channels to determine how to construct the request.
+
+As a result, requests like the following
+
+```c#
+var channel = client.GetChannel(1001, 1);
+client.SetChannelProperty(channel.SensorId, channel.Id, ChannelProperty.UpperErrorLimit, 100);
+```
+
+are extremely inefficient, as the `Channel` object will need to be retrieved *again* inside of `SetChannelProperty`
+
+When *viewing* the current values of channels, the `DisplayLastValue` property will display a string containing the current value in terms of its custom unit. `LastValue` however will always display the value in terms of its raw underlying unit (e.g. *bytes*).
+
+```powershell
+C:\> Get-Sensor *mem* | Get-Channel *mem* | fl Name,*Last*
+
+Name             : Percent Available Memory
+DisplayLastValue : 27 %
+LastValue        : 27
+
+Name             : Available Memory
+DisplayLastValue : 1,116 MByte
+LastValue        : 1169711104
+```
 
 ### Wrapper Types
 
@@ -250,19 +287,7 @@ Get-Probe | Add-Device esxi-1 | Set-ObjectProperty -VMwareUserName root -VMwareP
 
 PrtgAPI will automatically attempt to coerce the specified value to the property's target type. If the specified value cannot be parsed, PrtgAPI will throw an exception alerting you of the specified and expected type.
 
-When using `Set-ChannelProperty` on channels that use custom units, take into account the unit when specifying your value. e.g. a sensor may have a "display value" in megabytes, however its actual value may be in *bytes*. You can confirm the numeric value of a channel by referring to the `LastValue` property.
-
-```powershell
-C:\> Get-Sensor *mem* | Get-Channel *mem* | fl Name,*Last*
-
-Name             : Percent Available Memory
-DisplayLastValue : 27 %
-LastValue        : 27
-
-Name             : Available Memory
-DisplayLastValue : 1,116 MByte
-LastValue        : 1169711104
-```
+When using `Set-ChannelProperty` on channels containing scaling custom units (e.g. bytes, megabytes, gigabytes, etc) PrtgAPI will automatically ensure the request is executed in terms of the correct unit for the channel. Depending on your application however it is possible you could get tripped up by this. For more information please see [Channel Units](#channel-units).
 
 When entering decimal numbers with `Set-ChannelProperty` it is important the number format matches that of the PRTG Server (determined by your PRTG server language); i.e. if PRTG uses commas to represent decimal places, you too must use commas to represent decimal places. If the correct number format is not used, PRTG will likely truncate the specified value, leading to undesirable results. As PowerShell treats commas as arrays, it is important to indicate to PowerShell your value is not an array, such as by representing it as a string.
 
