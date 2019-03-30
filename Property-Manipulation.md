@@ -118,11 +118,18 @@ Both PRTG and PrtgAPI work around this issue by specifying the *unit factor* of 
 As a result, requests like the following
 
 ```c#
+// Don't do this
 var channel = client.GetChannel(1001, 1);
 client.SetChannelProperty(channel.SensorId, channel.Id, ChannelProperty.UpperErrorLimit, 100);
 ```
 
-are extremely inefficient, as the `Channel` object will need to be retrieved *again* inside of `SetChannelProperty`
+are extremely inefficient, as the `Channel` object will need to be retrieved *again* inside of `SetChannelProperty`. Instead, simply pass the channel objects straight to `SetChannelProperty`
+
+```c#
+//Do this instead
+var channel = client.GetChannel(1001, 1);
+client.SetChannelProperty(channel, ChannelProperty.UpperErrorLimit, 100);
+```
 
 When *viewing* the current values of channels, the `DisplayLastValue` property will display a string containing the current value in terms of its custom unit. `LastValue` however will always display the value in terms of its raw underlying unit (e.g. *bytes*).
 
