@@ -163,7 +163,7 @@ PrtgAPI provides two ways to create a set of `RawSensorParameters` within PowerS
 * Import a hashtable
 * Add dictionary entries
 
-Hashtables can be used to instantiate new sensor parameter objects via the `-RawParameters` parameter of `New-SensorParameters`. When defining sensor parameters for a new sensor type, the first thing you must know is the parameters required to create the sensor. For information on how to determine this, please see the introduction of the [C# section](#unsupported) for creating unsupported sensor parameters.
+Hashtables can be used to instantiate new sensor parameter objects via the `-RawParameters` parameter of `New-SensorParameters`. When defining sensor parameters for a new sensor type, the first thing you must know is the parameters required to create the sensor. For information on how to determine this, please see the introduction of the [C# section](#sensor-parameters) for creating unsupported sensor parameters.
 
 Once you have determined the parameters required to create the specified sensor type, simply define a hashtable mapping each parameter name to its corresponding value.
 
