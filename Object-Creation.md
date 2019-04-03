@@ -27,7 +27,7 @@ PrtgAPI natively supports the creation of the following sensor types:
 * EXE/Script Advanced
 * WMI Service
 * HTTP
-* Sensor Factory (***From PrtgAPI 0.9.6***)
+* Sensor Factory
 
 For all other sensor types please see [[Dynamic Parameters]]
 
@@ -236,7 +236,7 @@ The `New-Sensor` cmdlet allows you to easily create sensor types natively suppor
 
 #### Simple
 
-To a simple sensor of a known type to PRTG, specify the type, name and destination of the sensor. (***From PrtgAPI 0.9.6***)
+To a simple sensor of a known type to PRTG, specify the type, name and destination of the sensor.
 
 ```powershell
 Get-Device -Id 1001 | New-Sensor -ExeXml "Veeam Backups" "DoStuff.ps1" -Mutex mutex1
@@ -246,7 +246,7 @@ PrtgAPI natively supports the creation of the following sensor types:
 * EXE/Script Advanced
 * WMI Service
 * HTTP
-* Sensor Factory (***From PrtgAPI 0.9.6***)
+* Sensor Factory
 
 Any property that can be found on the [sensor's parameters object](#advanced-parameters) can be specified as a parameter to `New-Sensor`. To view all sensor types that can be created, and the parameters that can be specified for each one, invoke `Get-Help New-Sensor` within PowerShell.
 
