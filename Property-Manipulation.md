@@ -1,15 +1,15 @@
 ### Contents
 * [Overview](#overview)
 * [C#](#c)
-    * [Retrieving Properties](#retrieving-properties)
-    * [Modifying Properties](#modifying-properties)
+    * [Get](#get)
+    * [Set](#set)
         * [Wrapper Types](#wrapper-types)
         * [Channel Units](#channel-units)
-    * [Unsupported Properties](#unsupported-properties)
+    * [Raw (Unsupported)](#raw-unsupported)
 * [PowerShell](#powershell)
-    * [Retrieving Properties](#retrieving-properties-1)
-    * [Modifying Properties](#modifying-properties-1)
-    * [Unsupported Properties](#unsupported-properties-1)
+    * [Get](#get-1)
+    * [Set](#set-1)
+    * [Raw](#raw-unsupported-1)
 
 ## Overview
 
@@ -23,7 +23,7 @@ To view a list of all properties currently supported by PrtgAPI, please [install
 
 ## C&#35;
 
-### Retrieving Properties
+### Get
 
 Sensor, Device, Group and Probe properties can be retrieved from PRTG using each of their respective `Get<object>Properties` methods
 
@@ -58,7 +58,7 @@ Note due to the way PrtgAPI retrieves object properties, pluralized property met
 
 Channel objects do not have a separate method for retrieving their properties, as these details are included in the standard channel response. For more information on retrieving channels, please see [[Channels]].
 
-### Modifying Properties
+### Set
 
 Properties for all supported *first class* object types can be modified using the `SetObjectProperty` method.
 
@@ -158,7 +158,7 @@ client.SetObjectProperty(1234, ObjectProperty.Interval, (ScanningInterval) new T
 
 Note: if a custom scanning interval is specified that is not supported by PRTG, PRTG will automatically select the closest interval to the specified value.
 
-### Unsupported Properties
+### Raw (Unsupported)
 
 For properties not yet supported by PrtgAPI's type system, it is still possible to retrieve such properties via the `GetObjectPropertiesRaw` method.
 
@@ -216,7 +216,7 @@ Note: unsupported channel properties cannot be modified.
 
 ## PowerShell
 
-### Retrieving Properties
+### Get
 
 Properties can be retrieved from Sensors, Devices, Groups and Probes using the `Get-ObjectProperty` cmdlet
 
@@ -252,7 +252,7 @@ Object properties currently supported by PrtgAPI are documented across several P
 * `Get-Help ObjectSettings` - Devices, Groups and Probes
 * `Get-Help ChannelSettings` - Channels
 
-### Modifying Properties
+### Set
 
 Properties for Sensors, Devices, Groups and Probes can be modified using the `Set-ObjectProperty` cmdlet, while Channel properties can be modified using the `Set-ChannelProperty` cmdlet. By default, these cmdlets operate in *batch mode* and are also capable of executing in *PassThru Mode*. For information on batch mode and PassThru Mode, please see [Batch Requests](Requests#batch) and [PassThru Requests](Requests#passthru) respectively.
 
@@ -302,7 +302,7 @@ If the number format of your operating system does not match the number format o
 
 Note: from PRTG 18.1.38 it is no longer possible to enable channel limits or set an error or warning message without having first set a limit value on at least one limit field (`UpperErrorLimit`, `LowerErrorLimit`, `UpperWarningLimit` or `LowerWarningLimit`). If PrtgAPI detects you are using version 18.1 or higher it will automatically validate all target channels have an existing limit value when trying to modify the `ErrorLimitMessage`, `WarningLimitMessage` or set `LimitsEnabled` to true. If any channels do not contain a limit value, an `InvalidOperationException` will be thrown, specifying the IDs of the sensors whose channel was missing a value.
 
-### Unsupported Properties
+### Raw (Unsupported)
 
 Properties not yet supported by PrtgAPI can still be interacted with via the *Raw* Parameter Sets of the `Get-ObjectProperty` and `Set-ObjectProperty` cmdlets.
 
