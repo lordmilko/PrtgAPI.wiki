@@ -153,7 +153,7 @@ For information on creating new notification triggers please see [Notification T
 
 ### Cloning
 
-Sensors, Devices and Groups are capable of being cloned with PrtgAPI via the `CloneObject` method.
+Sensors, Devices and Groups are capable of being cloned with PrtgAPI via the `CloneObject` method. To clone an object, the ID of the object to clone, the name to give the new object and the parent the new object should be created under should be specified. When specifying the source and parent destination, either an `IPrtgObject` or numeric ID can be used.
 
 ```c#
 //Clone the device named "dc-1" to a new device called "dc-2" specifying the
@@ -162,14 +162,14 @@ Sensors, Devices and Groups are capable of being cloned with PrtgAPI via the `Cl
 
 var device = client.GetDevices(Property.Name, "dc-1").First();
 
-var newDeviceId = client.CloneObject(device.Id, "dc-2", "192.168.0.2", device.ParentId);
+var newDeviceId = client.CloneObject(device, "dc-2", "192.168.0.2", device.ParentId);
 ```
 ```c#
 //Clone the sensor with ID 1001 under its parent device, naming the new sensor
 //"Clone of <original name>"
 var sensor = client.GetSensors(Property.Id, 1001).First();
 
-var newSensorId = client.CloneObject(sensor.Id, $"Clone of {sensor}", sensor.ParentId);
+var newSensorId = client.CloneObject(sensor, $"Clone of {sensor}", sensor.ParentId);
 ```
 
 When an object is cloned PRTG will return the object ID of the resultant object. As cloned objects are paused by default, you will likely want to execute a *Resume* request via the `ResumeObject` method
@@ -179,7 +179,6 @@ client.ResumeObject(newSensorId);
 ```
 
 **Note: upon resuming a cloned device, [PRTG may automatically perform an auto-discovery](https://www.paessler.com/manuals/prtg/clone_object) of the cloned device depending on the auto-discovery mode of the device. This property can be modified in bulk by setting the `AutoDiscoveryMode` property to `Manual`. For more information, see [[Property Manipulation]].**
-
 
 Note however that depending on the speed of your PRTG install, PRTG may take some time to actually finalize creating the object. If an object is still in the process of being created, any attempts to retrieve the new object will return nothing. This can be remediated by executing repeated requests until the object can be resolved
 
