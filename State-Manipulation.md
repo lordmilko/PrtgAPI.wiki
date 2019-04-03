@@ -42,6 +42,13 @@ When pausing an object, the duration and pause message are optional. If a durati
 client.PauseObject(1001);
 ```
 
+Certain `PauseObject` overloads allow you to specify a value of type `Either<IPrtgObject, int>`. *Either* an `IPrtgObject` can be specified or an `int` can be specified. This is useful if you already have a reference to the object you wish to pause.
+
+```powershell
+//Pause an object using an object reference
+client.PauseObject(sensor);
+```
+
 Multiple objects can be paused in a single request by specifying an array of object IDs
 ```c#
 //Pause all sensors
@@ -58,11 +65,11 @@ var downSensors = client.GetSensors(Status.Down);
 
 foreach(var sensor in downSensors)
 {
-    client.AcknowledgeSensor(sensor.Id, 15, "Go away!");
+    client.AcknowledgeSensor(sensor, 15, "Go away!");
 }
 ```
 
-Like `PauseObject`, the duration and message are optional. If the duration is not specified or is null, the sensor will be acknowledged indefinitely. Multiple objects can be acknowledged in a single request by specifying an array of object IDs.
+Like `PauseObject`, the duration and message are optional. If the duration is not specified or is null, the sensor will be acknowledged indefinitely. Overloads that operate on a single sensor will accept *either* a `Sensor` object reference or the numeric sensor ID. Multiple objects can be acknowledged in a single request by specifying an array of object IDs.
 
 Regardless of how long a sensor is acknowledged for, PRTG will continue attempting to monitor it. If the sensor returns to an `Up` status, in the event the sensor goes `Down` again the sensor will need to be re-acknowledged.
 
