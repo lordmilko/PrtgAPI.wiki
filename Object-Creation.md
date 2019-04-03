@@ -3,7 +3,7 @@
     * [Sensors](#sensors)
     * [Devices](#devices)
     * [Groups](#groups)
-    * [Notification Triggers](notification-triggers#add)
+    * [Notification Triggers](#notification-triggers)
     * [Cloning](#cloning)
     * [Auto-Discovery](#auto-discovery)
 * [PowerShell](#powershell)
@@ -13,7 +13,7 @@
         * [Advanced: Creation](#advanced-creation)
     * [Devices](#devices-1)
     * [Groups](#groups-1)
-    * [Notification Triggers](notification-triggers#add-1)
+    * [Notification Triggers](#notification-triggers)
     * [Cloning](#cloning-1)
     * [Auto-Discovery](#auto-discovery-1)
 
@@ -146,6 +146,10 @@ By default PrtgAPI will resolve any new groups to their resultant `Group` object
 //Create a new group named "Servers" under the object with ID 3003 without resolving it
 client.AddGroup(3003, "Servers", false);
 ```
+
+### Notification Triggers
+
+For information on creating new notification triggers please see [Notification Triggers](notification-nriggers#add).
 
 ### Cloning
 
@@ -433,6 +437,10 @@ Get-Probe contoso | Add-Group $params
 ```
 
 By default Add-Group will attempt to resolve the new group created under the parent object. As PRTG does not return the ID of the created object, PrtgAPI achieves this by diffing the groups present under the parent before and after the group is created. While this is generally very reliable, in the event something or someone else creates another new groupwith the same name under the parent object in the time period between the first and second diff, PrtgAPI will throw an `ObjectResolutionException` specifying the names and Object IDs of the objects found. If you do not wish to resolve the created object, this behavior can be disabled by specifying `-Resolve:$false`.
+
+### Notification Triggers
+
+For information on creating new notification triggers please see [Notification Triggers](notification-nriggers-1#add).
 
 ### Cloning
 
