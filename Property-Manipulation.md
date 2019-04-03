@@ -29,11 +29,18 @@ Sensor, Device, Group and Probe properties can be retrieved from PRTG using each
 
 ```c#
 //Retrieve all sensor properties
-var sensorSettings = client.GetSensorProperties();
+var sensorSettings = client.GetSensorProperties(1001);
 ```
 ```c#
 //Retrieve all device properties
-var deviceProperties = client.GetDeviceProperties();
+var deviceProperties = client.GetDeviceProperties(1002);
+```
+
+Either can object ID or existing object reference can be specified
+
+```c#
+//Retrieve sensor properties for an existing sensor object
+var sensorSettings = client.GetSensorProperties(sensor);
 ```
 
 Certain properties (often fields considered "read-only") can only be retrieved by directly asking for them, and will not be returned in the general queries for all properties present on an object.
@@ -67,6 +74,13 @@ Properties for all supported *first class* object types can be modified using th
 client.SetObjectProperty(1001, ObjectProperty.WindowsDomain, "contoso");
 ```
 
+As is the case when retrieving properties, Either can object ID or existing object reference can be specified
+
+```c#
+//Change the Windows Domain a given device to "contoso"
+client.SetObjectProperty(device, ObjectProperty.WindowsDomain, "contoso");
+```
+
 Channel properties can be modified using the `SetChannelProperty` method
 
 ```c#
@@ -75,6 +89,7 @@ client.SetChannelProperty(1002, 2, ChannelProperty.UpperErrorLimit, 100);
 
 //Change the LowerErrorLimit of all channels on the sensor with ID 1001
 var channels = client.GetChannels(1001);
+
 client.SetChannelProperty(channels, ChannelProperty.LowerErrorLimit, 50);
 ```
 Even properties that appear as "read-only" in PRTG can be modified by `SetObjectProperty`
