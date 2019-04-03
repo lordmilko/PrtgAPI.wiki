@@ -1,23 +1,25 @@
 ### Contents
 * [C#](#c)
-    * [Sensor Creation](#sensor-creation)
-    * [Device Creation](#device-creation)
-    * [Group Creation](#group-creation)
+    * [Sensors](#sensors)
+    * [Devices](#devices)
+    * [Groups](#groups)
+    * [Notification Triggers](notification-nriggers#add)
     * [Cloning](#cloning)
     * [Auto-Discovery](#auto-discovery)
 * [PowerShell](#powershell)
-    * [Sensor Creation](#sensor-creation-1)
+    * [Sensors](#sensors-1)
         * [Simple](#simple)
         * [Advanced: Parameters](#advanced-parameters)
         * [Advanced: Creation](#advanced-creation)
-    * [Device Creation](#device-creation-1)
-    * [Group Creation](#group-creation-1)
+    * [Devices](#devices-1)
+    * [Groups](#groups-1)
+    * [Notification Triggers](notification-nriggers#add-1)
     * [Cloning](#cloning-1)
     * [Auto-Discovery](#auto-discovery-1)
 
 ## C&#35;
 
-### Sensor Creation
+### Sensors
 
 PrtgAPI is capable of creating brand new instances of all sensor types supported by PRTG. Due to the sheer number of available sensor types however, PrtgAPI only includes native support for a limited subset of this range. For all other sensor types, PrtgAPI defines an interface that allows custom sensor parameters to be [generated](Dynamic-Parameters) and [created](Custom-Parameters).
 
@@ -82,7 +84,7 @@ parameters.DynamicType = true;
 
 For information on creating custom sensor parameter objects for creating sensor types not currently supported by PrtgAPI, see [[Dynamic Parameters]] and [[Custom Parameters]].
 
-### Device Creation
+### Devices
 
 A brand new device can be created under an existing group or probe via the `AddDevice` method.
 
@@ -113,7 +115,7 @@ By default PrtgAPI will resolve any new devices to their resultant `Device` obje
 client.AddDevice(1001, "dc-1", resolve: false);
 ```
 
-### Group Creation
+### Groups
 
 A brand new group can be created under an existing group or probe via the `AddGroup` method.
 
@@ -223,7 +225,7 @@ Depending on the size of your PRTG installation, auto-discovery operations can c
 
 ## PowerShell
 
-### Sensor Creation
+### Sensors
 
 PrtgAPI provides two ways of creating new sensors on objects
 
@@ -366,7 +368,7 @@ $params.DynamicType = $true
 
 For information on creating custom sensor parameter objects for creating sensor types not currently supported by PrtgAPI, see [[Dynamic Parameters]] and [[Custom Parameters]].
 
-### Device Creation
+### Devices
 
 A brand new device can be created under an existing group or probe via the `Add-Device` cmdlet.
 
@@ -407,7 +409,7 @@ Get-Probe contoso | Add-Device $params
 
 By default `Add-Device` will attempt to resolve the new device created under the parent object. As PRTG does not return the ID of the created object, PrtgAPI achieves this by diffing the devices present under the parent before and after the device is created. While this is generally very reliable, in the event something or someone else creates another new device with the same name under the parent object in the time period between the first and second diff, PrtgAPI will throw an `ObjectResolutionException` specifying the names and Object IDs of the objects found. If you do not wish to resolve the created object, this behavior can be disabled by specifying `-Resolve:$false`.
 
-### Group Creation
+### Groups
 
 A brand new device can be created under an existing group or probe via the `Add-Group` cmdlet.
 
