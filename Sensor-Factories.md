@@ -127,7 +127,7 @@ C:\> $sensors | New-SensorFactoryDefinition "Highest CPU Load" -Aggregator { "ma
 max(channel(1001,0),max(channel(2001,0),max(channel(3001,0),channel(4001,0))))
 ```
 
-When specifying an `-Aggregator`, either a custom `ScriptBlock` expression or well known aggregation function (`Sum`, `Min`, `Max`, `Average`) can be used. ***(from PrtgAPI 0.9.6)***
+When specifying an `-Aggregator`, either a custom `ScriptBlock` expression or well known aggregation function (`Sum`, `Min`, `Max`, `Average`) can be used.
 
 ```powershell
 $sensors | fdef "Highest CPU Load" -Aggregator Max
@@ -173,7 +173,7 @@ A `-Finalizer` can only be applied when `-Aggregator` is a `ScriptBlock`. If a w
 
 ### Summary
 
-While it is possible to generate *aggregated* channels in addition to *individual* channels via multiple invocations of `New-SensorFactoryDefinition`, this can be somewhat tedious for the common case of desiring a leading *aggregation* channel followed by its constituents. ***(from PrtgAPI 0.9.6)***
+While it is possible to generate *aggregated* channels in addition to *individual* channels via multiple invocations of `New-SensorFactoryDefinition`, this can be somewhat tedious for the common case of desiring a leading *aggregation* channel followed by its constituents.
 
 To assist with this scenario, PrtgAPI allows specifying an optional `-SummaryName` / `-SummaryExpression`.
 
