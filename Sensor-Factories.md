@@ -320,4 +320,5 @@ Available Memory    2012         0    312 MByte         False
 ## See Also
 
 * [[Sensors]]
+* [Object Creation](Object-Creation#simple)
 * [PRTG Manual](https://www.paessler.com/manuals/prtg/sensor_factory_sensor)
