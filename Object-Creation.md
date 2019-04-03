@@ -51,7 +51,7 @@ var parameters = new ExeXmlSensorParameters("testScript.ps1")
 
 PrtgAPI is capable of querying PRTG for a list of supported *sensor targets* that can be used with a new sensor (such as a list of EXE/Script files present on a device's probe, or a list of WMI Services that are installed on a device). For more information, see [[Sensor Targets]].
 
-In order to add a sensor, call the `AddSensor` method with the ID of the device the sensor will apply to, as well as the parameters that define the sensor to create.
+In order to add a sensor, call the `AddSensor` method with the `Device` or ID of the device the sensor will apply to, as well as the parameters that define the sensor to create.
 
 ```c#
 //You can specify values either in the constructor, or via object initialization
@@ -88,7 +88,7 @@ For information on creating custom sensor parameter objects for creating sensor 
 
 A brand new device can be created under an existing group or probe via the `AddDevice` method.
 
-The easiest way to create a new device is to call `AddDevice` with a parent ID and name, optionally specifying the host and optional auto-discovery mode. If the host is not specified, the name of the device will be used as a hostname.
+The easiest way to create a new device is to call `AddDevice` with a parent (`GroupOrProbe` or ID) and name, optionally specifying the host and optional auto-discovery mode. If the host is not specified, the name of the device will be used as a hostname.
 
 ```c#
 var device = client.AddDevice(3001, "dc-1", "192.168.0.1", AutoDiscoveryMode.Automatic);
@@ -112,14 +112,14 @@ By default PrtgAPI will resolve any new devices to their resultant `Device` obje
 
 ```c#
 //Add a new device without resolving it
-client.AddDevice(1001, "dc-1", resolve: false);
+client.AddDevice(probe, "dc-1", resolve: false);
 ```
 
 ### Groups
 
 A brand new group can be created under an existing group or probe via the `AddGroup` method.
 
-The easiest way to create a new group is to call `AddGroup` with just a parent ID and a name.
+The easiest way to create a new group is to call `AddGroup` with just a parent (`GroupOrProbe` or ID) and a name.
 
 ```c#
 //Create a new group named "Servers" under the object with ID 3003
@@ -135,7 +135,7 @@ var parameters = new NewGroupParameters("Servers")
     Tags = new[] { "CoreInfrastructure" }
 };
 
-var group = client.AddGroup(3003, parameters);
+var group = client.AddGroup(probe, parameters);
 ```
 
 While the PRTG UI allows specifying a vast array of properties on a group at the time of creation, for maintainability purposes PrtgAPI only supports the most critical properties pertinent to group objects. If you wish to modify any other properties of the group, this can be done so after the group is created via the [SetObjectProperty](Property-Manipulation#modifying-properties) method.
