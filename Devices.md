@@ -95,9 +95,9 @@ var info = client.GetSystemInfo(1001);
 ```
 
 PrtgAPI provides several `GetSystemInfo` overloads for retrieving system information
-* `GetSystemInfo(int)`: retrieve all system information for an object
-* `GetSystemInfo<T>(int)`: retrieve a specific type of system info based on its object type (such as `DeviceHardwareInfo`)
-* `GetSystemInfo(int, SystemInfoType)`: retrieve a specific type of system info based on its enum type (such as `SystemInfoType.Hardware`)
+* `GetSystemInfo(Either<Device, int>)`: retrieve all system information for an object
+* `GetSystemInfo<T>(Either<Device, int>)`: retrieve a specific type of system info based on its object type (such as `DeviceHardwareInfo`)
+* `GetSystemInfo(Either<Device, int>, SystemInfoType)`: retrieve a specific type of system info based on its enum type (such as `SystemInfoType.Hardware`)
 
 When you only require a specific type of system information, it is recommended to use `GetSystemInfo<T>` for maximum performance.
 
