@@ -3,7 +3,7 @@
     * [Sensors](#sensors)
     * [Devices](#devices)
     * [Groups](#groups)
-    * [Notification Triggers](notification-nriggers#add)
+    * [Notification Triggers](notification-triggers#add)
     * [Cloning](#cloning)
     * [Auto-Discovery](#auto-discovery)
 * [PowerShell](#powershell)
@@ -13,7 +13,7 @@
         * [Advanced: Creation](#advanced-creation)
     * [Devices](#devices-1)
     * [Groups](#groups-1)
-    * [Notification Triggers](notification-nriggers#add-1)
+    * [Notification Triggers](notification-triggers#add-1)
     * [Cloning](#cloning-1)
     * [Auto-Discovery](#auto-discovery-1)
 
