@@ -5,7 +5,7 @@
     * [Aggregation](#aggregation)
     * [Finalizers](#finalizers)
     * [Summary](#summary)
-    * [Sensor Creation](#new-sensors)
+    * [Sensor Creation](#sensor-creation)
     * [Examples](#examples)
 * [Get Sensor Factory Sources](#get-sensor-factory-sources)
 
