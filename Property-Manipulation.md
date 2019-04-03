@@ -175,7 +175,7 @@ Note: if a custom scanning interval is specified that is not supported by PRTG, 
 
 ### Raw (Unsupported)
 
-For properties not yet supported by PrtgAPI's type system, it is still possible to retrieve such properties via the `GetObjectPropertiesRaw` method.
+For properties not yet supported by PrtgAPI's type system, it is still possible to retrieve such properties via the `GetObjectPropertiesRaw` method. As is the case when retrieving supported properties, either an object ID or existing object reference can be specified.
 
 ```c#
 //Retrieve all properties present on the settings page of the probe with ID 3002
