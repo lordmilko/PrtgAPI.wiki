@@ -42,7 +42,7 @@ When pausing an object, the duration and pause message are optional. If a durati
 client.PauseObject(1001);
 ```
 
-Certain `PauseObject` overloads allow you to specify a value of type `Either<IPrtgObject, int>`. *Either* an `IPrtgObject` can be specified or an `int` can be specified. This is useful if you already have a reference to the object you wish to pause.
+Certain `PauseObject` overloads allow you to specify a value of type `Either<IPrtgObject, int>`. *Either* an `IPrtgObject` or an `int` can be specified. This is useful if you already have a reference to the object you wish to pause.
 
 ```powershell
 //Pause an object using an object reference
