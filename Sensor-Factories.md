@@ -93,7 +93,7 @@ For scenarios in which you may wish to change the the formula used by each chann
 # Create a sensor factory displaying the amount of "used" memory
 # by inverting the "Percent Available Memory" channel (ID: 0)
 C:\> $sensors = Get-Sensor -Tags wmimemorysensor
-C:\> $sensors | New-SensorFactoryDefinition { $_.Device } -Expression { "100 - $expr" } 0
+C:\> $sensors | fdef { $_.Device } -Expression { "100 - $expr" }
 
 #1:dc1
 100 - channel(1001,0)
@@ -116,7 +116,7 @@ To create a channel definition that involves performing mathematical operations 
 ```powershell
 # Determine the total number of Active Sessions across all terminal servers
 C:\> $sensors = Get-Sensor -Tags wmiterminalservice*
-C:\> $sensors | New-SensorFactoryDefinition "Active Sessions" -Aggregator { "$acc + $expr" } 1
+C:\> $sensors | fdef "Active Sessions" -Aggregator { "$acc + $expr" } 1
 
 #1:Active Sessions
 channel(1001,1) + channel(2002,1) + channel(3001,1) ...
@@ -124,7 +124,7 @@ channel(1001,1) + channel(2002,1) + channel(3001,1) ...
 ```powershell
 # Determine the highest CPU Load of all CPU Load sensors
 C:\> $sensors = Get-Sensor -Tags wmicpuloadsensor
-C:\> $sensors | New-SensorFactoryDefinition "Highest CPU Load" -Aggregator { "max($expr,$acc)" } 0
+C:\> $sensors | fdef "Highest CPU Load" -Aggregator { "max($expr,$acc)" }
 
 #1:Highest CPU Load
 max(channel(1001,0),max(channel(2001,0),max(channel(3001,0),channel(4001,0))))
@@ -145,7 +145,7 @@ When operating in aggregation mode, PrtgAPI will only create a single channel de
 
 ```powershell
 C:\> $sensors = Get-Sensor -Tags wmiterminalservice* 
-C:\> $sensors | New-SensorFactoryDefinition { $_.Device } 1 -StartId 2
+C:\> $sensors | fdef { $_.Device } 1 -StartId 2
 
 #2:ts1
 channel(1001,1)
@@ -166,7 +166,7 @@ For scenarios requiring post processing actions be performed on accumulated resu
 
 ```powershell
 C:\> $sensors = Get-Sensor -Tags wmicpuloadsensor
-C:\> $sensors | New-SensorFactoryDefinition "Average CPU Load" -Aggregator { "$expr + $acc" } -Finalizer { "($acc)/$($sensors.Count)" } 0
+C:\> $sensors | fdef "Average CPU Load" -Aggregator { "$expr + $acc" } -Finalizer { "($acc)/$($sensors.Count)" } 0
 
 #1:Average CPU Load
 (channel(1001,0) + channel(2001,0) + channel(3001,0) + channel(4001,0))/4
