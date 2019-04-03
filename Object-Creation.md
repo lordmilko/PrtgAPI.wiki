@@ -288,7 +288,7 @@ To view the parameters `New-Sensor` will use without actually creating your sens
 ```powershell
 C:\> Get-Sensor -Tags wmicpu* | New-Sensor -Factory "CPU Overview" { $_.Device } -sn "Average CPU" -se Average -DestinationId 1001 -WhatIf
 
-What if: Performing the operation "New-Sensor: Name = 'CPU Overview', ChannelDefinition = '
+What if: Performing the operation "New-Sensor: Name = 'CPU Overview', ChannelDefinition =
 
 #1:Average CPU
 avg(channel(2020,0), channel(2047,0), channel(2059,0))
@@ -299,7 +299,7 @@ channel(2047,0)
 #4:fs-1
 channel(2059,0)
 
-'" on target "Device ID: 1001".
+" on target "Device ID: 1001".
 ```
 
 #### Advanced: Parameters
