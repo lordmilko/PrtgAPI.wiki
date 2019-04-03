@@ -109,8 +109,6 @@ Note: from PRTG 18.1.38 it is no longer possible to enable channel limits or set
 
 ### Channel Units
 
-***From PrtgAPI 0.9.6***
-
 PRTG allows the *unit factor* of channels to be controlled via the *Channel Unit Configuration* section found on the Settings page of devices, groups and probes. Based on the current factor that is defined for a channel, this can influence how values are interpreted when modifying channel properties that relate to the channel's unit (e.g. a channel under a device whose a *Bytes (Disk)* is set to `MByte` should interpret setting an `UpperErrorLimit` of `100` differently than a channel under a device whose *Bytes (Disk)* is set to `GByte`).
 
 Both PRTG and PrtgAPI work around this issue by specifying the *unit factor* of a channel when executing a request. Unit factors can be viewed by inspecting the `Factor` property of `Channel` objects. While there is absolutely no need for you to utilize this property directly, as a consequence of this behavior it is important to note that
