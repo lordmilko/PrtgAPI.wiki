@@ -12,7 +12,7 @@
 
 PrtgAPI can assist in the creation of complex sensor factories via the `New-SensorFactoryDefinition` cmdlet.
 
-`New-SensorFactoryDefinition` can be used to automatically create channel definition records for a collection of PRTG Sensors. As a shorthand, the `New-SensorFactoryDefinition` cmdlet can be invoked via the `fdef` cmdlet ***(from PrtgAPI 0.9.6)***
+`New-SensorFactoryDefinition` can be used to automatically create channel definition records for a collection of PRTG Sensors. As a shorthand, the `New-SensorFactoryDefinition` cmdlet can be invoked via the `fdef` cmdlet.
 
 ### Basic Usage
 
