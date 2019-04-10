@@ -313,6 +313,12 @@ When using `Set-ChannelProperty` on channels containing scaling custom units (e.
 
 When entering decimal numbers with `Set-ChannelProperty` it is important the number format matches that of the PRTG Server (determined by your PRTG server language); i.e. if PRTG uses commas to represent decimal places, you too must use commas to represent decimal places. If the correct number format is not used, PRTG will likely truncate the specified value, leading to undesirable results. As PowerShell treats commas as arrays, it is important to indicate to PowerShell your value is not an array, such as by representing it as a string.
 
+```powershell
+# Set the UpperErrorLimit to 1.1 on a PRTG server whose number format
+# uses commas as the decimal point
+$channel | Set-ChannelProperty -UpperErrorLimit "1,1"
+```
+
 If the number format of your operating system does not match the number format of your PRTG server (i.e. a German copy of Windows connecting to an English PRTG server) decimal values will not be serialized correctly. You can bypass this (for both regular objects and channels) by specifying a set of custom parameters. For more information, see [this issue](https://github.com/lordmilko/PrtgAPI/issues/48#issuecomment-439348802).
 
 Note: from PRTG 18.1.38 it is no longer possible to enable channel limits or set an error or warning message without having first set a limit value on at least one limit field (`UpperErrorLimit`, `LowerErrorLimit`, `UpperWarningLimit` or `LowerWarningLimit`). If PrtgAPI detects you are using version 18.1 or higher it will automatically validate all target channels have an existing limit value when trying to modify the `ErrorLimitMessage`, `WarningLimitMessage` or set `LimitsEnabled` to true. If any channels do not contain a limit value, an `InvalidOperationException` will be thrown, specifying the IDs of the sensors whose channel was missing a value.
