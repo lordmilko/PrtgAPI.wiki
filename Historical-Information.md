@@ -190,7 +190,7 @@ When invoked without specifying an object, `Get-ObjectLog` will retrieve all log
 
 ```powershell
 # Retrieve logs for the sensor with ID 3024 for the past 7 days
-C:\> Get-Sensor -Id 3024 | Get-ObjectLog
+C:\> Get-ObjectLog -Id 3024
 
 DateTime              Id    Name    Device  Status            Message
 --------              --    ----    ------  ------            -------
