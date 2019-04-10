@@ -118,7 +118,7 @@ Due to limitations of the PRTG API, channels that contain value lookups will onl
 
 ```c#
 var sensor = client.GetSensor(1041);
-var history = client.GetSensorHistory(sensor.Id, (int)sensor.Interval.TotalSeconds);
+var history = client.GetSensorHistory(sensor, (int)sensor.Interval.TotalSeconds);
 ```
 
 Records returned by `GetSensorHistory` are ordered newest to oldest. As such, `startDate` represents the *closest time to now*, while *endDate* represents *the furthest point to retrieve to*. If only an `endDate` is specified, logs will be retrieved between now and then
