@@ -13,7 +13,7 @@
         * [Advanced: Creation](#advanced-creation)
     * [Devices](#devices-1)
     * [Groups](#groups-1)
-    * [Notification Triggers](#notification-triggers)
+    * [Notification Triggers](#notification-triggers-1)
     * [Cloning](#cloning-1)
     * [Auto-Discovery](#auto-discovery-1)
 
