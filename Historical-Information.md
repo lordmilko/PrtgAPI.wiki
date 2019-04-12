@@ -245,13 +245,14 @@ DateTime              Id    Name                  Device  Status         Message
 4/11/2017 1:50:23 AM  2001  Contoso (Head Office)         Disconnected   Probe "Contoso (Head Office)" at...
 ```
 
-Logs can also be filtered by name, however note ***filtering by name is not supported server side***. When you filter by name `Get-ObjectLog` will retrieve logs including those that do not match the specified name and then filter these for you before sending to the pipeline. As such, keep in mind that when filtering by name the `-Count` parameter will not work. To select a certain number of items, use the `Select-Object` cmdlet instead.
+Logs can also be filtered by name, however note ***filtering by name is not supported server side***. When you filter by name `Get-ObjectLog` will retrieve logs including those that do not match the specified name and then filter these for you before sending to the pipeline. As such, keep in mind that when filtering by name the `-Count` parameter will not work exactly as you intended. To attempt to meet your request, when an end date is not specified `Get-ObjectLog` will continuously attempt to retrieve additional records for you until it goes through all records that exist in PRTG. To select a certain number of items, you may want to consider using the `Select-Object` cmdlet instead.
 
 ```powershell
-# This will not work
+# Try and retrieve 3 logs named "probe health" amongst all logs that exist in PRTG
 Get-ObjectLog "probe health" -Count 3
 
-# Use this instead
+# Retrieve the first 3 logs named "probe health" amongst only the lons that
+# are returned in the default search period
 Get-ObjectLog "probe health" | select -first 3
 ```
 
