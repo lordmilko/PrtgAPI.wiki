@@ -149,7 +149,7 @@ client.AddGroup(3003, "Servers", false);
 
 ### Notification Triggers
 
-For information on creating new notification triggers please see [Notification Triggers](notification-triggers#add).
+For information on creating new notification triggers please see [Notification Triggers](Notification-Triggers#add).
 
 ### Cloning
 
@@ -441,7 +441,7 @@ By default Add-Group will attempt to resolve the new group created under the par
 
 ### Notification Triggers
 
-For information on creating new notification triggers please see [Notification Triggers](Notification-Triggers#add).
+For information on creating new notification triggers please see [Notification Triggers](Notification-Triggers#add-1).
 
 ### Cloning
 
