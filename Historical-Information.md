@@ -251,7 +251,7 @@ Logs can also be filtered by name, however note ***filtering by name is not supp
 # Try and retrieve 3 logs named "probe health" amongst all logs that exist in PRTG
 Get-ObjectLog "probe health" -Count 3
 
-# Retrieve the first 3 logs named "probe health" amongst only the lons that
+# Retrieve the first 3 logs named "probe health" amongst only the logs that
 # are returned in the default search period
 Get-ObjectLog "probe health" | select -first 3
 ```
