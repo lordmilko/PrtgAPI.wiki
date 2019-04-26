@@ -241,9 +241,11 @@ The `New-Sensor` cmdlet allows you to easily create sensor types natively suppor
 
 #### Simple
 
-To a simple sensor of a known type to PRTG, specify the type, name and destination of the sensor.
+To create a simple sensor of a known type to PrtgAPI, at a minimum you must specify the specify the type, name and destination of the sensor.
 
 ```powershell
+# Create an ExeXml sensor called "Veeam Backups" on the device with ID 1001
+# that executes the script DoStuff.ps1 under the mutex "mutex1"
 Get-Device -Id 1001 | New-Sensor -ExeXml "Veeam Backups" "DoStuff.ps1" -Mutex mutex1
 ```
 
