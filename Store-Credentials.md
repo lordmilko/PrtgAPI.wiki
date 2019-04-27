@@ -83,7 +83,7 @@ To uninstall a GoPrtg server, run
 Uninstall-GoPrtgServer
 ```
 
-If you have more than one server registered, you will need to specify a server name, alias or wildcard matching one or more server names. When the last server is removed from your profile. To remove all GoPrtg functions at once, you can run `Uninstall-GoPrtgServer` specifying the `-Force` parameter
+If you have more than one server registered, you will need to specify a server name, alias or wildcard matching one or more server names. When the last server is removed, PrtgAPI will remove all traces of GoPrtg's infrastructure from your PowerShell profile. To remove all GoPrtg functions at once, you can run `Uninstall-GoPrtgServer` specifying the `-Force` parameter
 
 ```powershell
 Uninstall-GoPrtgServer dev
