@@ -94,13 +94,19 @@ Uninstall-GoPrtgServer -Force
 
 ## Enumeration
 
-To view a list of GoPrtg servers registered in your profile, run
+To view a list of GoPrtg servers registered in your profile, use the `Get-GoPrtgServer` cmdlet.
 
 ```powershell
-Get-GoPrtgServer
+C:\> Get-GoPrtgServer
+
+[!] Server                      Alias  UserName
+--- ------                      -----  --------
+[*] prtg.example.com                   prtgadmin
+[ ] http://ci-prtg-1            ci     prtgadmin
+[ ] http://prtgdev.example.com  dev    prtgadmin
 ```
 
-To view a specific subset of servers, you may also optionally specify a server name, alias or wildcard matching a server name
+The currently active server is highlighted with an asterisk `*`. To view a specific subset of servers, you may also optionally specify a server name, alias or wildcard matching a server name
 
 ```powershell
 Get-GoPrtgServer *example.com
