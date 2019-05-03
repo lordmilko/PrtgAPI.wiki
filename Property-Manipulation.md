@@ -186,7 +186,9 @@ Console.WriteLine($"Hello, my name is {properties["name"]}");
 
 `GetObjectPropertiesRaw` returns a dictionary containing all properties present on an object. Object properties can be referred to by their raw property names (with trailing underscores removed). `GetObjectPropertiesRaw` can also be used for identifying raw property names to potentially use with `SetObjectPropertyRaw` (see below). Typically, all raw property names (with the exception of inheritance related properties) returned by `GetObjectPropertiesRaw` will require a trailing underscore in order to directly manipulate them.
 
-Raw properties can also be retrieved via the `GetObjectPropertyRaw` method. Properties returned by `GetObjectPropertyRaw` will always be returned as strings, leaving it up to the programmer to parse them. PRTG does not support the retrieval of individual inheritance settings; as such, these settings must be retrieved via `GetObjectPropertiesRaw`.
+Note that due to limitations of the PRTG API, it is not possible to properly retrieve all raw properties of objects that you have read-only access to. To retrieve properties of read-only objects you must use the `GetObjectPropertyRaw` method (see below).
+
+Individual raw properties can be retrieved via the `GetObjectPropertyRaw` method. Properties returned by `GetObjectPropertyRaw` will always be returned as strings, leaving it up to the programmer to parse them. PRTG does not support the retrieval of individual inheritance settings; as such, these settings must be retrieved via `GetObjectPropertiesRaw`.
 
 ```c#
 var name = client.GetObjectPropertyRaw(1001, "name_");
@@ -342,6 +344,8 @@ sqlquery : test.sql
 ```
 
 PRTG does not support the retrieval of individual inheritance properties; as such, these properties must be retrieved via `Get-ObjectProperty` / `Get-ObjectProperty -Raw` (for supported and unsupported properties, respectively)
+
+Note that due to limitations of the PRTG API, it is not possible to properly retrieve all raw properties of objects that you have read-only access to. To retrieve properties of read-only objects you must use `Get-ObjectProperty` with the `-RawProperty` parameter (see below).
 
 When retrieving *option properties*, by default PRTG will return the internal numeric value that is used to represent the value. The *label* of the selected value (as displayed in the PRTG UI) can alternatively be retrieved by specifying `-Text`
 
