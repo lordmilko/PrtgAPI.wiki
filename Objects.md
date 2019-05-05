@@ -4,6 +4,10 @@
     * [ISubObject](#isubobject)
     * [IEventObject](#ieventobject)
 * [Type Hierarchy](#type-hierarchy)
+* [Models](#models)
+    * [Object Settings](#object-settings)
+    * [Sensor Targets](#sensor-targets)
+    * [Sensor Query Targets](#sensor-query-targets)
 
 In PrtgAPI, objects returned from PRTG servers including logs, sensors, channels and notification triggers are modeled within a *type hierarchy*, based on **what the object represents** and **how it relates to other objects**.
 
@@ -112,6 +116,52 @@ class Group : GroupOrProbe
 Fortunately, this type system has also proven quite effective when used to restrict the types of objects that can be passed to methods (only want to restrict your method to objects that can *contain* other objects? Sounds like you want a `DeviceOrGroupOrProbe`!)
 
 All tree objects derive from the `PrtgObject` type, which implements the `IPrtgObject` interface
+
+## Models
+
+### Object Settings
+
+### Sensor Targets
+
+Sensor Targets represent dynamic resources created sensors can apply to. For more information, see [[Sensor Targets]].
+
+### Sensor Query Targets
+
+Sometimes when creating a sensor PRTG may require additional information from you before it can proceed, such as the OIDLIB to use for an SNMP Sensor, the authentication credentials to use for IPMI, or the OAuth token to use for an external web service.
+
+PrtgAPI allows you to provide this information to PRTG via the use of *sensor query targets*. Sensor query targets help advise PRTG as to what exactly it should *target* when attempting to create a sensor. PrtgAPI splits the concept of sensor query targets into two separate categories, depending on the stage at which PRTG desires its additional information:
+
+* Sensor query targets: represent *individual* items that PRTG should refer to when processing a query, such as an SNMP OIDLIB
+* Sensor query target parameters represent a set of *multiple parameters* that PRTG should include when processing a query, such as the username and password to use for IPMI.
+
+PrtgAPI allows the use of sensor query targets when retrieving [[Sensor Targets]] and [Dynamic Sensor Parameters](Dynamic-Parameters). When retrieving dynamic sensor parameters, any properties specified in the query parameters will already be defined on the `DynamicSensorParameters` object.
+
+#### Targets
+
+Sensor query targets can be retrieved from the `QueryTargets` property of `SensorTypeDescriptor` objects returned from `GetSensorTypes` (C#) and `Get-SensorType` (PowerShell). As string values are implicitly convertable to `SensorQueryTarget`, if you know the name of your target already, you can simply type it inline
+
+```c#
+//Create a set of dynamic sensor parameters for an SNMP Library sensor using the "APC UPS.oidlib" library.
+//Since the queryParameters parameter is of type ISensorQueryTargetParameters and we're creating our query
+//target object inline, we have to explicitly cast our string to type SensorQueryTarget
+var parameters = client.GetDynamicSensorParameters(1001, "snmplibrary", queryParameters: (SensorQueryTarget) "APC UPS.oidlib");
+```
+
+#### Parameters
+
+When defining sensor query parameters, unless PrtgAPI determines that a property name would be ambiguous, properties can be referred to case insensitively and without a trailing underscore.
+
+```c#
+//Create a set of sensor query target parameters for specifying the username_ and password_,
+//ignoring case and lack of trailing underscores
+var parameters = new SensorQueryTargetParameters
+{
+    ["USERNAME"] = "admin",
+    ["password"] = "password"
+}
+```
+
+If a sensor query target or set of sensor query target parameters is required but was not specified, PrtgAPI will throw an exception listing the possible values that can be specified.
 
 ## See Also
 
