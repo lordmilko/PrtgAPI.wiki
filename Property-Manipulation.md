@@ -92,6 +92,14 @@ var channels = client.GetChannels(1001);
 
 client.SetChannelProperty(channels, ChannelProperty.LowerErrorLimit, 50);
 ```
+Notification Trigger properties can similarly be modified using the `SetTriggerProperty` method
+
+```c#
+//Modify the OnNotificationAction of a Notification Trigger
+var action = client.GetNotificationAction("Ticket Notification");
+client.SetTriggerProperty(trigger, TriggerProperty.OnNotificationAction, action);
+```
+
 Even properties that appear as "read-only" in PRTG can be modified by `SetObjectProperty`
 
 ```c#
@@ -271,7 +279,7 @@ Object properties currently supported by PrtgAPI are documented across several P
 
 ### Set
 
-Properties for Sensors, Devices, Groups and Probes can be modified using the `Set-ObjectProperty` cmdlet, while Channel properties can be modified using the `Set-ChannelProperty` cmdlet. By default, these cmdlets operate in *batch mode* and are also capable of executing in *PassThru Mode*. For information on batch mode and PassThru Mode, please see [Batch Requests](Requests#batch) and [PassThru Requests](Requests#passthru) respectively.
+Properties for Sensors, Devices, Groups and Probes can be modified using the `Set-ObjectProperty` cmdlet, while Channel and Notification Trigger properties can be modified using the `Set-ChannelProperty` and `Set-TriggerProperty` cmdlets respectively. By default, these cmdlets operate in *batch mode* and are also capable of executing in *PassThru Mode*. For information on batch mode and PassThru Mode, please see [Batch Requests](Requests#batch) and [PassThru Requests](Requests#passthru) respectively.
 
 
 ```powershell
@@ -282,6 +290,10 @@ Get-Device -Id 1001 | Set-ObjectProperty Interval 00:00:30
 ```powershell
 # Set the upper error limit of the "Total" channel of all WMI CPU Load sensors to 90
 Get-Sensor -Tags wmicpu* | Get-Channel Total | Set-ChannelProperty UpperErrorLimit 90
+```
+```powershell
+# Set the OnNotificationAction of all triggers on the contoso probe to "Ticket Notification"
+Get-Probe contoso | Get-Trigger | Set-TriggerProperty OnNotificationAction *ticket*
 ```
 
 Even properties that appear as "read-only" in PRTG can be modified by `Set-ObjectProperty`
