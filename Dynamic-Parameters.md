@@ -19,8 +19,6 @@ In order to support as many parameter types as possible, PrtgAPI supports the cr
 
 PrtgAPI theoretically supports retrieving sensor targets for *all sensor types supported by PRTG*, including those that require additional information to be provided before initiating a query (such as *SNMP Library*, *IPMI Sensor* and *Oracle Tablespace*).
 
-Note: PrtgAPI does not support retrieving dynamic parameters for sensor types that require additional information be provided before querying the target device (such as Oracle Tablespace). In order to create sensors for these types, a set of [[Custom Parameters]] must be manually constructed instead.
-
 ## C#
 
 ### Introduction
