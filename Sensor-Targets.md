@@ -238,3 +238,4 @@ For more information on sensor query targets, please see [Sensor Query Targets](
 * [[Dynamic Parameters]]
 * [[Custom Parameters]]
 * [[Devices]]
+* [Sensor Query Targets](Objects#sensor-query-targets)
