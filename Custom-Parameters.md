@@ -6,6 +6,7 @@
         * [Well Typed](#well-typed)
 * [PowerShell](#powershell)
     * [Sensor Parameters](#sensor-parameters-1)
+* [Overriding Parameters](#overriding-parameters)
 
 ## Overview
 
@@ -258,6 +259,33 @@ name_      New Sensor
 The presence of a parameter can be determined via the `Contains` method, while parameters can be removed via the `Remove` method.
 
 In practice it is only necessary to specify values that absolutely require values (such as the name, sensor type and EXE file). If any optional fields are not specified, PRTG will assign these their default values.
+
+## Overriding Parameters
+
+`RawSensorParameters` derives from the types `NewSensorParameters` and `NewObjectParameters`, which define a number of *well typed properties* for the parameters common to all sensor types (such as `Priority`, `Name`, `Interval`, etc).
+
+Generally speaking, the serialized name of these parameters is common across all sensor types. However, certain sensor types may require a non-standard parameter name in order to work properly (such as `snmplibrary`, which requires its `Name` property name be serialized as `name` rather than `name_`. To support this behavior, PrtgAPI provides the facilities to override, inspect and remove parameter name overrides for all known `ObjectProperty` values.
+
+A parameter name override can be added with the `AddNameOverride` method
+
+```c#
+//C#
+
+//Rename the "name" parameter name from "name_" to "name"
+var parameters = new RawSensorParameters("test", "snmplibrary");
+parameters.AddNameOverride(ObjectProperty.Name, "name");
+```
+```powershell
+# PowerShell
+
+# Rename the "name" parameter name from "name_" to "name"
+$params = New-SensorParameters $table
+$params.AddNameOverride("Name", "name")
+```
+
+Parameter name overrides can be inspected with the `GetNameOverrides` and `ContainsNameOverride` methods, and can be removed via the `RemoveNameOverride` method.
+
+Note that [[Dynamic Parameters]] do not need to specify parameter name overrides manually, as this is done automatically by PrtgAPI.
 
 ## See Also
 
