@@ -150,7 +150,7 @@ var parameters = client.GetDynamicSensorParameters(1001, "snmplibrary", queryPar
 ```powershell
 # PowerShell accepts either a SensorQueryTarget object, a query target's internal value,
 # or a wildcard that PrtgAPI should use to identify the target for you
-$device | New-SensorParameters -RawType snmplibrary -QueryTarget "APC UPS.oidlib"
+$params = $device | New-SensorParameters -RawType snmplibrary -QueryTarget "APC UPS.oidlib"
 ```
 
 #### Query Target Parameters
@@ -171,7 +171,7 @@ var parameters = client.GetDynamicSensorParameters(1001, "ipmisensor", queryPara
 ```powershell
 # PowerShell allows you to simply specify a hashtable
 
-$device | New-SensorParameters -RawType ipmisensor -QueryParameters @{
+$params = $device | New-SensorParameters -RawType ipmisensor -QueryParameters @{
     username = "admin"
     password = "password"
 }
