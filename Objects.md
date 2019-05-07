@@ -147,6 +147,12 @@ Sensor query targets can be retrieved from the `QueryTargets` property of `Senso
 var parameters = client.GetDynamicSensorParameters(1001, "snmplibrary", queryParameters: (SensorQueryTarget) "APC UPS.oidlib");
 ```
 
+```powershell
+# PowerShell accepts either a SensorQueryTarget object, the name of a query target as a string,
+# or a wildcard PrtgAPI should use to identify the target for you
+$device | New-SensorParameters -RawType snmplibrary -QueryTarget "APC UPS.oidlib"
+```
+
 #### Query Target Parameters
 
 When defining sensor query target parameters, unless PrtgAPI determines that a property name would be ambiguous, properties can be referred to case insensitively and without a trailing underscore.
@@ -154,10 +160,20 @@ When defining sensor query target parameters, unless PrtgAPI determines that a p
 ```c#
 //Create a set of sensor query target parameters for specifying the username_ and password_,
 //ignoring case and lack of trailing underscores
-var parameters = new SensorQueryTargetParameters
+var queryParameters = new SensorQueryTargetParameters
 {
     ["USERNAME"] = "admin",
     ["password"] = "password"
+}
+
+var parameters = client.GetDynamicSensorParameters(1001, "ipmisensor", queryParameters: queryParameters);
+```
+``powershell
+# PowerShell allows you to simply specify a hashtable
+
+$device | New-SensorParameters -RawType ipmisensor -QueryParameters @{
+    username = "admin"
+    password = "password"
 }
 ```
 
