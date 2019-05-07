@@ -148,8 +148,8 @@ var parameters = client.GetDynamicSensorParameters(1001, "snmplibrary", queryPar
 ```
 
 ```powershell
-# PowerShell accepts either a SensorQueryTarget object, the name of a query target as a string,
-# or a wildcard PrtgAPI should use to identify the target for you
+# PowerShell accepts either a SensorQueryTarget object, a query target's internal value,
+# or a wildcard that PrtgAPI should use to identify the target for you
 $device | New-SensorParameters -RawType snmplibrary -QueryTarget "APC UPS.oidlib"
 ```
 
