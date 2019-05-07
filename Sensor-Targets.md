@@ -214,6 +214,24 @@ By default, `Get-SensorTarget` will try and guess the *table name* the raw senso
 Get-Device -Id 3002 | Get-SensorTarget -RawType exexml -Table exefile
 ```
 
+For sensor types that require additional information be provided before initiating a query (such as SNMP Library, IPMI Sensor and Oracle Tablespace) PrtgAPI allows you to specify this information via a [sensor query target](Objects#sensor-query-targets).
+
+```powershell
+# Retrieve the sensor targets for an SNMP Library sensor using the OIDLIB "APC UPS.oidlib"
+$targets = Get-Device -Id 1001 | Get-SensorTarget -RawType snmplibrary -qt *ups*
+```
+```powershell
+# Retrieve the sensor targets for an Oracle Tablespace sensor using a set of
+# sensor query target parameters that specify the database to connect to
+$targets = Get-Device -Id 1001 | Get-SensorTarget -RawType oracletablespace -qp @{
+    database = "XE"
+    sid_type = 0
+    prefix = 0
+}
+```
+
+For more information on sensor query targets, please see [Sensor Query Targets](Objects#sensor-query-targets).
+
 ## See Also
 
 * [[Object Creation]]
