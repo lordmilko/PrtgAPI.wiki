@@ -11,7 +11,7 @@
 
 Many sensors within PRTG can apply to dynamic resources, based on the capabilities of a PRTG Probe or target device. PrtgAPI is capable of enumerating certain sensor targets, to assist in the creation of object parameters for creating new sensors.
 
-Note: PrtgAPI does not support retrieving sensor targets for sensor types that require additional information be provided before querying the target device (such as Oracle Tablespace).
+PrtgAPI theoretically supports retrieving sensor targets for *all sensor types supported by PRTG*, including those that require additional information to be provided before initiating a query (such as SNMP Library, IPMI Sensor and Oracle Tablespace).
 
 ## C#
 
@@ -71,6 +71,26 @@ By default, `GetSensorTargets` will try and guess the *table name* the raw senso
 ```c#
 var targets = client.Targets.GetSensorTargets(1001, "exexml", "exefile");
 ```
+
+For sensor types that require additional information be provided before initiating a query (such as SNMP Library, IPMI Sensor and Oracle Tablespace) PrtgAPI allows you to specify this information via a [sensor query target](Objects#sensor-query-targets).
+
+```c#
+//Retrieve the sensor targets for an SNMP Library sensor using the OIDLIB "APC UPS.oidlib"
+var oidlib = client.GetSensorTypes(1001).First(t => t.Id == "snmplibrary").QueryTargets(t => t.Value.Contains("UPS"));
+var targets = client.Targets.GetSensorTargets(1001, "snmplibrary", queryParameters: oidlib)
+```
+```c#
+var qp = new SensorQueryTargetParameters
+{
+    ["database"] = "XE",
+    ["sid_type"] = 0,
+    ["prefix"] = 0
+}
+
+var targets = client.Targets.GetSensorTargets(1001, "oracletablespace", queryParameters: qp);
+```
+
+For more information on sensor query targets, please see [Sensor Query Targets](Objects#sensor-query-targets).
 
 ## PowerShell
 
