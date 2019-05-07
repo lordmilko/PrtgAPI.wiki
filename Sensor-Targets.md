@@ -11,7 +11,7 @@
 
 Many sensors within PRTG can apply to dynamic resources, based on the capabilities of a PRTG Probe or target device. PrtgAPI is capable of enumerating certain sensor targets, to assist in the creation of object parameters for creating new sensors.
 
-PrtgAPI theoretically supports retrieving sensor targets for *all sensor types supported by PRTG*, including those that require additional information to be provided before initiating a query (such as SNMP Library, IPMI Sensor and Oracle Tablespace).
+PrtgAPI theoretically supports retrieving sensor targets for *all sensor types supported by PRTG*, including those that require additional information to be provided before initiating a query (such as *SNMP Library*, *IPMI Sensor* and *Oracle Tablespace*).
 
 ## C#
 
