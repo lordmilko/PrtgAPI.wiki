@@ -138,7 +138,7 @@ PrtgAPI allows you to provide this information to PRTG via the use of *sensor qu
 
 PrtgAPI allows the use of sensor query targets when retrieving [[Sensor Targets]] and [Dynamic Sensor Parameters](Dynamic-Parameters). When retrieving dynamic sensor parameters, any properties specified in the query parameters will already be defined on the `DynamicSensorParameters` object.
 
-#### Targets
+#### Query Targets
 
 Sensor query targets can be retrieved from the `QueryTargets` property of `SensorTypeDescriptor` objects returned from `GetSensorTypes` (C#) and `Get-SensorType` (PowerShell). As string values are implicitly convertable to `SensorQueryTarget`, if you know the name of your target already, you can simply type it inline
 
@@ -149,9 +149,9 @@ Sensor query targets can be retrieved from the `QueryTargets` property of `Senso
 var parameters = client.GetDynamicSensorParameters(1001, "snmplibrary", queryParameters: (SensorQueryTarget) "APC UPS.oidlib");
 ```
 
-#### Parameters
+#### Query Target Parameters
 
-When defining sensor query parameters, unless PrtgAPI determines that a property name would be ambiguous, properties can be referred to case insensitively and without a trailing underscore.
+When defining sensor query target parameters, unless PrtgAPI determines that a property name would be ambiguous, properties can be referred to case insensitively and without a trailing underscore.
 
 ```c#
 //Create a set of sensor query target parameters for specifying the username_ and password_,
