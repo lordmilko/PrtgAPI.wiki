@@ -163,7 +163,7 @@ var parameters = new SensorQueryTargetParameters
 }
 ```
 
-If a sensor query target or set of sensor query target parameters is required but was not specified, PrtgAPI will throw an exception listing the possible values that can be specified.
+If a sensor query target or set of sensor query target parameters is required but was not specified, PrtgAPI will throw an exception listing the possible values that can be specified. In the event *both* a sensor query target and set of sensor query target parameters is required, this can be achieved via the `SensorMultiQueryTargetParameters` type.
 
 ## See Also
 
