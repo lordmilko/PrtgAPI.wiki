@@ -168,7 +168,7 @@ var queryParameters = new SensorQueryTargetParameters
 
 var parameters = client.GetDynamicSensorParameters(1001, "ipmisensor", queryParameters: queryParameters);
 ```
-``powershell
+```powershell
 # PowerShell allows you to simply specify a hashtable
 
 $device | New-SensorParameters -RawType ipmisensor -QueryParameters @{
