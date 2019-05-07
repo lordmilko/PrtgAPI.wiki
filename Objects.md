@@ -127,8 +127,6 @@ Sensor Targets represent dynamic resources created sensors can apply to. For mor
 
 ### Sensor Query Targets
 
-***From PrtgAPI 0.9.7***
-
 Sometimes when creating a sensor PRTG may require additional information from you before it can proceed, such as the OIDLIB to use for an SNMP Sensor, the authentication credentials to use for IPMI, or the OAuth token to use for an external web service.
 
 PrtgAPI allows you to provide this information to PRTG via the use of *sensor query targets*. Sensor query targets help advise PRTG as to what exactly it should *target* when attempting to create a sensor. PrtgAPI splits the concept of sensor query targets into two separate categories, depending on the stage at which PRTG desires its additional information:
