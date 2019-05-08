@@ -202,7 +202,30 @@ Get-Probe | Get-Trigger *ticket*
 
 ### Add
 
-Notification triggers can be applied to new objects using the `Add-NotificationTrigger` cmdlet. Due to the number of fields that can be defined on notification triggers across the variety of notification trigger types, in order to add (or modify) a notification trigger a `TriggerParameters` object must be defined. `TriggerParameters` objects can be created with the `New-NotificationTriggerParameters` cmdlet.
+PrtgAPI supports two different *styles* of adding new Notification Triggers to object
+
+* PowerShell style, by defining the parameters of the sensor inline using the `New-Trigger` cmdlet
+* C# style, by creating a `TriggerParameters` object to be added with `Add-NotificationTrigger`
+
+Note that technically speaking `New-Trigger` and `Add-NotificationTrigger` are the same cmdlet; as such you may use the names interchangeably as much as you wish. Both names are simply used to provide consistency with standard PowerShell naming and the naming PrtgAPI uses for its C# interface.
+
+#### PowerShell Style
+
+New Notification Triggers can be created and added in a single line via the `New-Trigger` cmdlet
+
+```powershell
+# Add a new State Notification Trigger using the "Ticket Notification"
+# Notification Action to all probes
+Get-Probe | New-Trigger -Type State -OnNotificationAction *ticket* -Latency 40
+```
+
+Like `Set-TriggerProperty`, values that accept either a `NotificationAction` or `TriggerChannel` can alternatively specify a wildcard value. If the specified wildcard is ambiguous (or no matches were found), `New-Trigger` will throw an exception specifying the reason for the failure. This eliminates the need to call `Get-NotificationAction` and `Get-Channel` manually, allowing for new Notification Triggers to be created via one-liners.
+
+If a parameter is used with in compatible trigger type (such as specifying a `-Channel` with a `State` trigger) PrtgAPI will throw an exception indicating that the parameter is incompatible.
+
+#### C# Style
+
+Notification Triggers can also be created by defining a `TriggerParameters` object and passing it to the `Add-NotificationTrigger cmdlet. `TriggerParameters` objects can be created with the `New-TriggerParameters` cmdlet
 
 ```powershell
 # Create a set of trigger parameters for creating a state trigger on the Object with ID 1001
@@ -226,7 +249,7 @@ Action                       : Add
 Type                         : State
 OnNotificationAction         : None
 ```
-Based on the type of notification trigger specified, `New-NotificationTriggerParameters` will return a `TriggerParameters` object specific to the trigger type. The following trigger types are supported
+Based on the type of notification trigger specified, `New-TriggerParameters` will return a `TriggerParameters` object specific to the trigger type. The following trigger types are supported
 
 * Change
 * State
