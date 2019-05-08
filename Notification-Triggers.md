@@ -88,7 +88,25 @@ client.AddNotificationTrigger(parameters, false);
 
 ### Modify
 
-Notification triggers can be modified by passing a `TriggerParameters` object to the `SetNotificationTrigger` method. When constructing a `TriggerParameters` object for modifying an existing trigger, by default all parameter properties will be null. Any properties that are assigned a value will overwrite the existing properties of the trigger.
+Notification Triggers can be manipulated via the `SetTriggerProperty` method
+
+```c#
+//Set the OnNotificationAction of a notification trigger to "Ticket Notification"
+var action = client.GetNotificationAction("Ticket Notification");
+client.SetTriggerProperty(trigger, TriggerProperty.OnNotificationAction, action);
+```
+
+The `SetTriggerPropery` method functions identically to the `SetObjectProperty` and `SetChannelProperty` methods, used for modifying general and Channel objects respectively. Multiple properties can be modified at once by specifying an array of `TriggerParameter` objects
+
+```c#
+client.SetTriggerProperty(
+    trigger,
+    new TriggerParameter(TriggerProperty.OnNotificationAction, action),
+    new TriggerParameter(TriggerProperty.Latency, 40)
+);
+```
+
+As the underlying API for creating and modifying Notification Triggers is quite similar, PrtgAPI also allows you to modify Notification Triggers by passing a `TriggerParameters` object to the `SetNotificationTrigger` method. When constructing a `TriggerParameters` object for modifying an existing trigger, by default all parameter properties will be null. Any properties that are assigned a value will overwrite the existing properties of the trigger.
 
 ```c#
 //Set the latency of a state notification trigger on the object with ID 1001 to 40 seconds
@@ -248,18 +266,26 @@ Get-Sensor -Id 1001 | Get-Trigger -Type State -Inherited $false | Clone-Object 1
 
 ### Modify
 
-PrtgAPI provides two cmdlets for modifying existing notification triggers. For scenarios in which you wish to modify a single notification trigger property, the `Edit-NotificationTriggerProperty` cmdlet can be used
+PrtgAPI provides two cmdlets for modifying existing notification triggers. For scenarios in which you wish to modify a single notification trigger property, the `Set-NotificationTriggerProperty` cmdlet can be used
 
 ```powershell
 # Set the latency of all state notification triggers applied to probes to 40 seconds
 
 $triggers = Get-Probe | Get-Trigger -Inherited $false -Type State
-$triggers | Edit-TriggerProperty Latency 40
+$triggers | Set-TriggerProperty Latency 40
 ```
 
 For safety, PrtgAPI will prevent you from modifying a trigger that has been inherited from another object. To modify any inherited triggers, retrieve them from their parent objects. The parent object of a trigger is identified by its `ParentId` property.
 
-For scenarios in which you wish to modify multiple notification trigger properties at once, the `Set-NotificationTrigger` cmdlet can be used.
+Multiple properties can be modified at once by specifying one or more dynamic cmdlet parameters
+
+```powershell
+$triggers | Set-TriggerProperty -Latency 40 -OnNotificationAction *ticket*
+```
+
+When modifying the value of the `OnNotificationAction`, `OffNotificationAction`, `EscalationNotificationAction` or `Channel`, if a wildcard value is specified, `Set-TriggerProperty` will attempt to resolve the specified value for you, eliminating the need to acquire the required objects yourself (via the `Get-NotificationAction` and `Get-Channel` cmdlets respectively)
+
+Like the C# API, you can alternatively modify notification trigger properties using the `Set-NotificationTrigger` cmdlet in conjunction with a set of `TriggerParameters`
 
 ```powershell
 $params = Get-Probe | Get-Trigger -Inherited $false -Type Threshold | New-TriggerParameters
