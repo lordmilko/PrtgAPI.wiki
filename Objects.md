@@ -177,7 +177,7 @@ $params = $device | New-SensorParameters -RawType ipmisensor -QueryParameters @{
 }
 ```
 
-If a sensor query target or set of sensor query target parameters is required but was not specified, PrtgAPI will throw an exception listing the possible values that can be specified. In the event *both* a sensor query target and set of sensor query target parameters is required, this can be achieved via the `SensorMultiQueryTargetParameters` type.
+If a sensor query target or set of sensor query target parameters is required but was not specified, PrtgAPI will throw an exception listing the possible values that can be specified. In the event *both* a sensor query target and set of sensor query target parameters is required, this can be achieved via the `SensorMultiQueryTargetParameters` type (C#) or by specifying both a `-QueryTarget` and set of `-QueryParameters` (PowerShell).
 
 ## See Also
 
