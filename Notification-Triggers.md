@@ -207,7 +207,7 @@ PrtgAPI supports two different *styles* of adding new Notification Triggers to o
 * PowerShell style, by defining the parameters of the sensor inline using the `New-Trigger` cmdlet
 * C# style, by creating a `TriggerParameters` object to be added with `Add-NotificationTrigger`
 
-Note that technically speaking `New-Trigger` and `Add-NotificationTrigger` are the same cmdlet; as such you may use the names interchangeably as much as you wish. Both names are simply used to provide consistency with standard PowerShell naming and the naming PrtgAPI uses for its C# interface.
+Note that technically speaking `New-Trigger` and `Add-NotificationTrigger` are the same cmdlet; as such you may use the names interchangeably as much as you wish. Both names are simply provided to ensure consistency with standard PowerShell naming and the naming PrtgAPI uses for its C# interface.
 
 #### PowerShell Style
 
