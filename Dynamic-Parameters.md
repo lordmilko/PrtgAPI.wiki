@@ -72,6 +72,15 @@ To identify the name of the parameter that corresponds with the setting seen in 
 
 Parameters are accessed from `DynamicSensorParameters` case insensitively. In addition, trailing underscores that may be present on the parameter's internal name do not need to be included when accessing the parameter.
 
+If a parameter is assigned an array of values, by default these values will be serialized as multiple instances of a given parameter
+
+```c#
+//Add the parameters trafficmode_=errors&trafficmode_=discards&trafficmode_standinfornoselection
+parameters["trafficmode"] = new[]{"errors","discards","standinfornoselection"};
+```
+
+This can be modified by changing the `ParameterType` of the desired `CustomParameter` object returned in the list of items returned from `parameters[Parameter.Custom]`.
+
 `DynamicSensorParameters` can also be used in conjunction with `dynamic`
 
 ```c#
@@ -258,6 +267,15 @@ Set-StrictMode -Version 3
 $params["blah"] = 3    # InvalidOperationException
 $val = $params["blah"] # InvalidOperationException
 ```
+
+If a parameter is assigned an array of values, by default these values will be serialized as multiple instances of a given parameter
+
+```powershell
+# Add the parameters trafficmode_=errors&trafficmode_=discards&trafficmode_standinfornoselection
+$params.trafficmode = "errors","discards","standinfornoselection"
+```
+
+This can be modified by changing the `ParameterType` of the desired `CustomParameter` object returned in the list of items returned from `$params.GetParameters()["Custom"]`.
 
 ### Targets
 
