@@ -279,7 +279,7 @@ This can be modified by changing the `ParameterType` of the desired `CustomParam
 
 ### Targets
 
-[Sensor Targets](Sensor-Targets) identified for the specified sensor type are stored in a dictionary accessible via the `Targets` parameter. Each dictionary key corresponds with the field its values belong to.
+[Sensor Targets](Sensor-Targets) identified for the specified sensor type are stored in a dictionary accessible via the `Targets` property. Each dictionary key corresponds with the field its values belong to.
 
 ```powershell
 # Add specific VMware Datastores to the set of sensor parameters
