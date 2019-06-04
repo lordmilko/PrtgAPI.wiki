@@ -4,11 +4,13 @@
     * [Introduction](#introduction)
     * [Accessing Parameters](#accessing-parameters)
     * [Targets](#targets)
+    * [Query Targets](#query-targets)
     * [Adding Parameters](#adding-parameters)
 * [PowerShell](#powershell)
     * [Introduction](#introduction-1)
     * [Accessing Parameters](#accessing-parameters)
     * [Targets](#targets-1)
+    * [Query Targets](#query-targets-1)
     * [Adding Parameters](#adding-parameters-1)
 
 ## Overview
@@ -136,6 +138,28 @@ parameters["datafieldlist__check"] = parameters.Targets.First();
 ```
 
 If you believe that the `Targets` list is incorrectly empty, consider whether the specified device actually supports the targets you are trying to retrieve (e.g. just because a device supports SNMP, doesn't guarantee that it supports monitoring SNMP Services). If you believe your device is configured correctly but targets are still not appearing properly, verify whether the targets appear when attempting to create the sensor in the PRTG UI.
+
+### Query Targets
+
+For sensor types that require additional information be provided before initiating a query (such as SNMP Library, IPMI Sensor and Oracle Tablespace) PrtgAPI allows you to specify this information via a [sensor query target](Objects#sensor-query-targets).
+
+```c#
+//Retrieve dynamic sensor parameters for creating an SNMP Library sensor using the OIDLIB "APC UPS.oidlib"
+var oidlib = client.GetSensorTypes(1001).First(t => t.Id == "snmplibrary").QueryTargets(t => t.Value.Contains("UPS"));
+var parameters = client.GetDynamicSensorParameters(1001, "snmplibrary", queryParameters: oidlib)
+```
+```c#
+var qp = new SensorQueryTargetParameters
+{
+    ["database"] = "XE",
+    ["sid_type"] = 0,
+    ["prefix"] = 0
+}
+
+var parameters = client.GetDynamicSensorParameters(1001, "oracletablespace", queryParameters: qp);
+```
+
+For more information on sensor query targets, please see [Sensor Query Targets](Objects#sensor-query-targets).
 
 ### Adding Parameters
 
@@ -297,6 +321,26 @@ datafieldlist__check : {Datastore1, Datastore2, Datastore3}
 datastoreid          :
 ...
 ```
+
+### Query Targets
+
+For sensor types that require additional information be provided before initiating a query (such as SNMP Library, IPMI Sensor and Oracle Tablespace) PrtgAPI allows you to specify this information via a [sensor query target](Objects#sensor-query-targets).
+
+```powershell
+# Retrieve dynamic sensor parameters for creating an SNMP Library sensor using the OIDLIB "APC UPS.oidlib"
+$params = Get-Device -Id 1001 | New-SensorParameters -RawType snmplibrary -qt *ups*
+```
+```powershell
+# Retrieve dynamic sensor parameters for creating an Oracle Tablespace sensor using a set of
+# sensor query target parameters that specify the database to connect to
+$params = Get-Device -Id 1001 | New-SensorParameters -RawType oracletablespace -qp @{
+    database = "XE"
+    sid_type = 0
+    prefix = 0
+}
+```
+
+For more information on sensor query targets, please see [Sensor Query Targets](Objects#sensor-query-targets).
 
 ### Adding Parameters
 
