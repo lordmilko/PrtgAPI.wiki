@@ -193,7 +193,7 @@ Volume      1        6     False     1                Equals    6         KByte/
 Get-Device dc-1 | Get-Trigger -Inherited $false -Type State
 ```
 
-Notification triggers can also be filtered by their `OnNotificationAction`
+Notification triggers can be filtered by any of their properties, such as their `OnNotificationAction`
 
 ```powershell
 # Get all notification triggers on all probes whose OnNotificationAction contains "ticket"
