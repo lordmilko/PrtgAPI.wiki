@@ -1,5 +1,13 @@
 ## Compilation
 
+***Some of this information applies to an unreleased version of PrtgAPI***
+
+PrtgAPI provides full support for .NET Core, providing target frameworks for both `net452` and `netstandard2.0`
+
+Due to the current poor state of .NET Core tooling however, for *development* PrtgAPI provides both .NET Core SDK style projects (compatible with `dotnet.exe` / Visual Studio 2017+) as well as legacy .NET Framework style projects (compatible with Visual Studio 2015+). The *PrtgAPI Build Environment* provides a unified interface for compiling both the SDK and legacy style solutions.
+
+--
+
 PrtgAPI requires Visual Studio 2015. To compile PrtgAPI, simply open the file `PrtgAPI.sln` in the root of the repository then select Build -> Build Solution within Visual Studio.
 
 PrtgAPI depends on several NuGet packages in order to compile. If you have disabled automatic restoration of NuGet packages, you can manually restore packages by right clicking the PrtgAPI solution within Solution Explorer and selecting *Restore NuGet Packages*
