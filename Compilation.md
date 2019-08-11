@@ -16,7 +16,7 @@ Due to the current poor state of .NET Core tooling however, for *development* Pr
 2. Open `PrtgAPIv17.sln` from the repo root
 3. Build!
 
-On Windows, Debug will build assemblies for `netstandard2.0`, while Release will build assemblies for both `net452` and `netstandard2.0`. On Linux, all projects (including test projects) will build assemblies for `netcoreapp2.1`.
+On Windows, Debug will build assemblies for `netstandard2.0`, while Release will build assemblies for both `net452` and `netstandard2.0`. On Linux, all projects (including test projects) will build assemblies for `netcoreapp2.1`. If you wish to import the `netstandard2.0` assemblies in Windows PowerShell, you must have .NET Framework 4.7.1 installed.
 
 ***Note: as of writing, due to the current immaturity of the .NET Core tooling, when switching between Debug and Release you must close and reopen Visual Studio***
 
