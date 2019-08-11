@@ -8,7 +8,7 @@ Due to the current poor state of .NET Core tooling however, for *development* Pr
 
 ### Visual Studio
 
-#### .NET Core
+#### .NET Core (.NET Standard / .NET Framework(
 
 1. Install Visual Studio 2017 (15.9.11) or higher with either of the following workloads
     * *.NET Core cross-platform development*
@@ -20,7 +20,7 @@ On Windows, Debug will build assemblies for `netstandard2.0`, while Release will
 
 ***Note: as of writing, due to the current immaturity of the .NET Core tooling, when switching between Debug and Release you must close and reopen Visual Studio***
 
-#### .NET Framework
+#### .NET Framework (Legacy)
 
 1. Install Visual Studio 2015 or higher. For Visual Studio 2017+, install the *.NET desktop development* workload. Open `PrtgAPI.sln` from the repo root
 3. Open `PrtgAPI.sln` from the repo root
