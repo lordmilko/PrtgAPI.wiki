@@ -6,6 +6,27 @@ PrtgAPI provides full support for .NET Core, providing target frameworks for bot
 
 Due to the current poor state of .NET Core tooling however, for *development* PrtgAPI provides both .NET Core SDK style projects (compatible with `dotnet.exe` / Visual Studio 2017+) as well as legacy .NET Framework style projects (compatible with Visual Studio 2015+). The *PrtgAPI Build Environment* provides a unified interface for compiling both the SDK and legacy style solutions.
 
+### Visual Studio
+
+#### .NET Core
+
+1. Install Visual Studio 2017 (15.9.11) or higher with either of the following workloads
+    * *.NET Core cross-platform development*
+    * *.NET desktop development* + the *.NET Framework 4.6.1 Targeting Pack* component
+2. Open `PrtgAPIv17.sln` from the repo root
+3. Build!
+
+On Windows, Debug will build assemblies for `netstandard2.0`, while Release will build assemblies for both `net452` and `netstandard2.0`. On Linux, all projects (including test projects) will build assemblies for `netcoreapp2.1`.
+
+***Note: as of writing, due to the current immaturity of the .NET Core tooling, when switching between Debug and Release you must close and reopen Visual Studio***
+
+#### .NET Framework
+
+1. Install Visual Studio 2015 or higher. For Visual Studio 2017+, install the *.NET desktop development* workload. Open `PrtgAPI.sln` from the repo root
+3. Open `PrtgAPI.sln` from the repo root
+3. Right cick the `PrtgAPI` solution in Visual Studio and click `Restore Restore NuGet Packages`
+4. Build!
+
 --
 
 PrtgAPI requires Visual Studio 2015. To compile PrtgAPI, simply open the file `PrtgAPI.sln` in the root of the repository then select Build -> Build Solution within Visual Studio.
