@@ -1,6 +1,5 @@
 ### Contents
 * [Overview](Build-Environment)
-* [[Dependencies]]
 * **Compilation**
     * [Visual Studio](#visual-studio)
         * [.NET Core (.NET Standard / .NET Framework)](#net-core-net-standard--net-framework)
@@ -9,7 +8,7 @@
 * [[Testing]]
 * [[Version]]
 * [[CI]]
-
+* [[Dependencies]]
 
 ## Compilation
 
