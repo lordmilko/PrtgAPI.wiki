@@ -30,7 +30,9 @@ Due to the current poor state of .NET Core tooling however, for *development* Pr
 
 On Windows, Debug will build assemblies for `netstandard2.0`, while Release will build assemblies for both `net452` and `netstandard2.0`. On Linux, all projects (including test projects) will build assemblies for `netcoreapp2.1`. If you wish to import the `netstandard2.0` assemblies in Windows PowerShell, you must have .NET Framework 4.7.1 installed.
 
-***Note: as of writing, due to the current immaturity of the .NET Core tooling, when switching between Debug and Release you must close and reopen Visual Studio***
+**Note: as of writing, due to the current immaturity of the .NET Core tooling, the following restrictions apply when utilizing `PrtgAPIv17.sln`**
+* When switching between Debug and Release you must close and reopen Visual Studio
+* The debugger does not work when debugging under PowerShell 5.1, as Visual Studio improperly utilizes the CoreCLR debugger instead of the .NET Framework one
 
 #### .NET Framework (Legacy)
 
