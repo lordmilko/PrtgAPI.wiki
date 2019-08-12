@@ -36,7 +36,7 @@ On Windows, Debug will build assemblies for `netstandard2.0`, while Release will
 
 #### .NET Framework (Legacy)
 
-1. Install Visual Studio 2015 or higher. For Visual Studio 2017+, install the *.NET desktop development* workload. Open `PrtgAPI.sln` from the repo root
+1. Install Visual Studio 2015 or higher. For Visual Studio 2017+, install the *.NET desktop development* workload
 3. Open `PrtgAPI.sln` from the repo root
 3. Right cick the `PrtgAPI` solution in Visual Studio and click `Restore Restore NuGet Packages`
 4. Build!
