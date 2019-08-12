@@ -3,11 +3,11 @@ Project Overview
 * [[Home]]
 * [[Installation]]
 * [[Build Environment]]
-    * [[Dependencies]]
     * [[Compilation]]
     * [[Testing]]
     * [[Version]]
     * [[CI]]
+    * [[Dependencies]]
 * [[Interesting Techniques]]
     * [[Query]]
 * [Roadmap](https://github.com/lordmilko/PrtgAPI/projects/1)
