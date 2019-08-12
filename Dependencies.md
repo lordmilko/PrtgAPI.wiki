@@ -3,6 +3,7 @@
 * **Dependencies**
 * [[Compilation]]
 * [[Testing]]
+* [[Version]]
 * [[CI]]
 
 ## Dependencies
