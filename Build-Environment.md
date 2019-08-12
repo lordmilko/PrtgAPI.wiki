@@ -1,10 +1,10 @@
 ### Contents
 * **Overview**
-* [[Dependencies]]
 * [[Compilation]]
 * [[Testing]]
 * [[Version]]
 * [[CI]]
+* [[Dependencies]]
 
 ## Overview
 
