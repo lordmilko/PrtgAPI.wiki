@@ -1,3 +1,16 @@
+### Contents
+* [Overview](Build-Environment)
+* [[Dependencies]]
+* **Compilation**
+    * [Visual Studio](#visual-studio)
+        * [.NET Core](#net-core-net-standard--net-framework)
+        * [.NET Framework (Legacy)](#net-framework-legacy)
+    * [Build Environment](#build-environment)
+* [[Testing]]
+* [[Version]]
+* [[CI]]
+
+
 ## Compilation
 
 ***Some of this information applies to an unreleased version of PrtgAPI***
@@ -8,7 +21,7 @@ Due to the current poor state of .NET Core tooling however, for *development* Pr
 
 ### Visual Studio
 
-#### .NET Core (.NET Standard / .NET Framework(
+#### .NET Core (.NET Standard / .NET Framework)
 
 1. Install Visual Studio 2017 (15.9.11) or higher with either of the following workloads
     * *.NET Core cross-platform development*
@@ -26,6 +39,44 @@ On Windows, Debug will build assemblies for `netstandard2.0`, while Release will
 3. Open `PrtgAPI.sln` from the repo root
 3. Right cick the `PrtgAPI` solution in Visual Studio and click `Restore Restore NuGet Packages`
 4. Build!
+
+### Build Environment
+
+#### Build
+
+To build PrtgAPI using the command line, complete the following steps
+
+1. Open `build.cmd` or `build.sh` from the project root
+2. Run `Invoke-PrtgBuild`
+3. Done!
+
+To build the legacy .NET Framework version of PrtgAPI, specify the `-Legacy` parameter
+
+```powershell
+Invoke-PrtgBuild -Legacy
+```
+
+When building using the .NET Core SDK, `Invoke-PrtgBuild` will automatically install all dependencies required to complete the build. When building with `-Legacy`, `Invoke-PrtgBuild` will search for a version of MSBuild installed in Program Files or alongside Visual Studio. If MSBuild cannot be found, the build will fail.
+
+By default, `Invoke-PrtgBuild` will compile for *Debug*. If you wish to compile for *Release*, specify the `-Configuration` parameter
+
+```powershell
+Invoke-PrtgBuild -c Release
+```
+
+In the event you wish to debug an issue with the build, you can specify the `-Dbg` parameter to create a `*.binlog* trace that will automatically be opened in *MSBuild Structured Log Viewer* when the build completes.
+
+```powershell
+Invoke-PrtgBuild -Dbg
+```
+
+#### Clear
+
+To clear previous PrtgAPI builds, use the `Clear-PrtgBuild` cmdlet. By default `Clear-PrtgBuild` will attempt to perform a standard MSBuild clear of your solution. If you wish to force a clear however you can specify the `-Full` parameter
+
+```powershell
+Clear-PrtgBuild -Full
+```
 
 --
 
