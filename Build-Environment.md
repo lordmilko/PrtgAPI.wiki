@@ -4,7 +4,7 @@
 * [[Compilation]]
 * [[Testing]]
 * [[Version]]
-* [CI]
+* [[CI]]
 
 ## Overview
 
