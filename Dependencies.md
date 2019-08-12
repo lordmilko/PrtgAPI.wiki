@@ -1,6 +1,6 @@
 ### Contents
 * [Overview](Build-Environment)
-* Dependencies
+* **Dependencies**
 * [[Compilation]]
 * [[Testing]]
 * [[CI]]
