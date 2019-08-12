@@ -1,10 +1,10 @@
 ### Contents
 * [Overview](Build-Environment)
-* **Dependencies**
 * [[Compilation]]
 * [[Testing]]
 * [[Version]]
 * [[CI]]
+* **Dependencies**
 
 ## Dependencies
 
