@@ -1,8 +1,9 @@
 ### Contents
-* [Overview](#overview)
-* [Dependencies]
-* [Compilation]
-* [Testing]
+* **Overview**
+* [[Dependencies]]
+* [[Compilation]]
+* [[Testing]]
+* [[Version]]
 * [CI]
 
 ## Overview
