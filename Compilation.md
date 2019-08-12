@@ -47,7 +47,8 @@ On Windows, Debug will build assemblies for `netstandard2.0`, while Release will
 
 To build PrtgAPI using the command line, complete the following steps
 
-1. Open `build.cmd` or `build.sh` from the project root (note: if you are Linux or macOS you must already have PowerShell Core installed)
+1. Open `build.cmd` or `build.sh` from the project root
+    * Note: if you are Linux or macOS you must already have PowerShell Core installed
 2. Run `Invoke-PrtgBuild`
 3. Done!
 
