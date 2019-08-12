@@ -3,7 +3,7 @@
 * [[Dependencies]]
 * **Compilation**
     * [Visual Studio](#visual-studio)
-        * [.NET Core](#net-core-net-standard--net-framework)
+        * [.NET Core (.NET Standard / .NET Framework)](#net-core-net-standard--net-framework)
         * [.NET Framework (Legacy)](#net-framework-legacy)
     * [Build Environment](#build-environment)
 * [[Testing]]
