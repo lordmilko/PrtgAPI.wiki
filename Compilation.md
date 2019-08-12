@@ -32,7 +32,7 @@ On Windows, Debug will build assemblies for `netstandard2.0`, while Release will
 
 **Note: as of writing, due to the current immaturity of the .NET Core tooling, the following restrictions apply when utilizing `PrtgAPIv17.sln`**
 * When switching between Debug and Release you must close and reopen Visual Studio
-* The debugger does not work when debugging under PowerShell 5.1, as Visual Studio improperly utilizes the CoreCLR debugger instead of the .NET Framework one
+* The debugger does not work when debugging under PowerShell 5.1, as Visual Studio improperly utilizes the CoreCLR debugger instead of the .NET Framework one. To debug PowerShell 5.1 you must either change the debug target framework in `Directory.Build.props`, or simply use the legacy `PrtgAPI.sln` which doesn't have to deal with this nonsense
 
 #### .NET Framework (Legacy)
 
