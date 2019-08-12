@@ -2,7 +2,6 @@ Project Overview
 ----------------
 * [[Home]]
 * [[Installation]]
-* [[Requests]]
 * [[Build Environment]]
     * [[Dependencies]]
     * [[Compilation]]
@@ -27,6 +26,7 @@ User Guide
     * [[Schedules]]
     * [[Historical Information]]
     * [[Other Objects]]
+* [[Requests]]
 * [[Filters]]
 * [[Progress]]
 * [[State Manipulation]]
