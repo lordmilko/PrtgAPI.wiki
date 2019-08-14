@@ -25,8 +25,8 @@ Update-PrtgVersion     | Version  | Increments the version of all components use
 
 ## See Also
 
-[[Compilation]]
-[[Testing]]
-[[Version]]
-[[CI]]
-[[Dependencies]]
+* [[Compilation]]
+* [[Testing]]
+* [[Version]]
+* [[CI]]
+* [[Dependencies]]
