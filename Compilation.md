@@ -88,6 +88,8 @@ If you wish to run integration tests, it is recommended to create a separate ser
 
 To configure PrtgAPI for integration testing, please specify values for all fields listed in `PrtgAPI.Tests.IntegrationTests\Settings.cs` with values specific to your server. The system running integration tests must be able to connect directly to the server over the network. When specifying the credentials to connect to your server, you must specify a local user on the server; domain users are not currently supported.
 
+## See Also
+
 * [[Build Environment]]
 * [[Testing]]
 * [[Version]]
