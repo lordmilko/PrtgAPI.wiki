@@ -16,11 +16,15 @@ Due to the current poor state of .NET Core tooling however, for *development* Pr
 
 #### .NET Core (.NET Standard / .NET Framework)
 
+---
+
 1. Install Visual Studio 2017 (15.9.11) or higher with either of the following workloads
     * *.NET Core cross-platform development*
     * *.NET desktop development* + the *.NET Framework 4.6.1 Targeting Pack* component
 2. Open `PrtgAPIv17.sln` from the repo root
 3. Build!
+
+---
 
 On Windows, Debug will build assemblies for `netstandard2.0`, while Release will build assemblies for both `net452` and `netstandard2.0`. On Linux, all projects (including test projects) will build assemblies for `netcoreapp2.1`. If you wish to import the `netstandard2.0` assemblies in Windows PowerShell, you must have .NET Framework 4.7.1 installed.
 
@@ -30,10 +34,14 @@ On Windows, Debug will build assemblies for `netstandard2.0`, while Release will
 
 #### .NET Framework (Legacy)
 
+---
+
 1. Install Visual Studio 2015 or higher. For Visual Studio 2017+, install the *.NET desktop development* workload
 3. Open `PrtgAPI.sln` from the repo root
 3. Right cick the `PrtgAPI` solution in Visual Studio and click `Restore Restore NuGet Packages`
 4. Build!
+
+---
 
 ### Build Environment
 
@@ -41,10 +49,14 @@ On Windows, Debug will build assemblies for `netstandard2.0`, while Release will
 
 To build PrtgAPI using the command line, complete the following steps
 
+---
+
 1. Open `build.cmd` or `build.sh` from the project root
     * Note: if you are Linux or macOS you must already have PowerShell Core installed
 2. Run `Invoke-PrtgBuild`
 3. Done!
+
+---
 
 To build the legacy .NET Framework version of PrtgAPI, specify the `-Legacy` parameter
 
