@@ -1,14 +1,8 @@
 ### Contents
-* [Overview](Build-Environment)
-* **Compilation**
-    * [Visual Studio](#visual-studio)
-        * [.NET Core (.NET Standard / .NET Framework)](#net-core-net-standard--net-framework)
-        * [.NET Framework (Legacy)](#net-framework-legacy)
-    * [Build Environment](#build-environment)
-* [[Testing]]
-* [[Version]]
-* [[CI]]
-* [[Dependencies]]
+* [Visual Studio](#visual-studio)
+    * [.NET Core (.NET Standard / .NET Framework)](#net-core-net-standard--net-framework)
+    * [.NET Framework (Legacy)](#net-framework-legacy)
+* [Build Environment](#build-environment)
 
 ## Compilation
 
