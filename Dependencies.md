@@ -1,11 +1,3 @@
-### Contents
-* [Overview](Build-Environment)
-* [[Compilation]]
-* [[Testing]]
-* [[Version]]
-* [[CI]]
-* **Dependencies**
-
 ## Dependencies
 
 The PrtgAPI Build Environment requires a number of dependencies in order to perform its functions. When a PrtgAPI Build Environment command is invoke, any missing commands/utilities will automatically be installed as required. The following table outlines the dependencies required by the build environment. Each dependency can also be manually installed by running `Install-PrtgDependency <name>`
@@ -25,3 +17,11 @@ The PrtgAPI Build Environment requires a number of dependencies in order to perf
 | PSScriptAnalyzer | Utility  | Used for identifying PowerShell code defects                     |
 | net452           | Build    | .NET Framework 4.5.2 reference assemblies required for compiling anything that targets .NET Framework 4.5.2 |
 | net461           | Build    | .NET Framework 4.6.1 reference assemblies required for compiling anything that targets .NET Framework 4.6.1 / .NET Standard 2.0 |
+
+## See Also
+
+* [[Build Environment]]
+* [[Compilation]]
+* [[Testing]]
+* [[Version]]
+* [[CI]]
