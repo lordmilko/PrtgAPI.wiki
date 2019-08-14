@@ -87,3 +87,9 @@ If you wish to run any unit tests, ensure Test -> Test Settings -> Keep Test Exe
 If you wish to run integration tests, it is recommended to create a separate server for integration testing. When integration tests are run, PrtgAPI will create a backup of your PRTG configuration, run its tests, and then revert the server to its original settings. If integration tests do not run to their completion, PrtgAPI will automatically restore the previous config upon next executing integration tests.
 
 To configure PrtgAPI for integration testing, please specify values for all fields listed in `PrtgAPI.Tests.IntegrationTests\Settings.cs` with values specific to your server. The system running integration tests must be able to connect directly to the server over the network. When specifying the credentials to connect to your server, you must specify a local user on the server; domain users are not currently supported.
+
+* [[Build Environment]]
+* [[Testing]]
+* [[Version]]
+* [[CI]]
+* [[Dependencies]]
