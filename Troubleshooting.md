@@ -23,7 +23,7 @@ Your server does not support HTTPS. Manually specify `http://` instead
 
 Your server's SSL certificate is invalid, or you are attempting to connect to an SSL-enabled server via an IP Address. If your server has not properly been configured to use HTTPS, you must configure it to use HTTP instead. This can be done in the PRTG UI under *Setup -> System Administration -> User Interface -> Web Server: TCP Port for Web Server*
 
-Alternatively, you can specify that PrtgAPI should ignore SSL errors when communicating with your PRTG server. This will affect all requests to your server for the life of your process.
+Alternatively, you can specify that PrtgAPI should ignore SSL errors when communicating with your PRTG server. When using PrtgAPI under the .NET Framework or Windows PowerShell this will affect all requests to your server for the life of your process. In .NET Standard and PowerShell Core this is merely limited to the life of your client.
 
 ```c#
 //C#
