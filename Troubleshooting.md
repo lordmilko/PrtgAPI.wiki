@@ -2,6 +2,7 @@
 * [Common Errors](#common-errors)
 * [C# Logging](#c-logging)
 * [PowerShell Logging](#powershell-logging)
+* [Debugging](#debugging)
 
 ## Common Errors
 
