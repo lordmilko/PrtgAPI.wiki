@@ -91,3 +91,13 @@ By default, only `Request` and `Trace` messages are logged. This can be modified
 ```powershell
 Set-PrtgClient -LogLevel All
 ```
+
+## Debugging
+
+When developing applications utilizing PrtgAPI with Visual Studio, if something doesn't seem right or you're generally curious as to how something works, you can step into the PrtgAPI source code by utilizing SourceLink. SourceLink requires Visual Studio 2017+
+
+To configure SourceLink on a stock install of Visual Studio
+1. Navigate to *Tools -> Options -> Debugging -> General* and make sure *Enable Just My Code* is disabled
+2. Navigate to *Tools -> Options -> Debugging -> Symbols* and make sure you have the NuGet Symbol Server. If not, simply add the server `https://symbols.nuget.org/download/symbols` and make sure it is enabled
+
+Upon stepping into a PrtgAPI method, you should get a prompt asking you whether you'd like to download sources from GitHub. Select yes, don't ask again.
