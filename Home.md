@@ -40,3 +40,5 @@ Clients are able to interface with PRTG via four types of requests
 * Query
 
 For more information on each type, please see the [Requests](Requests) page.
+
+PrtgAPI implements a sophisticated [object model](Objects) and relies on a number of [interesting techniques](Interesting-Techniques). If there is something you think the wiki could better elaborate on, please feel free to open [an issue](https://github.com/lordmilko/PrtgAPI/issues/new?assignees=&labels=proposed-documentation&template=documentation.md&title=).
