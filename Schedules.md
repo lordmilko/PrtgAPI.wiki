@@ -176,7 +176,7 @@ Hour    Day Active
    1 Sunday   True
 ```
 
-PrtgAPI does not currently provide any native facilities for modifying the properties of Schedules, however this can still be achieved via the `Set-ObjectProperty` cmdlet
+PrtgAPI does not currently provide any native facilities for modifying the properties of Schedules (including TimeTables), however this can still be achieved via the `Set-ObjectProperty` cmdlet
 
 ```powershell
 # Enable monitoring across all hours of the week
