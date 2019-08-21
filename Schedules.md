@@ -176,6 +176,18 @@ Hour    Day Active
    1 Sunday   True
 ```
 
+PrtgAPI does not currently provide any native facilities for modifying the properties of Schedules, however this can still be via the `Set-ObjectProperty` cmdlet
+
+```powershell
+# Enable monitoring across all hours of the week
+Get-PrtgSchedule -Id 620 | Set-ObjectProperty -RawParameters @{
+    timetable = 0..167
+    timetable_ = ""
+}
+```
+
+Simply set the hours you would like to activate on the `timetable` property. 0 indicates 12:00am Monday, while 167 indicates 11:00pm Sunday. Any values that were previously set on the schedule that are *not* specified in this request will become *unset*
+
 ## See Also
 
 * [[Notification Actions]]
