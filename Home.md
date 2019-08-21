@@ -20,15 +20,17 @@ PrtgAPI features complete XmlDoc/Get-Help documentation. For instructions on ins
 
 ## Project Overview
 
-The PrtgAPI repo consists of five projects
+The PrtgAPI repo consists of several projects
 
-* PrtgAPI
-* PrtgAPI.PowerShell
-* PrtgAPI.Tests.UnitTests
-* PrtgAPI.Tests.IntegrationTests
-* PrtgAPI.CodeGenerator
-
-_PrtgAPI_ and _PrtgAPI.PowerShell_ contain the the core C# and PowerShell libraries respectively, while the _UnitTests_ and _IntegrationTests_ projects contain a variety of tests to validate the functionality of the project. *PrtgAPI.CodeGenerator* provides automatic code generation functionality used when developing PrtgAPI's external interfaces.
+| Name                           | Language      | Description                                                           |
+| ------------------------------ | ------------- | --------------------------------------------------------------------- |
+| **PrtgAPI**                    | C#            | C# Library                                                            |
+| **PrtgAPI.PowerShell**         | C#            | PowerShell Library                                                    |
+| PrtgAPI.Tests.UnitTests        | C#/PowerShell | Unit tests for PrtgAPI, PrtgAPI.PowerShell and PrtgAPI.Build          |
+| PrtgAPI.Tests.IntegrationTests | C#/PowerShell | Integration tests for PrtgAPI, PrtgAPI.PowerShell and PrtgAPI.Build   |
+| PrtgAPI.CodeGenerator          | C#            | Generates the external interfaces of PrtgAPI's `PrtgClient` |
+| PowerShell.TestAdapter         | C#            | Test adapter used for calculating code coverage in CI/PrtgAPI.Build   |
+| PrtgAPI.Build                  | PowerShell    | PowerShell module for the [PrtgAPI Build Environment](Build-Environment) |
 
 Clients are able to interface with PRTG via four types of requests
 
