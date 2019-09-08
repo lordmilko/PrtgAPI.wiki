@@ -375,7 +375,7 @@ For notification triggers that are applied directly to sensors, a `Channel` obje
 
 ```c#
 //C#
-var channel = client.GetChannel(1001, "Percent Available Memory").First();
+var channel = client.GetChannel(1001, "Percent Available Memory");
 
 var parameters = new SpeedTriggerParameters(1001)
 {
