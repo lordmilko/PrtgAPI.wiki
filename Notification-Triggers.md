@@ -356,7 +356,7 @@ Certain trigger types (including Threshold, Speed and Volume) support specifying
 * `TrafficIn` (the sensor's TrafficIn channel (if applicable))
 * `TrafficOut` (the sensor's TrafficOut channel (if applicable))
 
-When a notification trigger is applied directly to a sensor, PRTG requires that **any channels specified refer to an actual channel defined on the object**. PrtgAPI supports this functionality via the `TriggerChannel` type. The `TriggerChannel` type is like an *enum on steroids*. In C#, `TriggerChannel` defines static members that correspond to each of the trigger channel types applicable to container objects
+When a notification trigger is applied directly to a sensor, PRTG requires that **any channels specified refer to an actual channel defined on the object**. PrtgAPI models this functionality via the `TriggerChannel` type. The `TriggerChannel` type is like an *enum on steroids*. In C#, `TriggerChannel` defines static members that correspond to each of the trigger channel types applicable to container objects
 
 ```c#
 //C#
