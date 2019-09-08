@@ -44,7 +44,7 @@ Each type defines several constructors for either adding or editing a notificati
 
 Triggers can be created from scratch
 ```c#
-//Create a new state notification trigger and add it to the object with ID 1001
+//Create a new state notification trigger and add it to the object with ID 1001.
 //StateTriggerParameters have default properties that mirror those in the PRTG UI:
 //Trigger state is Down while Latency and EscalationLatency are 60 and 300 seconds
 //respectively. All other properties are null or 0
