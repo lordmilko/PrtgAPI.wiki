@@ -360,7 +360,7 @@ When a notification trigger is applied directly to a sensor, PRTG requires that 
 
 ```c#
 //C#
-var params = new SpeedTriggerParameters(1001)
+var parameters = new SpeedTriggerParameters(1001)
 {
     Channel = TriggerChannel.Primary
 };
@@ -377,7 +377,7 @@ For notification triggers that are applied directly to sensors, a `Channel` obje
 //C#
 var channel = client.GetChannel(1001, "Percent Available Memory").First();
 
-var params = new SpeedTriggerParameters(1001)
+var parameters = new SpeedTriggerParameters(1001)
 {
     Channel = channel
 };
