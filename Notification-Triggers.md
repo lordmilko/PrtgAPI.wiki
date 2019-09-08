@@ -48,12 +48,12 @@ Triggers can be created from scratch
 //StateTriggerParameters have default properties that mirror those in the PRTG UI:
 //Trigger state is Down while Latency and EscalationLatency are 60 and 300 seconds
 //respectively. All other properties are null or 0
-var params = new StateTriggerParameters(1001)
+var parameters = new StateTriggerParameters(1001)
 {
     Latency = 40
 };
 
-var trigger = client.AddNotificationTrigger(params);
+var trigger = client.AddNotificationTrigger(parameters);
 ```
 Or can be based on an existing trigger
 ```c#
