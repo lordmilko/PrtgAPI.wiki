@@ -259,7 +259,7 @@ If you wish to force a refresh of system information for a specified device, thi
 Get-Device exch* | Refresh-SystemInfo -Type Hardware,Software
 ```
 
-If no system information types are specified, by default all types will be refreshed. PRTG can refresh up to 24 system information scans at once. If more than 24 scans are requested, these requests will be queued until a slot becomes available.
+If no system information types are specified, by default all types will be refreshed. PRTG can execute up to 24 system information scans at once. If more than 24 scans are requested, these requests will be queued until a slot becomes available.
 
 ## See Also
 
