@@ -62,6 +62,25 @@ Local Probe               1    Probe
 ...
 ```
 
+By piping multiple instances of `Get-Object` together you can explore the PRTG Object Tree (***from PrtgAPI 0.9.9***)
+
+```powershell
+Get-Object | Get-Object | Get-Object | Get-Object
+```
+
+Using this technique it is also possible to explore the relationship between System objects and their children
+
+```powershell
+# Retrieve all children of the Notifications object
+C:\> Get-Object -Id -3 | Get-Object
+
+Name                                           Id  Type
+----                                           --  ----
+Email and push notification to admin           300 Notification
+Email to all members of group PRTG Users Group 301 Notification
+Ticket Notification                            302 Notification
+```
+
 Objects returned from the `Get-Object` method are always of type `PrtgObject`. The type of a given `PrtgObject` can be identified via the `Type` property. `Type` stores both the `ObjectType` enum value and raw type that was returned from the server. Some types, such as sensors, may include a raw type that is more descriptive than their pure type
 
 ```powershell
