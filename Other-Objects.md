@@ -62,7 +62,7 @@ Local Probe               1    Probe
 ...
 ```
 
-By piping multiple instances of `Get-Object` together you can explore the PRTG Object Tree (***from PrtgAPI 0.9.9***)
+By piping multiple instances of `Get-Object` together you can explore the PRTG Object Tree
 
 ```powershell
 Get-Object | Get-Object | Get-Object | Get-Object
