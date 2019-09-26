@@ -449,9 +449,10 @@ For information on creating new notification triggers please see [Notification T
 
 Sensors, Devices, Groups and Triggers can be cloned with PrtgAPI via the `Clone-Object` cmdlet.
 
-`Clone-Object` supports two modes of cloning
+`Clone-Object` supports three modes of cloning
 * *Clone From*: `<source> | Clone-Object -DestinationId <destination>`
 * *Clone To*: `<destination> | Clone-Object -SourceId <source>`
+* *Manual*: `Clone-Object -SourceId <source> -DestinationId <destination>`
 
 If neither `-DestinationId` or `-SourceId` are specified (i.e. `$obj | Clone-Object 1234`) `Clone-Object` will default to *Clone From* mode.
 
@@ -503,13 +504,27 @@ In *Clone To* mode, a single sensor, device or group is cloned *to* one or more 
 Get-Device *exch* | Clone-Object -SourceId 2002
 ```
 
-When operating in *Clone To* mode, you'll typically be cloning your source object similar to those you'll be cloning to (i.e. you created a sensor on one Exchange Server, now want to copy it to all the others). To avoid creating duplicate sensors, you should filter out the parent of the object you're cloning from
+When operating in *Clone To* mode, you'll typically be cloning your source object similar to those you'll be cloning to (i.e. you created a sensor on one Exchange Server, now want to copy it to all the others). To avoid creating duplicate sensors, you can specify the `-SkipParent` parameter to skip cloning to the parent of the source object
 
 ```powershell
 # Clone the sensor with ID 2002 from the Exchange Server named exch-1
-Get-Device *exch* | where name -ne exch-1 | Clone-Object -SourceId 2002
+Get-Device *exch* | Clone-Object -SourceId 2002 -SkipParent
 ```
 PrtgAPI will validate that the specified object ID refers to a valid sensor, device or group, however will not validate that the specified object ID is a valid child for the specified parent. Attempting to clone an object into an invalid parent (such as cloning a group into a device) will generate an error from PRTG, resulting in a `PrtgRequestException`
+
+#### Manual
+
+Objects types that are not directly supported by `Clone-Object` can still be cloned via the *Manual* parameter set. To clone an arbitrary object, a `-SourceId` and `-DestinationId` must be specified.
+
+```powershell
+# Clone the Notification Action with ID 300 to under the system "Notifications" object
+Clone-Object -SourceId 300 -DestinationId -3
+```
+If the `-DestinationId` is omitted, the source object will automatically be cloned under its parent object. For convenience, `-Id` can also be used as an alias of the `-SourceId` parameter
+```powershell
+# Clone the Notification Action with ID 300 to under the system "Notifications" object
+Clone-Object -Id 300
+```
 
 #### Object Resolution
 
