@@ -38,6 +38,8 @@ User Guide
 * [[Object Organization]]
 * [[Administrative Tools]]
 * [[Tree]]
+    * [[Tree Creation]]
+    * [[Tree Manipulation]]
 * [[Troubleshooting]]
 * [[Store Credentials]]
 * [[Examples]]
