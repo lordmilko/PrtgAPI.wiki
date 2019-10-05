@@ -37,6 +37,7 @@ User Guide
     * [[Custom Parameters]]
 * [[Object Organization]]
 * [[Administrative Tools]]
+* [[Tree]]
 * [[Troubleshooting]]
 * [[Store Credentials]]
 * [[Examples]]
