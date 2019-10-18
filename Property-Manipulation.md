@@ -17,9 +17,9 @@ PrtgAPI enables retrieving and modifying the properties and settings of sensors,
 
 To view a list of all properties currently supported by PrtgAPI, please [install](Installation) the PowerShell version of PrtgAPI and run one of the following commands, or alternatively click the link on the command to view the online version
 
-* [`Get-Help ObjectSettings`](https://github.com/lordmilko/PrtgAPI/blob/master/src/PrtgAPI/PowerShell/Resources/about_ObjectSettings.help.txt)
-* [`Get-Help SensorSettings`](https://github.com/lordmilko/PrtgAPI/blob/master/src/PrtgAPI/PowerShell/Resources/about_SensorSettings.help.txt)
-* [`Get-Help ChannelSettings`](https://github.com/lordmilko/PrtgAPI/blob/master/src/PrtgAPI/PowerShell/Resources/about_ChannelSettings.help.txt)
+* [`Get-Help ObjectSettings`](https://github.com/lordmilko/PrtgAPI/blob/master/src/PrtgAPI.PowerShell/PowerShell/Resources/about_ObjectSettings.help.txt)
+* [`Get-Help SensorSettings`](https://github.com/lordmilko/PrtgAPI/blob/master/src/PrtgAPI.PowerShell/PowerShell/Resources/about_SensorSettings.help.txt)
+* [`Get-Help ChannelSettings`](https://github.com/lordmilko/PrtgAPI/blob/master/src/PrtgAPI.PowerShell/PowerShell/Resources/about_ChannelSettings.help.txt)
 
 ## C&#35;
 
