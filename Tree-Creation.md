@@ -88,20 +88,14 @@ internal class ConsoleTreeProgressCallback : ITreeProgressCallback
 {
     public DepthManager DepthManager { get; } = new DepthManager();
 
-    public void OnLevelBegin(ITreeValue parent, PrtgNodeType parentType, int depth)
-    {
+    public void OnLevelBegin(ITreeValue parent, PrtgNodeType parentType, int depth) =>
         WriteLine($"OnLevelBegin: Parent = {parent}, Type = {parentType}, Depth = {depth}");
-    }
 
-    public void OnLevelWidthKnown(ITreeValue parent, PrtgNodeType parentType, int width)
-    {
+    public void OnLevelWidthKnown(ITreeValue parent, PrtgNodeType parentType, int width) =>
         WriteLine($"OnWidthKnown: Parent = {parent}, Type = {parentType}, Width = {width}");
-    }
 
-    public void OnProcessValue(ITreeValue value)
-    {
+    public void OnProcessValue(ITreeValue value) =>
         WriteLine($"OnProcessValue: {value}");
-    }
 
     private void WriteLine(string str)
     {
