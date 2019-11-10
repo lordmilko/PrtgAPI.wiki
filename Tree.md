@@ -51,10 +51,19 @@ The *common nodes* represent the *core* nodes used to model the PRTG Object Tree
 
 Utility nodes help simplify working with the PRTG Object Tree, in particular scenarios involving multiple children that would otherwise create a mess.
 
-| Type                  | Description                                                                      |
+#### PrtgNode
+
+| Type                   | Description                                                                     |
 | ---------------------- | ------------------------------------------------------------------------------- |
 | **PrtgNodeCollection** | Represents a collection of nodes (e.g. all Triggers or Properties of an object) |
 | **PrtgNodeGrouping**   | Represents a grouping of nodes based on a common trait (e.g. all children of a node that contained the name "Ping") |
+
+#### CompareNode
+
+| Type                    | Description                                                                           |
+| ----------------------- | ------------------------------------------------------------------------------------- |
+| **CompareNodeRoot**     | Represents a comparison of trees that completely diverged at their first (root) nodes |
+| **CompareNodeGrouping** | Represents a grouping of nodes based on a common trait (e.g. all children of a node that contained the name "Ping") |
 
 ## Working with Trees
 
