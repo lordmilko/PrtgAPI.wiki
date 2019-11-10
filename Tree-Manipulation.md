@@ -1,6 +1,6 @@
 ### Contents
 * [Object Model](Tree)
 * [[Tree Creation]]
-* Tree Manipulation
+* **Tree Manipulation**
     * [C#](#c)
     * [PowerShell](#powershell)
