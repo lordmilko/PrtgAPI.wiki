@@ -99,16 +99,9 @@ internal class ConsoleTreeProgressCallback : ITreeProgressCallback
 
     private void WriteLine(string str)
     {
-        var builder = new StringBuilder();
+        var indent = new string(' ', (DepthManager.Depth - 1) * 4);
 
-        for (var i = 1; i < DepthManager.Depth; i++)
-        {
-            builder.Append("    ");
-        }
-
-        builder.Append(str);
-
-        Console.WriteLine(builder.ToString());
+        Console.WriteLine($"{indent}{str}");
     }
 }
 ```
