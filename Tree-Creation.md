@@ -1,6 +1,6 @@
 ### Contents
 * [Object Model](Tree)
-* [[Tree Creation]]
+* **Tree Creation**
     * [C#](#c)
         * [Automatic](#automatic)
         * [Manual](#manual)
