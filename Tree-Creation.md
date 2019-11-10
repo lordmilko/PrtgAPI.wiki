@@ -81,13 +81,60 @@ Constructing a `PrtgNode` tree from an entire PRTG Object hierarchy can be an ex
 | `OnLevelWidthKnown`| Called when the total number of items that exist at the current level is finally known |
 | `OnProcessValue`   | Called when the next object at the current level is to be processed                    |
 
-To understand how these members work, we can examine the implementation that PrtgAPI uses for displaying progress in PowerShell (found in cmdlets such as `Get-PrtgTree` and `Show-PrtgTree`).
+The following provides a simple example of how a progess callback can be used for writing to the console
 
-For receiving notice of progress, we define a type `PowerShellTreeProgressCallback`. Whenever we traverse to a new level, we'd like to show [a slightly more indented level of progress](Progress). When we leave a level, we want that level's progress bar to disappear. In order to achieve this, we do the following
+```c#
+internal class ConsoleTreeProgressCallback : ITreeProgressCallback
+{
+    public DepthManager DepthManager { get; } = new DepthManager();
 
-* We define a custom implementation of `DepthManager`, `PowerShellDepthManager`.
-    * Whenever a new level is entered, we add a new `ProgressRecord` to an internal *progress stack* that PrtgAPI normally only uses when piping one cmdlet to another (e.g. `Get-Probe | Get-Group`). This has the effect of showing the contents of the current level as more indented than the previous level
-    * When a level is exited, we remove the last `ProgressRecord` that was created from the *progress stack*, resulting in the most indented level completing itself and disappearing from view
-* When a new level has begun, our `OnBeginLevel` sets the contents of the latest `ProgressRecord` and instructs the PowerShell engine to display the contents of the record
-* Whenever a new record at the current level is processed, `OnProcessValue` updates the display of the current `ProgressRecord` to indicate our progress so far
-* When we actually know the width of the current level, `OnLevelWidthKnown` sets a `TotalRecords` property of our internal `ProgressManager` so it has the information it needs to display the total number of records processed properly when `OnProcessValue` is called
+    public void OnLevelBegin(ITreeValue parent, PrtgNodeType parentType, int depth)
+    {
+        WriteLine($"OnLevelBegin: Parent = {parent}, Type = {parentType}, Depth = {depth}");
+    }
+
+    public void OnLevelWidthKnown(ITreeValue parent, PrtgNodeType parentType, int width)
+    {
+        WriteLine($"OnWidthKnown: Parent = {parent}, Type = {parentType}, Width = {width}");
+    }
+
+    public void OnProcessValue(ITreeValue value)
+    {
+        WriteLine($"OnProcessValue: {value}");
+    }
+
+    private void WriteLine(string str)
+    {
+        var builder = new StringBuilder();
+
+        for (var i = 1; i < DepthManager.Depth; i++)
+        {
+            builder.Append("    ");
+        }
+
+        builder.Append(str);
+
+        Console.WriteLine(builder.ToString());
+    }
+}
+```
+Output:
+```powershell
+OnLevelBegin: Parent = Root, Type = Group, Depth = 1
+OnWidthKnown: Parent = Root, Type = Group, Width = 1
+OnProcessValue: Local Probe
+    OnLevelBegin: Parent = Local Probe, Type = Probe, Depth = 2
+    OnWidthKnown: Parent = Local Probe, Type = Probe, Width = 2
+    OnProcessValue: Probe Device
+        OnLevelBegin: Parent = Probe Device, Type = Device, Depth = 3
+        OnWidthKnown: Parent = Probe Device, Type = Device, Width = 6
+        OnProcessValue: System Health
+            OnLevelBegin: Parent = System Health, Type = Sensor, Depth = 4
+...
+```
+
+## PowerShell
+
+### Automatic
+
+### Manual
