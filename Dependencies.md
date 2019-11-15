@@ -1,6 +1,6 @@
 ## Dependencies
 
-The PrtgAPI Build Environment requires a number of dependencies in order to perform its functions. When a PrtgAPI Build Environment command is invoke, any missing commands/utilities will automatically be installed as required. The following table outlines the dependencies required by the build environment. Each dependency can also be manually installed by running `Install-PrtgDependency <name>`
+The PrtgAPI Build Environment requires a number of dependencies in order to perform its functions. When a PrtgAPI Build Environment command is invoked, any missing commands/utilities will automatically be installed as required. The following table outlines the dependencies required by the build environment. Each dependency can also be manually installed by running `Install-PrtgDependency <name>`
 
 | Name             | Category | Description                                                      |
 | ---------------- | -------- | ---------------------------------------------------------------- |
