@@ -70,7 +70,7 @@ By default, `Invoke-PrtgBuild` will compile for *Debug*. If you wish to compile 
 Invoke-PrtgBuild -c Release
 ```
 
-In the event you wish to debug an issue with the build, you can specify the `-Dbg` parameter to create a `*.binlog* trace that will automatically be opened in *MSBuild Structured Log Viewer* when the build completes.
+In the event you wish to debug an issue with the build, you can specify the `-Dbg` parameter to create a `*.binlog*` trace that will automatically be opened in *MSBuild Structured Log Viewer* when the build completes.
 
 ```powershell
 Invoke-PrtgBuild -Dbg
