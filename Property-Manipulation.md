@@ -333,7 +333,16 @@ When entering decimal numbers with `Set-ChannelProperty` it is important the num
 $channel | Set-ChannelProperty -UpperErrorLimit "1,1"
 ```
 
-If the number format of your operating system does not match the number format of your PRTG server (i.e. a German copy of Windows connecting to an English PRTG server) decimal values will not be serialized correctly. You can bypass this (for both regular objects and channels) by specifying a set of custom parameters. For more information, see [this issue](https://github.com/lordmilko/PrtgAPI/issues/48#issuecomment-439348802).
+If the number format of your operating system does not match the number format of your PRTG server (i.e. a German copy of Windows connecting to an English PRTG server) decimal values will not be serialized correctly. You can bypass this (for both regular objects and channels) by specifying a string containing the decimal value to a PrtgAPI interface that accepts values of type `object`
+
+```powershell
+# Set the UpperErrorLimit to "1,1" - literally
+$channel | Set-ChannelProperty UpperErrorLimit "1,1"
+
+# Depending on your computer's number format, set the UpperErrorLimit to either "11" or "1.1"
+# due to PowerShell converting the string to a double before PrtgAPI has a chance to analyze it
+$channel | Set-ChannelProperty -UpperErrorLimit "1,1"
+```
 
 Note: from PRTG 18.1.38 it is no longer possible to enable channel limits or set an error or warning message without having first set a limit value on at least one limit field (`UpperErrorLimit`, `LowerErrorLimit`, `UpperWarningLimit` or `LowerWarningLimit`). If PrtgAPI detects you are using version 18.1 or higher it will automatically validate all target channels have an existing limit value when trying to modify the `ErrorLimitMessage`, `WarningLimitMessage` or set `LimitsEnabled` to true. If any channels do not contain a limit value, an `InvalidOperationException` will be thrown, specifying the IDs of the sensors whose channel was missing a value.
 
