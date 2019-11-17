@@ -3,7 +3,9 @@
 * [[Tree Creation]]
 * **Tree Manipulation**
     * [C#](#c)
+        * [Visualization](#visualization)
     * [PowerShell](#powershell)
+        * [Visualization](#visualization-1)
 
 ## C#
 
