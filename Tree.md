@@ -1,4 +1,4 @@
-***This article describes a feature that is currently under development. No guarantee is provided as to the safety or accuracy of the information contained within this article or its sub-articles.***
+***This article describes a feature that is currently under development. No guarantee is provided as to the safety, accuracy or completeness of the information contained within this article or its sub-articles.***
 
 ### Contents
 * [Object Model](#object-model)
