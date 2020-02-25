@@ -240,7 +240,7 @@ C:\> Get-Device esxi* | Add-Sensor $params
 
 Native (and therefore type safe) properties can be identified as those containing uppercase letters, whereas those specific to a particular sensor type are all lowercase.
 
-`DynamicSensorParameters` can be added by passing them to the `Add-Sensor` cmdlet. If the parameters are piped to the `Add-Sensor` cmdlet, PrtgAPI will add the parameters to the device that was used to create the parameters in the first place (identified via the parameters `Source` property).
+`DynamicSensorParameters` can be added by passing them to the `Add-Sensor` cmdlet. If the parameters are *piped* to the `Add-Sensor` cmdlet, PrtgAPI will add the parameters to the device that was used to create the parameters in the first place (identified via the parameters `Source` property).
 
 ```powershell
 # Add a new Exchange Database sensor to device exch-1
