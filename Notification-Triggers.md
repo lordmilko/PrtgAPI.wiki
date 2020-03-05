@@ -155,7 +155,7 @@ foreach(var trigger in triggers)
 }
 ```
 
-`RemoveNotificationTrigger` does not support removing triggers that inherited from a parent object. Attempting to remove an inherited notification trigger will cause an `InvalidOperationException` to be thrown.
+`RemoveNotificationTrigger` does not support removing triggers that are inherited from a parent object. Attempting to remove an inherited notification trigger will cause an `InvalidOperationException` to be thrown.
 
 ### Types
 
