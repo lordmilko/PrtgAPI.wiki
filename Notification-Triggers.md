@@ -120,7 +120,7 @@ var parameters = new StateTriggerParameters(trigger)
 client.SetNotificationTrigger(parameters);
 ```
 
-Any trigger parameter property that has been assigned a value can be assigned `null` to remove that property and prevent it from being modified when the modification request is executed. `NotificationAction` properties (including `OnNotificationAction`, `OffNotificationAction` and `EscalationNotificationAction` can be explicitly assigned `null` to set their actions to the "None" notification action.
+Any trigger parameter property that has been assigned a value can be assigned `null` to remove that property and prevent it from being modified when the modification request is executed. `NotificationAction` properties (including `OnNotificationAction`, `OffNotificationAction` and `EscalationNotificationAction`) can be explicitly assigned `null` to set their actions to the "None" notification action.
 
 ```c#
 //Remove the "on trigger activated" notification action applied to a trigger
@@ -318,7 +318,7 @@ $params.Latency = 30
 $params | Set-NotificationTrigger
 ```
 
-Any trigger parameter property that has been assigned a value can be assigned `$null` to remove that property and prevent it from being modified when the modification request is executed. `NotificationAction` properties (including `OnNotificationAction`, `OffNotificationAction` and `EscalationNotificationAction` can be explicitly assigned `$null` to set their actions to the "None" notification action.
+Any trigger parameter property that has been assigned a value can be assigned `$null` to remove that property and prevent it from being modified when the modification request is executed. `NotificationAction` properties (including `OnNotificationAction`, `OffNotificationAction` and `EscalationNotificationAction`) can be explicitly assigned `$null` to set their actions to the "None" notification action.
 
 As notification action properties treat explicit assignment of `$null` differently to other properties, once a notification action has been assigned `$null` it is not possible to remove a value from this property without creating a new `TriggerParameters` object.
 
