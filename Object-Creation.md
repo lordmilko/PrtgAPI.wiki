@@ -456,7 +456,7 @@ Sensors, Devices, Groups and Triggers can be cloned with PrtgAPI via the `Clone-
 
 If neither `-DestinationId` or `-SourceId` are specified (i.e. `$obj | Clone-Object 1234`) `Clone-Object` will default to *Clone From* mode.
 
-By default, most cloned objects will be paused by default. Objects can be unpaused by piping the objects to the `Resume-Object` cmdlet. Alternatively, objects can alternatively be unpaused as they are created by specifying the `-Resume` parameter to the `Clone-Object` cmdlet, however note that for large cloning jobs this will result in the whole process running slower than just unpausing everything in one go at the end via `Resume-Object`. ***From PrtgAPI 0.9.10***
+By default, most cloned objects will be paused by default. Objects can be unpaused by piping the objects to the `Resume-Object` cmdlet. Alternatively, objects can alternatively be unpaused as they are created by specifying the `-Resume` parameter to the `Clone-Object` cmdlet, however note that for large cloning jobs this will result in the whole process running slower than just unpausing everything in one go at the end via `Resume-Object`.
 
 #### Clone From
 
