@@ -418,7 +418,7 @@ By default `Add-Device` will attempt to resolve the new device created under the
 
 ### Groups
 
-A brand new device can be created under an existing group or probe via the `Add-Group` cmdlet.
+A brand new group can be created under an existing group or probe via the `Add-Group` cmdlet.
 
 ```powershell
 C:\> Get-Probe contoso | Add-Group Servers
