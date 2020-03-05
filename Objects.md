@@ -131,8 +131,8 @@ Sometimes when creating a sensor PRTG may require additional information from yo
 
 PrtgAPI allows you to provide this information to PRTG via the use of *sensor query targets*. Sensor query targets help advise PRTG as to what exactly it should *target* when attempting to create a sensor. PrtgAPI splits the concept of sensor query targets into two separate categories, depending on the stage at which PRTG desires its additional information:
 
-* Sensor query targets: represent *individual* items that PRTG should refer to when processing a query, such as an SNMP OIDLIB
-* Sensor query target parameters represent a set of *multiple parameters* that PRTG should include when processing a query, such as the username and password to use for IPMI.
+* *Sensor query targets* represent *individual* items that PRTG should refer to when processing a query, such as an SNMP OIDLIB
+* *Sensor query target parameters* represent a set of *multiple parameters* that PRTG should include when processing a query, such as the username and password to use for IPMI.
 
 PrtgAPI allows the use of sensor query targets when retrieving [[Sensor Targets]] and [Dynamic Sensor Parameters](Dynamic-Parameters). When retrieving dynamic sensor parameters, any properties specified in the query parameters will already be defined on the `DynamicSensorParameters` object.
 
