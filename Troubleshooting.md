@@ -43,7 +43,7 @@ C:\> Set-PrtgClient -IgnoreSSL
 
 ### The underlying connection was closed: An unexpected error occurred on send
 
-Your PRTG server has been locked down to only support TLS 1.2, however you are running on a version of .NET Framework that doesn't support TLS 1.2 by default. (Note that from PrtgAPI 0.9.12, due to changes in PRTG 20.1.55 TLS 1.2 support is now enabled for you by default).
+Your PRTG server has been locked down to only support TLS 1.2, however you are running on a version of .NET Framework that doesn't support TLS 1.2 by default. (Note that from PrtgAPI 0.9.12, due to changes in PRTG 20.1.55 TLS 1.2 support is now automatically enabled for you).
 
 To communicate with servers running TLS 1.2, you must manually instruct .NET to use this protocol
 
