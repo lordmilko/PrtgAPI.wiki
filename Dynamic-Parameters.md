@@ -247,7 +247,7 @@ Native (and therefore type safe) properties can be identified as those containin
 Get-Device exch-1 | New-SensorParameters -RawType -exchangepsdatabase | Add-Sensor
 ```
 
-Parameters can also applied to multiple devices by piping multiple devices to `Add-Sensor` and specifying the parameters as an argument instead
+Parameters can also be applied to multiple devices by piping multiple devices to `Add-Sensor` and specifying the parameters as an argument instead
 
 ```powershell
 $params = Get-Device exch-1 | New-SensorParameters -RawType exchangepsdatabase
