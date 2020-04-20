@@ -333,7 +333,7 @@ When entering decimal numbers with `Set-ChannelProperty` it is important the num
 $channel | Set-ChannelProperty -UpperErrorLimit "1,1"
 ```
 
-If the number format of your operating system does not match the number format of your PRTG server (i.e. a German copy of Windows connecting to an English PRTG server) decimal values will not be serialized correctly. You can bypass this (for both regular objects and channels) by specifying a string containing the decimal value to a PrtgAPI interface that accepts values of type `object` ***From PrtgAPI 0.9.10***
+If the number format of your operating system does not match the number format of your PRTG server (i.e. a German copy of Windows connecting to an English PRTG server) decimal values will not be serialized correctly. You can bypass this (for both regular objects and channels) by specifying a string containing the decimal value to a PrtgAPI interface that accepts values of type `object`
 
 ```powershell
 # Set the UpperErrorLimit to "1,1" - literally
