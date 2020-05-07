@@ -51,15 +51,17 @@ To build PrtgAPI using the command line, complete the following steps
 
 1. Open `build.cmd` or `build.sh` from the project root
     * Note: if you are Linux or macOS you must already have PowerShell Core installed
-2. Run `Invoke-PrtgBuild`
+2. Run `Invoke-PrtgBuild -SourceLink:$false`
 3. Done!
 
 ---
 
+By default, `Invoke-PrtgBuild` compiles PrtgAPI with SourceLink information, for stepping into the PrtgAPI source code hosted on GitHub when debugging in Visual Studio. The SourceLink libraries are absolutely terrible however, and can be a major source of frustration when trying to compile. As such, it is recommended to always specify `-SourceLink:$false` to bypass these kinds of issues.
+
 To build the legacy .NET Framework version of PrtgAPI, specify the `-Legacy` parameter
 
 ```powershell
-Invoke-PrtgBuild -Legacy
+Invoke-PrtgBuild -Legacy -SourceLink:$false
 ```
 
 When building using the .NET Core SDK, `Invoke-PrtgBuild` will automatically install all dependencies required to complete the build. When building with `-Legacy`, `Invoke-PrtgBuild` will search for a version of MSBuild installed in Program Files or alongside Visual Studio. If MSBuild cannot be found, the build will fail.
@@ -67,13 +69,13 @@ When building using the .NET Core SDK, `Invoke-PrtgBuild` will automatically ins
 By default, `Invoke-PrtgBuild` will compile for *Debug*. If you wish to compile for *Release*, specify the `-Configuration` parameter
 
 ```powershell
-Invoke-PrtgBuild -c Release
+Invoke-PrtgBuild -c Release -SourceLink:$false
 ```
 
 In the event you wish to debug an issue with the build, you can specify the `-Dbg` parameter to create a `*.binlog*` trace that will automatically be opened in *MSBuild Structured Log Viewer* when the build completes.
 
 ```powershell
-Invoke-PrtgBuild -Dbg
+Invoke-PrtgBuild -Dbg -SourceLink:$false
 ```
 
 #### Clear
