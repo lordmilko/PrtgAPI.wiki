@@ -206,7 +206,7 @@ if (parameters.Contains("NEWPARAM"))
 To identify the raw identifier of a sensor type, the `Get-SensorType` cmdlet can be used
 
 ```powershell
-C:\> C:\> Get-SensorType *vmware*
+C:\> Get-SensorType *vmware*
 
 Id                          Name                               Description
 --                          ----                               -----------
