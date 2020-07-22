@@ -244,13 +244,13 @@ Native (and therefore type safe) properties can be identified as those containin
 
 ```powershell
 # Add a new Exchange Database sensor to device exch-1
-Get-Device exch-1 | New-SensorParameters -RawType -exchangepsdatabase | Add-Sensor
+Get-Device exch-1 | New-SensorParameters -rt -exchangepsdatabase | Add-Sensor
 ```
 
 Parameters can also be applied to multiple devices by piping multiple devices to `Add-Sensor` and specifying the parameters as an argument instead
 
 ```powershell
-$params = Get-Device exch-1 | New-SensorParameters -RawType exchangepsdatabase
+$params = Get-Device exch-1 | New-SensorParameters -rt exchangepsdatabase
 
 Get-Device *exch* | Add-Sensor $params
 ```
@@ -314,7 +314,7 @@ By default, any fields that represent sensor targets will store the first sensor
 
 ```powershell
 # Create a new set of VMware Datastore parameters targeting all available datastores
-C:\> Get-Device esxi-1 | New-SensorParameters -RawType vmwaredatastoreextern -Target *
+C:\> Get-Device esxi-1 | New-SensorParameters -rt vmwaredatastoreextern -Target *
 
 datafieldlist        : 1
 datafieldlist__check : {Datastore1, Datastore2, Datastore3}
@@ -328,12 +328,12 @@ For sensor types that require additional information be provided before initiati
 
 ```powershell
 # Retrieve dynamic sensor parameters for creating an SNMP Library sensor using the OIDLIB "APC UPS.oidlib"
-$params = Get-Device -Id 1001 | New-SensorParameters -RawType snmplibrary -qt *ups*
+$params = Get-Device -Id 1001 | New-SensorParameters -rt snmplibrary -qt *ups*
 ```
 ```powershell
 # Retrieve dynamic sensor parameters for creating an Oracle Tablespace sensor using a set of
 # sensor query target parameters that specify the database to connect to
-$params = Get-Device -Id 1001 | New-SensorParameters -RawType oracletablespace -qp @{
+$params = Get-Device -Id 1001 | New-SensorParameters -rt oracletablespace -qp @{
     database = "XE"
     sid_type = 0
     prefix = 0
