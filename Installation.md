@@ -14,6 +14,12 @@ When installing into PowerShell, if you have both the nuget.org and PowerShell G
 Install-Package PrtgAPI -Source PSGallery
 ```
 
+If you are using Windows PowerShell, due to the PowerShell Gallery now requiring TLS 1.2 you may need to manually specify to use TLS 1.2 in order to install or update PrtgAPI
+
+```powershell
+[Net.ServicePointManager]::SecurityProtocol = [Net.ServicePointManager]::SecurityProtocol -bor [Net.SecurityProtocolType]::Tls12
+```
+
 You can confirm PrtgAPI has installed properly by invoking the command `Import-Module PrtgAPI`. If you get an error about your execution policy, you may need to relax your execution policy to either `RemoteSigned` or `Unrestricted`
 
 ```powershell
