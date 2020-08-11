@@ -49,12 +49,12 @@ To communicate with servers running TLS 1.2, you must manually instruct .NET to 
 
 ```c#
 //C#
-ServicePointManager.SecurityProtocol = SecurityProtocolType.Tls12
+ServicePointManager.SecurityProtocol = ServicePointManager.SecurityProtocol | SecurityProtocolType.Tls12
 ```
 
 ```powershell
 # PowerShell
-[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
+[Net.ServicePointManager]::SecurityProtocol = [Net.ServicePointManager]::SecurityProtocol -bor [Net.SecurityProtocolType]::Tls12
 ```
 
 ## C# Logging
