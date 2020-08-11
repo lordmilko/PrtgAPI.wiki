@@ -260,7 +260,7 @@ Any property that can be found on the [sensor's parameters object](#advanced-par
 All parameter sets found on `New-Sensor` adhere to the following basic rules
 1. The first parameter is always a `SwitchParameter` specifying the sensor type
 2. The second parameter is always the `Name` (if applicable)
-3. Unless otherwise specified, the `Device` the sensor should be created under is always specified via the `-Device` parameter, which accepts values via pipeline input
+3. Unless otherwise specified, the device the sensor should be created under is always specified via the `-Device` parameter, which accepts values via pipeline input
 4. Required values are positional parameters, unless they would conflict with another parameter set
 5. Unless otherwise specified, all other parameters are named parameters
 
