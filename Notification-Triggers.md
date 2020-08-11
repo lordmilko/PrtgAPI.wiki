@@ -155,7 +155,7 @@ foreach(var trigger in triggers)
 }
 ```
 
-`RemoveNotificationTrigger` does not support removing triggers that are inherited from a parent object. Attempting to remove an inherited notification trigger will cause an `InvalidOperationException` to be thrown. To remove inherited triggers, retrieve them from their parent objects identified by the `ParentId` property, or alternatively disable notification trigger inheritance on the specified object by setting its `InheritTriggers` property to `false` (in the case of sensors, notification trigger inheritance should be disabled on the parent device instead). For more information on modifying object properties please see [[Property Manipulation]].
+`RemoveNotificationTrigger` does not support removing triggers that are inherited from a parent object. Attempting to remove an inherited notification trigger will cause an `InvalidOperationException` to be thrown. To remove inherited triggers, retrieve them from their parent objects identified by the `ParentId` property, or alternatively disable notification trigger inheritance on the specified object by setting its `InheritTriggers` property to `false`. In the case of sensors, notification trigger inheritance should be disabled on the parent device instead. For more information on modifying object properties please see [[Property Manipulation]].
 
 ### Types
 
@@ -333,7 +333,7 @@ Get-Probe | Get-Trigger *ticket* | Remove-Trigger
 ```
 When removing a trigger, PrtgAPI will prompt you to confirm whether you are sure you want to remove the specified trigger. When removing multiple triggers it is recommended to first run `Remove-NotificationTrigger` with `-WhatIf` to get a list of all triggers that will be removed. `Remove-NotificationTrigger` can then be executed with `-Force` to bypass the confirmation prompt.
 
-Triggers that have been inherited from another object cannot be removed. To remove inherited triggers, retrieve them from their parent objects identified by the `ParentId` property, or alternatively disable notification trigger inheritance on the specified object by setting its `InheritTriggers` property to `$false` (in the case of sensors, notification trigger inheritance should be disabled on the parent device instead). For more information on modifying object properties please see [[Property Manipulation]].
+Triggers that have been inherited from another object cannot be removed. To remove inherited triggers, retrieve them from their parent objects identified by the `ParentId` property, or alternatively disable notification trigger inheritance on the specified object by setting its `InheritTriggers` property to `$false`. In the case of sensors, notification trigger inheritance should be disabled on the parent device instead. For more information on modifying object properties please see [[Property Manipulation]].
 
 ### Types
 
