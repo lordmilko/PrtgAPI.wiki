@@ -69,7 +69,7 @@ If you wish to reduce the load on your PRTG Server, you may manually specify tha
 var sensors = client.StreamSensors(true);
 
 // Serial stream a custom request, sorting all devices by their Object IDs ascending
-var parameters = new DeviceParameters
+var parameters = new DeviceParameters(new SearchFilter(Property.Name, "dc-1"))
 {
     SortBy = Property.Id
 };
