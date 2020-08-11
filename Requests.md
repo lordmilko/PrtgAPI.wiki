@@ -62,7 +62,7 @@ foreach(var sensor in sensors)
 }
 ```
 
-If you wish to reduce the load on your PRTG Server, you may manually specify that PRTG should stream serially. Sensor, Device, Group and Probe method overloads that support filtering (e.g. `StreamDevices(Property property, object value)`) do not support serial streaming.
+If you wish to reduce the load on your PRTG Server, you may manually specify that PRTG should stream serially. Sensor, Device, Group and Probe method overloads that support filtering (e.g. `StreamDevices(Property property, object value)`) do not support serial streaming. Serial streaming can be used however with a custom set of object parameters (that may include object filters).
 
 ```c#
 // Serial stream all sensors
