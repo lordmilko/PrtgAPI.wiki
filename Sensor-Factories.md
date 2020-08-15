@@ -5,6 +5,7 @@
     * [Aggregation](#aggregation)
     * [Finalizers](#finalizers)
     * [Summary](#summary)
+    * [HashTable](#hashtable)
     * [Sensor Creation](#sensor-creation)
     * [Examples](#examples)
 * [Get Sensor Factory Sources](#get-sensor-factory-sources)
@@ -204,6 +205,38 @@ For convenience, all summary parameters can be referred to via the following ali
 Get-Sensor -Tags wmicpu* | fdef { $_.Device } -sn "Highest CPU Load" -se max
 ```
 
+### HashTable
+
+***From PrtgAPI 0.9.14***
+
+When trying to generate sensor factory definitions showing multiple channels of a given sensor, this can typically require multiple invocations of `New-SensorFactoryDefinition` to be performed, requiring you to keep track of what the `-StartId` should be for each successive invocation. This isn't very user friendly, can potentially require you to have to split your command up over multiple lines, or even have to open the PowerShell ISE to lay it all out in front of you.
+
+The `-HashTable` parameter solves this problem, by allowing you to specify an array of hashtables, each containing the unique parameters that would be specified to an individual invocation of `New-SensorFactoryDefinition`. `New-SensorFactoryDefinition` will then iterate over these tables, storing the running channel ID internally, spitting out all of the requested channel definitions as it goes
+
+```powershell
+C:\> Get-Sensor -Tags wmimem* | fdef @{name={$_.Device}},@{name="Line at 40.2";value=40.2}
+
+#1:dc-1
+channel(1001,0)
+#2:dc-2
+channel(1002,0)
+#3:Line at 40.2
+40.2
+```
+
+PrtgAPI uses the PowerShell Engine to resolve the parameter names specified to the hashtables to the parameter names normally defined on the outer cmdlet; as such, you can treat the hashtables the same as you would if you were specifying parameters to the outer cmdlet normally.
+
+By default, channels will begin incrementing the channel ID from 1, which can be changed by specifying a value to the `-StartId` parameter on the outer cmdlet. If a `StartId` is specified as a value to an inner hashtable, this will effectively *override* the running count.
+
+```powershell
+C:\> Get-Sensor | fdef @{name={$_.Device}; startid=3} -StartId 2
+
+#3:dc-1
+channel(1001,0)
+#4:dc-2
+channel(1002,0)
+```
+
 ### Sensor Creation
 
 Brand new sensor factories can be created using `New-SensorFactoryDefinition` style syntax *and* immediately added to a specified device using the `New-Sensor` cmdlet
@@ -268,7 +301,10 @@ $sensors | fdef { "TS$($_.Device -replace "(.+)(\d\d)",'$2') Total Sessions" } 0
 
 # Create the "Active Sessions" channels
 $sensors | fdef { "TS$($_.Device -replace "(.+)(\d\d)",'$2') Active Sessions" } 1 -sn "Active Sessions" -se Sum -Start ($sensors.Count + 2)
-
+```
+Alternatively, you could create the whole thing in a one-liner. While this may look complex, it's relatively straight forward when you're typing it (***From PrtgAPI 0.9.14***)
+```powershell
+Get-Device contoso-ts* | sort Device | Get-Sensor -Tags wmiterm* | fdef @{name={"TS$($_.Device -replace "(.+)(\d\d)",'$2') Total Sessions"}; sn="Total Sessions"; se="Sum"},@{name={"TS$($_.Device -replace "(.+)(\d\d)",'$2') Active Sessions"}; channelid=1; sn="Active Sessions"; se="Sum"}
 ```
 ```
 #1:Total Sessions
