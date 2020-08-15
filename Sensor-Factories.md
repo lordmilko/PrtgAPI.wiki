@@ -302,7 +302,7 @@ $sensors | fdef { "TS$($_.Device -replace "(.+)(\d\d)",'$2') Total Sessions" } 0
 # Create the "Active Sessions" channels
 $sensors | fdef { "TS$($_.Device -replace "(.+)(\d\d)",'$2') Active Sessions" } 1 -sn "Active Sessions" -se Sum -Start ($sensors.Count + 2)
 ```
-Alternatively, you could create the whole thing in a one-liner. By specifying a collection of hashtables, `New-SensorFactoryDefinition` keeps track of the running `-StartId` for you, so you don't need to worry about this yourself. For readability, you may wish to split each individual hashtable up into a separate variable. (***From PrtgAPI 0.9.14***)
+Alternatively, you could create the whole thing in a one-liner. By specifying a collection of hashtables, `New-SensorFactoryDefinition` keeps track of the running `-StartId` for you, so you don't need to worry about this, as you would in the example above. For readability, you may wish to split each individual hashtable up into a separate variable. (***From PrtgAPI 0.9.14***)
 ```powershell
 Get-Device contoso-ts* | sort Device | Get-Sensor -Tags wmiterm* |
     fdef @{name={"TS$($_.Device -replace "(.+)(\d\d)",'$2') Total Sessions"}; sn="Total Sessions"; se="Sum"},
