@@ -304,7 +304,9 @@ $sensors | fdef { "TS$($_.Device -replace "(.+)(\d\d)",'$2') Active Sessions" } 
 ```
 Alternatively, you could create the whole thing in a one-liner. While this may look complex, it's relatively straight forward when you're typing it (***From PrtgAPI 0.9.14***)
 ```powershell
-Get-Device contoso-ts* | sort Device | Get-Sensor -Tags wmiterm* | fdef @{name={"TS$($_.Device -replace "(.+)(\d\d)",'$2') Total Sessions"}; sn="Total Sessions"; se="Sum"},@{name={"TS$($_.Device -replace "(.+)(\d\d)",'$2') Active Sessions"}; channelid=1; sn="Active Sessions"; se="Sum"}
+Get-Device contoso-ts* | sort Device | Get-Sensor -Tags wmiterm* |
+    fdef @{name={"TS$($_.Device -replace "(.+)(\d\d)",'$2') Total Sessions"}; sn="Total Sessions"; se="Sum"},
+    @{name={"TS$($_.Device -replace "(.+)(\d\d)",'$2') Active Sessions"}; channelid=1; sn="Active Sessions"; se="Sum"}
 ```
 ```
 #1:Total Sessions
