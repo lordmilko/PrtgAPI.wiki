@@ -214,13 +214,13 @@ When trying to generate sensor factory definitions showing multiple channels of 
 The `-HashTable` parameter solves this problem, by allowing you to specify an array of hashtables, each containing the unique parameters that would be specified to an individual invocation of `New-SensorFactoryDefinition`. `New-SensorFactoryDefinition` will then iterate over these tables, storing the running channel record ID internally, spitting out all of the requested channel definitions as it goes
 
 ```powershell
-C:\> Get-Sensor -Tags wmimem* | fdef @{name={$_.Device}},@{name="Line at 40.2";value=40.2}
+C:\> Get-Sensor -Tags wmimem* | fdef @{name={$_.Device}},@{name="Line at 40.2 [msec]";value=40.2}
 
 #1:dc-1
 channel(1001,0)
 #2:dc-2
 channel(1002,0)
-#3:Line at 40.2
+#3:Line at 40.2 [msec]
 40.2
 ```
 
