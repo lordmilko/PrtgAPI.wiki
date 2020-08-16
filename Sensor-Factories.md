@@ -253,7 +253,7 @@ The first three parameters to `New-Sensor` when creating a new sensor factory ar
 
 If you forget to specify parameter #2 and jump straight to specifying a `ScriptBlock` for the `-ChannelName`, you will get a `ParameterBindingException` and be very confused as to why it's not working.
 
-```
+```powershell
 # WRONG
 Get-Sensor -Tags wmimem* | New-Sensor -Factory { $_.Device }
 ```
@@ -314,13 +314,15 @@ $sensors | fdef { "TS$($_.Device -replace "(.+)(\d\d)",'$2') Total Sessions" } 0
 # Create the "Active Sessions" channels
 $sensors | fdef { "TS$($_.Device -replace "(.+)(\d\d)",'$2') Active Sessions" } 1 -sn "Active Sessions" -se Sum -Start ($sensors.Count + 2)
 ```
+
 Alternatively, you could create the whole thing in a one-liner. By specifying a collection of hashtables, `New-SensorFactoryDefinition` keeps track of the running `-StartId` for you, so you don't need to worry about this, as you would in the example above. For readability, you may wish to split each individual hashtable up into a separate variable. Most of the complexity in this example is the logic of formatting the channel display name. (***From PrtgAPI 0.9.14***)
+
 ```powershell
 Get-Device contoso-ts* | sort Device | Get-Sensor -Tags wmiterm* |
     fdef @{name={"TS$($_.Device -replace "(.+)(\d\d)",'$2') Total Sessions"}; sn="Total Sessions"; se="Sum"},
     @{name={"TS$($_.Device -replace "(.+)(\d\d)",'$2') Active Sessions"}; channelid=1; sn="Active Sessions"; se="Sum"}
 ```
-```
+```powershell
 #1:Total Sessions
 channel(1001,0)+channel(1002,0)+channel(1003,0)
 #2:TS02 Total Sessions
