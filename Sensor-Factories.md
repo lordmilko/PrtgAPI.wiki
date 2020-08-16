@@ -246,6 +246,13 @@ Brand new sensor factories can be created using `New-SensorFactoryDefinition` st
 Get-Sensor -Tags wmicpu* | New-Sensor -Factory "CPU Overview" { $_.Device } -DestinationId 1001
 ```
 
+The first three parameters to `New-Sensor` when creating a new sensor factory are always as follows
+1. `-Factory` `SwitchParameter` indicating we are creating a sensor factory
+2. `-Name` parameter specifying **the name of the sensor** to create, **not** the name to use in the sensor factory definition
+3. `-ChannelName` parameter specifying the normal name you would specify when invoking `New-SensorFactoryDefinition` manually
+
+If you forget to specify parameter #2 and jump straight to specifying a `ScriptBlock` for the `-ChannelName`, you will get a `ParameterBindingException` and be very confused as to why it's not working.
+
 All of the techniques that apply to `New-SensorFactoryDefinition` can be used in conjunction with the `New-Sensor` cmdlet. Properties of the new sensor factory sensor itself can also be specified
 
 ```powershell
