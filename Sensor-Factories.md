@@ -61,7 +61,7 @@ When creating your sensor factory it is often ideal to sort your sensors before 
 Get-Sensor -Tags wmicpuloadsensor | sort Device | fdef ...
 ```
 
-If you wish to start at a channel record ID higher than 1 (for example if you have an aggregation channel definition you'll want to insert above) you can specify the `-StartId` parameter
+If you wish to start at a channel record ID higher than 1 (for example if you have an aggregation channel definition you'll want to insert above) you can specify the `-StartId` parameter, or alternatively [specify a collection of hashtable objects](#hashtable) specifying the parameters of both `New-SensorFactoryDefinition` invocations as properties on each separate hashtable.
 
 ```powershell
 C:\> Get-Sensor -Tags wmicpuloadsensor | fdef { $_.Device} 0 -StartId 2
