@@ -159,7 +159,7 @@ As specifying a custom `-Expression` allows you to override the channel ID for i
 
 If you do wish to perform a second level expression modification (beyond the initial modifications in the `-Expression` function) you may wish to ensure that the `-ChannelID` passed to `New-SensorFactoryDefinition` is the right value for the first sensor you pipe in, allowing you to redefine the expression for all subsequent sensors without issue.
 
-If you are trying to generate a sensor factory definition consisting of *aggregation* channels as well as the *individual channels each aggregation consists of*, this can be achieved via multiple varying invocations of the `New-SensorFactoryDefinition` cmdlet. For the most common case however of a leading aggregation channel followed by its constituents, this can be done in a single invocation via the [Summary](#summary) parameter set.
+If you are trying to generate a sensor factory definition consisting of *aggregation* channels as well as the *individual channels each aggregation consists of*, this can be achieved either via multiple varying invocations of the `New-SensorFactoryDefinition` cmdlet or by specifying a collection of [hashtables](#hashtable). For the most common case however of a leading aggregation channel followed by its constituents, this can be done in a single invocation via the [Summary](#summary) parameter set.
 
 ### Finalizers
 
