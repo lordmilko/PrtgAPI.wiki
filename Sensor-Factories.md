@@ -255,7 +255,7 @@ If you forget to specify parameter #2 and jump straight to specifying a `ScriptB
 
 ```powershell
 # WRONG
-Get-Sensor -Tags wmimem* | New-Sensor -Factory { $_.Device }
+Get-Sensor -Tags wmimem* | New-Sensor -Factory { $_.Device } -DestinationId 1001 -WhatIf
 ```
 
 All of the techniques that apply to `New-SensorFactoryDefinition` can be used in conjunction with the `New-Sensor` cmdlet. Properties of the new sensor factory sensor itself can also be specified
