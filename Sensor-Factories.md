@@ -177,7 +177,7 @@ A `-Finalizer` can only be applied when `-Aggregator` is a `ScriptBlock`. If a w
 
 ### Summary
 
-While it is possible to generate *aggregated* channels in addition to *individual* channels via multiple invocations of `New-SensorFactoryDefinition`, this can be somewhat tedious for the common case of desiring a leading *aggregation* channel followed by its constituents.
+While it is possible to generate *aggregated* channels in addition to *individual* channels via multiple invocations of `New-SensorFactoryDefinition` or by specifying a collection of [hashtables](#hashtable), this can be somewhat tedious for the common case of desiring a leading *aggregation* channel followed by its constituents.
 
 To assist with this scenario, PrtgAPI allows specifying an optional `-SummaryName` / `-SummaryExpression`.
 
