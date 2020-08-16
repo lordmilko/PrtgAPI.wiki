@@ -104,7 +104,7 @@ C:\> $sensors | fdef { $_.Device } -Expression { "100 - $expr" }
 ...
 ```
 
-When specifying a custom expression, New-SensorFactoryDefinition defines two automatic variables that can be accessed inside of your script block
+When specifying a custom expression, `New-SensorFactoryDefinition` defines two automatic variables that can be accessed inside of your script block
 * `$_` - the current sensor in the pipeline
 * `$expr` - the default channel definition/expression
 
