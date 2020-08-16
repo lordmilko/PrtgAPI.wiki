@@ -253,6 +253,11 @@ The first three parameters to `New-Sensor` when creating a new sensor factory ar
 
 If you forget to specify parameter #2 and jump straight to specifying a `ScriptBlock` for the `-ChannelName`, you will get a `ParameterBindingException` and be very confused as to why it's not working.
 
+```
+# WRONG
+Get-Sensor -Tags wmimem* | New-Sensor -Factory { $_.Device }
+```
+
 All of the techniques that apply to `New-SensorFactoryDefinition` can be used in conjunction with the `New-Sensor` cmdlet. Properties of the new sensor factory sensor itself can also be specified
 
 ```powershell
