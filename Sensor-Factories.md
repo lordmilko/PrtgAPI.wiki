@@ -61,7 +61,7 @@ When creating your sensor factory it is often ideal to sort your sensors before 
 Get-Sensor -Tags wmicpuloadsensor | sort Device | fdef ...
 ```
 
-If you wish to start at a channel ID higher than 1 (for example if you have an aggregation sensor you'll want to insert above) you can specify the `-StartId` parameter
+If you wish to start at a record ID higher than 1 (for example if you have an aggregation sensor you'll want to insert above) you can specify the `-StartId` parameter
 
 ```powershell
 C:\> Get-Sensor -Tags wmicpuloadsensor | fdef { $_.Device} 0 -StartId 2
@@ -211,7 +211,7 @@ Get-Sensor -Tags wmicpu* | fdef { $_.Device } -sn "Highest CPU Load" -se max
 
 When trying to generate sensor factory definitions showing multiple channels of a given sensor, this can typically require multiple invocations of `New-SensorFactoryDefinition` to be performed, requiring you to keep track of what the `-StartId` should be for each successive invocation. This isn't very user friendly, can potentially require you to have to split your command up over multiple lines, or even have to open the PowerShell ISE to lay it all out in front of you.
 
-The `-HashTable` parameter solves this problem, by allowing you to specify an array of hashtables, each containing the unique parameters that would be specified to an individual invocation of `New-SensorFactoryDefinition`. `New-SensorFactoryDefinition` will then iterate over these tables, storing the running channel ID internally, spitting out all of the requested channel definitions as it goes
+The `-HashTable` parameter solves this problem, by allowing you to specify an array of hashtables, each containing the unique parameters that would be specified to an individual invocation of `New-SensorFactoryDefinition`. `New-SensorFactoryDefinition` will then iterate over these tables, storing the running record ID internally, spitting out all of the requested channel definitions as it goes
 
 ```powershell
 C:\> Get-Sensor -Tags wmimem* | fdef @{name={$_.Device}},@{name="Line at 40.2";value=40.2}
@@ -226,7 +226,7 @@ channel(1002,0)
 
 PrtgAPI uses the PowerShell Engine to resolve the parameter names specified to the hashtables to the parameter names normally defined on the outer cmdlet; as such, you can treat the hashtables the same as you would if you were specifying parameters to the outer cmdlet normally.
 
-By default, channels will begin incrementing the channel ID from 1, which can be changed by specifying a value to the `-StartId` parameter on the outer cmdlet. If a `StartId` is specified as a value to an inner hashtable, this will effectively *override* the running count.
+By default, channels will begin incrementing the channel record ID from 1, which can be changed by specifying a value to the `-StartId` parameter on the outer cmdlet. If a `StartId` is specified as a value to an inner hashtable, this will effectively *override* the running count.
 
 ```powershell
 C:\> Get-Sensor | fdef @{name={$_.Device}; startid=3} -StartId 2
