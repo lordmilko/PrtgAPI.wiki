@@ -134,6 +134,8 @@ While `Get-PrtgSchedule` also supports the use of advanced [[Filters]], note how
 
 When retrieving `Schedule` objects via the `Get-PrtgSchedule` cmdlet, PrtgAPI will automatically populate all *enhanced* object properties (including the TimeTable, Active status, etc). When retrieving actions via any other cmdlet (for example `Get-NotificationTrigger` or `Get-NotificationAction`) PrtgAPI will defer loading these properties (and invoking a web request) until these properties are actually accessed.
 
+While modifying the the Schedule of objects with PrtgAPI is [technically possible](https://github.com/lordmilko/PrtgAPI/issues/101#issuecomment-520066779), note that any properties in the *Schedules, Dependencies and Maintenance Window* section of PRTG *not* specified in your API requests will automatically become *unset*.
+
 ### TimeTables
 
 By inspecting the `TimeTable` property of a schedule, it is possible to get a graphical display of the days it is active
