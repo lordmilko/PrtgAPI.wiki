@@ -96,6 +96,8 @@ foreach (var day in timetable.Grid)
 
 ## PowerShell
 
+### Basic Requests
+
 Schedules supported by PRTG can be retrieved via the `Get-PrtgSchedule` cmdlet
 
 ```powershell
