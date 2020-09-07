@@ -157,7 +157,7 @@ var records = client.StreamSensorHistory(1001, endDate: DateTime.Now.AddDays(-10
 ```c#
 //Retrieve the first 600 records between now and 10 days ago, executing
 //the minimum number of requests to retrieve the desired number of items
-var records = client.StreamSensorHistory(1001, endDate: DateTime.Now.AddDays(-10)).Take(600)).ToList();
+var records = client.StreamSensorHistory(1001, endDate: DateTime.Now.AddDays(-10)).Take(600).ToList();
 ```
 
 Note: while `GetSensorHistory` treats the `startDate` as closest to now and the `endDate` as the furthest from now, the PRTG API actually inverts this, with the "start date" of logs as the point in time *furthest* away from now, and the "end date" as the point in time *closest* to now. PrtgAPI flips the meaning of these values for consistency with other methods within PrtgAPI (such as `GetLogs`). Keep this in mind in the event you ever wish to interface with the underlying API.
