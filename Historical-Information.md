@@ -266,7 +266,7 @@ PrtgAPI always ensures the meaning of `-StartDate` and `-EndDate` mirror the dir
 | **StartDate** | Closest to now    | Furthest from now | Furthest from now |
 | **EndDate**   | Furthest from now | N/A               | Closest to now    |
 
-While `Get-ObjectLog` does support the `-Filter` parameter, PRTG ignores most filter properties that are specified on log objects. For filtering on properties without native parameters (`-Status`, `-Name`, etc) it is recommended to filter client side with `Where-Object` instead.
+While `Get-ObjectLog` does support the `-Filter` parameter, PRTG ignores most filter properties that are specified on log objects. For filtering on properties without native parameters (i.e. parameters that are explicitly defined on the cmdlet, such as `-Status`, `-Name`, etc) it is recommended to filter client side with `Where-Object` instead.
 
 ### Sensor History
 
