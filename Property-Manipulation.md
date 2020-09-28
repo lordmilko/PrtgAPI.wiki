@@ -340,7 +340,9 @@ If the number format of your operating system does not match the number format o
 $channel | Set-ChannelProperty UpperErrorLimit "1,1"
 
 # Depending on your computer's number format, set the UpperErrorLimit to either "11" or "1.1"
-# due to PowerShell converting the string to a double before PrtgAPI has a chance to analyze it
+# due to PowerShell converting the string to a double before PrtgAPI has a chance to analyze it.
+# Note how "-UpperErrorLimit" below has a leading dash (unlike the above), indicating that it is a
+# parameter expecting a value of type "double"
 $channel | Set-ChannelProperty -UpperErrorLimit "1,1"
 ```
 
