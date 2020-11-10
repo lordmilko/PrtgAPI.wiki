@@ -225,7 +225,7 @@ If a parameter is used with in compatible trigger type (such as specifying a `-C
 
 #### C# Style
 
-Notification Triggers can also be created by defining a `TriggerParameters` object and passing it to the `Add-NotificationTrigger cmdlet. `TriggerParameters` objects can be created with the `New-TriggerParameters` cmdlet
+Notification Triggers can also be created by defining a `TriggerParameters` object and passing it to the `Add-NotificationTrigger` cmdlet. `TriggerParameters` objects can be created with the `New-TriggerParameters` cmdlet
 
 ```powershell
 # Create a set of trigger parameters for creating a state trigger on the Object with ID 1001
