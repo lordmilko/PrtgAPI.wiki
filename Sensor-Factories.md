@@ -207,8 +207,6 @@ Get-Sensor -Tags wmicpu* | fdef { $_.Device } -sn "Highest CPU Load" -se max
 
 ### HashTable
 
-***From PrtgAPI 0.9.14***
-
 When trying to generate sensor factory definitions showing multiple channels of a given sensor, this can typically require multiple invocations of `New-SensorFactoryDefinition` to be performed, requiring you to keep track of what the `-StartId` should be for each successive invocation. This isn't very user friendly, can potentially require you to have to split your command up over multiple lines, or even have to open the PowerShell ISE to lay it all out in front of you.
 
 The `-HashTable` parameter solves this problem, by allowing you to specify an array of hashtables, each containing the unique parameters that would be specified to an individual invocation of `New-SensorFactoryDefinition`. `New-SensorFactoryDefinition` will then iterate over these tables, storing the running channel record ID internally, spitting out all of the requested channel definitions as it goes
@@ -315,7 +313,7 @@ $sensors | fdef { "TS$($_.Device -replace "(.+)(\d\d)",'$2') Total Sessions" } 0
 $sensors | fdef { "TS$($_.Device -replace "(.+)(\d\d)",'$2') Active Sessions" } 1 -sn "Active Sessions" -se Sum -Start ($sensors.Count + 2)
 ```
 
-Alternatively, you could create the whole thing in a one-liner. By specifying a collection of hashtables, `New-SensorFactoryDefinition` keeps track of the running `-StartId` for you, so you don't need to worry about this, as you would in the example above. For readability, you may wish to split each individual hashtable up into a separate variable. Most of the complexity in this example is the logic of formatting the channel display name. (***From PrtgAPI 0.9.14***)
+Alternatively, you could create the whole thing in a one-liner. By specifying a collection of hashtables, `New-SensorFactoryDefinition` keeps track of the running `-StartId` for you, so you don't need to worry about this, as you would in the example above. For readability, you may wish to split each individual hashtable up into a separate variable. Most of the complexity in this example is the logic of formatting the channel display name.
 
 ```powershell
 Get-Device contoso-ts* | sort Device | Get-Sensor -Tags wmiterm* |
