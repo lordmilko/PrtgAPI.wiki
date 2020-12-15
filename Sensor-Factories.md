@@ -194,7 +194,7 @@ channel(2047,0)
 channel(2059,0)
 ```
 
-`-SummaryExpression` functions identically to the [-Aggregator](#aggregation) parameter. Either a well known aggregation function or a `ScriptBlock` can be specified to the `-SummaryExpression`. If a custom `ScriptBlock` expression is specified, an optional [[-SummaryFinalizer](#finalizers)] can be specified too.
+`-SummaryExpression` functions identically to the [-Aggregator](#aggregation) parameter. Either a well known aggregation function or a `ScriptBlock` can be specified to the `-SummaryExpression`. If a custom `ScriptBlock` expression is specified, an optional [-SummaryFinalizer](#finalizers) can be specified too.
 
 For convenience, all summary parameters can be referred to via the following aliases
 * `-SummaryName`: `-sn`
