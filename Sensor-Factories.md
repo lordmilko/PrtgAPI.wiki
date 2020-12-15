@@ -344,7 +344,7 @@ channel(1003,1)
 The sensors and channels that comprise a sensor factory can be retrieved using the `Get-SensorFactorySource` cmdlet.
 
 ```powershell
-C:\> flt type eq "sensor factory" | Get-Sensor -Count 1 | Get-SensorFactorySource
+C:\> Get-Sensor -Type "sensorfactory" -Count 1 | Get-SensorFactorySource
 
 Name               Id      Device      Group           Probe           Status
 ----               --      ------      -----           -----           ------
@@ -358,7 +358,7 @@ If a sensor that is not a sensor factory is passed to `Get-SensorFactorySource`,
 By default `Get-SensorFactorySource` will retrieve the sensors that comprise a sensor factory. To retrieve the source channels instead, the `-Channels` parameter can be specified
 
 ```powershell
-C:\> flt type eq "sensor factory" | Get-Sensor -Count 1 | Get-SensorFactorySource -Channels
+C:\> Get-Sensor -Type "sensorfactory" -Count 1 | Get-SensorFactorySource -Channels
 
 Name                SensorId    Id    LastValue LimitsEnabled UpperErrorLimit LowerErrorLimit ErrorLimitMessage
 ----                --------    --    --------- ------------- --------------- --------------- -----------------
