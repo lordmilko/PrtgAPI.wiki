@@ -179,7 +179,7 @@ Get-Device -Tags ny,manhattan
 Get-Device -Tag manhattan,queens
 ```
 
-`Get-Device` accepts a both `Group` and `Probe` objects via the pipeline. When an object is piped to `Get-Device`, the object is used as a filter in conjunction with any other filters that may be specified
+`Get-Device` accepts both `Group` and `Probe` objects via the pipeline. When an object is piped to `Get-Device`, the object is used as a filter in conjunction with any other filters that may be specified
 
 ```powershell
 Get-Probe micro* | Get-Device
