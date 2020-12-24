@@ -21,7 +21,7 @@ There are two types of objects that can be returned by a PrtgAPI request:
 
 *Nodes* are modeled within PrtgAPI using the `IObject` interface
 
-An `IObject` represents an *abstract object* of an *unspecified type*. `IObject` should be thought of being an *abstract interface*, defined as follows
+An `IObject` represents an *abstract object* of an *unspecified type*. `IObject` should be thought of being an *abstract interface* containing both a name and *some sort of primary identifier* relating to the object's purpose, defined as follows
 
 ```c#
 // Not valid C#
