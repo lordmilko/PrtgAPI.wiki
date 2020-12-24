@@ -126,6 +126,8 @@ All tree objects derive from the `PrtgObject` type, which implements the `IPrtgO
 
 ### Object Settings
 
+Object Settings represent represent items that are normally found on the *Settings* page of objects within the PRTG UI. For more information, see [[Property Manipulation]].
+
 ### Sensor Targets
 
 Sensor Targets represent dynamic resources created sensors can apply to. For more information, see [[Sensor Targets]].
