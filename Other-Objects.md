@@ -97,7 +97,7 @@ When searching by `-Type`, please note that not all object types may support fil
 # No problem
 C:\> Get-Object -Type System,Device
 
-# Does not work; filter client side instead
+# Does not work; use Where-Object to filter filter client side instead
 C:\> Get-Object -Type ActiveDirectoryUserOrGroup
 ```
 
