@@ -36,9 +36,14 @@ abstract interface IObject<IdentifierName>
 In reality, due to limitations of the C# type system the interface is *not* abstract, and there is *no* enforcement that an identifier name be specified. Rather, instead of implementing `IObject` directly, PrtgAPI defines several *sub-interfaces* that *implement the identifier* required by `IObject`, which are then consumed by real objects such as sensors and devices
 
 ```c#
+interface IEventObject : IObject
+{
+    int ObjectId { get; set; }
+}
+
 interface IPrtgObject : IObject
 {
-    int Id { get; set }
+    int Id { get; set; }
 }
 
 class Sensor : IPrtgObject
