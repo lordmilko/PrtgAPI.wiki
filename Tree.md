@@ -110,7 +110,7 @@ PrtgAPI provides several mechanisms to access the children of a node. Children c
 var child = deviceNode.Children[0];
 ```
 ```c#
-//Get the "Ping" child the device with ID 1001
+//Get the "Ping" child of the device with ID 1001
 dynamic deviceNode = client.GetTree(1001);
 var ping = deviceNode.Ping;
 ```
