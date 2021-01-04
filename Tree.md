@@ -88,7 +88,7 @@ var tree = PrtgNode.Probe(probe1,
 );
 ```
 
-If you don't yet have the objects you wish to encapsulate them, you can have PrtgAPI retrieve and wrap them for you via the `PrtgNodeFactory` class
+If you don't yet have the objects you wish to encapsulate, you can have PrtgAPI retrieve and wrap them for you via the `PrtgNodeFactory` class
 
 ```c#
 //Create a tree containing the probe with ID 1, device with ID 1001 and sensors
