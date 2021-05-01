@@ -122,7 +122,7 @@ would emit a value to pipeline element 2 ('Get-Sensor'). Pipeline contains the f
 2: Get-Sensor
 ```
 
-`With-Property` expects a *relatively simple* expression to be specified, which it then parses in an attempt to figure out what the dynamic name should be. If an expression with non-trivial Ast nodes is specified (i.e. some ridiculous `if` expression or something) `With-Property` will throw an exception stating it does not know how to parse that type of node for calculating a name. If a `-Name` is specified however, you can specify whatever you like in the `ScriptBlock`. Each invocation of `With-Property` should return only a single property value. If a `-Name` is not specified and you attempt to access multiple unrelated properties in your expression, an exception will be thrown.
+`With-Property` expects a *relatively simple* expression to be specified, which it then parses in an attempt to figure out what the dynamic name should be. If an expression with non-trivial Ast nodes is specified (i.e. some ridiculous `if` expression or something) `With-Property` will throw an exception stating it does not know how to parse the unknown Ast node for calculating a name. If a `-Name` is specified however, you can specify whatever you like in the `ScriptBlock`. Each invocation of `With-Property` should return only a single property value. If a `-Name` is not specified and you attempt to access multiple unrelated properties in your expression, an exception will be thrown.
 
 ```powershell
 # Wrong
