@@ -134,3 +134,14 @@ C:\> Get-Sensor | Get-Channel | with { $__.Name; $__.Device }
 # Will add a SensorName and SensorDevice to each Channel
 C:\> Get-Sensor | Get-Channel | with { $__.Name },{ $__.Device }
 ```
+
+If a "literal value" is piped into `With-Property` (such as strings or primative types such as `int`, `double`, `bool`, etc), `With-Property` will create a new `PSObject` that encapsulates the properties you are trying to add, followed by a `Value` property containing the literal value that was piped into `With-Property`
+
+```powershell
+C:\> Get-Sensor -Type wmiremoteping | Get-ObjectProperty Target | with { $__.Name }
+
+SensorName  Value
+----------  -----
+router-1    192.168.0.1
+...
+```
