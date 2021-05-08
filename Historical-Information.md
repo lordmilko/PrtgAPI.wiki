@@ -174,7 +174,7 @@ When you generate a historic data report in PRTG, at the bottom of these reports
 //Generate a sensor history report for the sensor with ID 1001 between now and this time yesterday
 var results = client.GetSensorHistoryReport(1001);
 ```
-Like `GetSensorHistory`, by default if no `startDate` and `endDate` are specified, `GetSensorHistoryReport` will retrieve data from between now and 24 hours ago. `GetSensorHistoryReport` returns a collection of `SensorHistoryReportItem` objects, each of which describes a particular incidence of a sensor changing from one state to another
+Like `GetSensorHistory`, by default if no `startDate` and `endDate` are specified, `GetSensorHistoryReport` will retrieve data from between now and 24 hours ago. `GetSensorHistoryReport` returns a collection of `SensorHistoryReportItem` objects, each of which describes a particular incidence of a sensor changing from one state to another.
 
 ```c#
 //Calculate the total downtime of the sensor with ID 1001 over the past 6 months
@@ -370,7 +370,7 @@ SensorId Status  StartDate              EndDate                Duration
 2060     Unknown 8/05/2020 12:38:46 AM  8/05/2020 12:39:08 AM  00:00:22
 2060     Down    8/05/2020 12:39:08 AM  9/05/2020 12:38:23 AM  23:59:15
 ```
-Like when using `Get-SensorHistory` normally, by default if no `-StartDate` and `-EndDate` are specified, `Get-SensorHistory -Report` will retrieve data from between now and 24 hours ago. `Get-SensorHistory -Report` returns a collection of `SensorHistoryReportItem` objects, each of which describes a particular incidence of a sensor changing from one state to another
+Like when using `Get-SensorHistory` normally, by default if no `-StartDate` and `-EndDate` are specified, `Get-SensorHistory -Report` will retrieve data from between now and 24 hours ago. `Get-SensorHistory -Report` returns a collection of `SensorHistoryReportItem` objects, each of which describes a particular incidence of a sensor changing from one state to another.
 
 ```powershell
 # Calculate the total downtime of the sensor with ID 1001 over the past 6 months
