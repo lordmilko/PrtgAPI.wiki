@@ -171,8 +171,7 @@ Note: while `GetSensorHistory` treats the `startDate` as closest to now and the 
 When you generate a historic data report in PRTG, at the bottom of these reports is a nifty table that shows the precise dates and times a given sensor alternated between various sensor states. These dates and times are absolute, and provide the same values regardless of the averaging value that is specified for the rest of the report. The information that is provided in this table is absolutely perfect for generating downtime reports, and PrtgAPI provides a means to retrieve this information via the `GetSensorHistoryReport` method
 
 ```c#
-//Generate a sensor history report for the sensor with ID 1001
-//between now and this time yesterday
+//Generate a sensor history report for the sensor with ID 1001 between now and this time yesterday
 var results = client.GetSensorHistoryReport(1001);
 ```
 Like `GetSensorHistory`, by default if no `startDate` and `endDate` are specified, `GetSensorHistoryReport` will retrieve data from between now and 24 hours ago. `GetSensorHistoryReport` returns a collection of `SensorHistoryReportItem` objects, each of which describes a particular incidence of a sensor changing from one state to another
@@ -363,8 +362,7 @@ Note: while `Get-SensorHistory` treats the `-StartDate` as closest to now and th
 When you generate a historic data report in PRTG, at the bottom of these reports is a nifty table that shows the precise dates and times a given sensor alternated between various sensor states. These dates and times are absolute, and provide the same values regardless of the averaging value that is specified for the rest of the report. The information that is provided in this table is absolutely perfect for generating downtime reports, and PrtgAPI provides a means to retrieve this information via the `-Report` parameter to `Get-SensorHistory`
 
 ```powershell
-# Generate a sensor history report for the sensor with ID 1001
-# between now and this time yesterday
+# Generate a sensor history report for the sensor with ID 1001 between now and this time yesterday
 C:\> Get-SensorHistory -Id 1001 -Report
 
 SensorId Status  StartDate              EndDate                Duration
