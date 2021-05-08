@@ -2,10 +2,12 @@
 * [C#](#c)
     * [Logs](#logs)
     * [Sensor History](#sensor-history)
+        * [Reports](#reports)
     * [Modification History](#modification-history)
 * [PowerShell](#powershell)
     * [Logs](#logs-1)
     * [Sensor History](#sensor-history-1)
+        * [Reports](#reports-1)
     * [Modification History](#modification-history-1)
 
 ## C&#35;
@@ -161,6 +163,28 @@ var records = client.StreamSensorHistory(1001, endDate: DateTime.Now.AddDays(-10
 ```
 
 Note: while `GetSensorHistory` treats the `startDate` as closest to now and the `endDate` as the furthest from now, the PRTG API actually inverts this, with the "start date" of logs as the point in time *furthest* away from now, and the "end date" as the point in time *closest* to now. PrtgAPI flips the meaning of these values for consistency with other methods within PrtgAPI (such as `GetLogs`). Keep this in mind in the event you ever wish to interface with the underlying API.
+
+#### Reports
+
+***Available in current PrtgAPI 0.9.16 [pre-release build](https://github.com/lordmilko/PrtgAPI/wiki/Installation#manual)***
+
+When you generate a historic data report in PRTG, at the bottom of these reports is a nifty table that shows the precise dates and times a given sensor alternated between various sensor states. These dates and times are absolute, and provide the same values regardless of the averaging value that is specified for the rest of the report. The information that is provided in this table is absolutely perfect for generating downtime reports, and PrtgAPI provides a means to retrieve this information via the `GetSensorHistoryReport` method
+
+```c#
+//Generate a sensor history report for the sensor with ID 1001
+//between now and this time yesterday
+var results = client.GetSensorHistoryReport(1001);
+```
+Like `GetSensorHistory`, by default if no `startDate` and `endDate` are specified, `GetSensorHistoryReport` will retrieve data from between now and 24 hours ago. `GetSensorHistoryReport` returns a collection of `SensorHistoryReportItem` objects, each of which describes a particular incidence of a sensor changing from one state to another
+
+```c#
+//Calculate the total downtime of the sensor with ID 1001 over the past 6 months
+var duration = TimeSpan.FromSeconds(client.GetSensorHistoryReport(1001, endDate: DateTime.Now.AddMonths(-6))
+    .Where(r => r.Status == Status.Down)
+    .Sum(r => r.Duration.TotalSeconds));
+```
+
+When analyzing sensor history report results, it is important to note that the `StartDate` and `EndDate` values that are provided on each individual `SensorHistoryReportItem` are limited to being within the `startDate` and `endDate` that were originally specified to `GetSensorHistoryReport`. As such, the first and last items of any report will likely extend their start and end dates outside the originally requested range. This is important to consider when analyzing downtime: if you only request a report for the last 30 days, and you can see a sensor was down for the *first 15* of those 30 days, *that doesn't mean that sensor wasn't **also** down during the 6 months prior to that!* In order to confirm, you would need to expand your search radius to the point where the sensor was previously in another status.
 
 ### Modification History
 
@@ -331,6 +355,31 @@ Get-Sensor -Id 2004 | Get-SensorHistory -Count 3
 ```
 
 Note: while `Get-SensorHistory` treats the `-StartDate` as closest to now and the `-EndDate` as the furthest from now, the PRTG API actually inverts this, with the "start date" of logs as the point in time *furthest* away from now, and the "end date" as the point in time *closest* to now. PrtgAPI flips the meaning of these values for consistency with other cmdlets within PrtgAPI (such as `Get-ObjectLog`). Keep this in mind in the event you specify `-Verbose` to `Get-SensorHistory`, as your start and end date values will actually be the other way around.
+
+#### Reports
+
+***Available in current PrtgAPI 0.9.16 [pre-release build](https://github.com/lordmilko/PrtgAPI/wiki/Installation#manual)***
+
+When you generate a historic data report in PRTG, at the bottom of these reports is a nifty table that shows the precise dates and times a given sensor alternated between various sensor states. These dates and times are absolute, and provide the same values regardless of the averaging value that is specified for the rest of the report. The information that is provided in this table is absolutely perfect for generating downtime reports, and PrtgAPI provides a means to retrieve this information via the `-Report` parameter to `Get-SensorHistory`
+
+```powershell
+# Generate a sensor history report for the sensor with ID 1001
+# between now and this time yesterday
+C:\> Get-SensorHistory -Id 1001 -Report
+
+SensorId Status  StartDate              EndDate                Duration
+-------- ------  ---------              -------                --------
+2060     Unknown 8/05/2020 12:38:46 AM  8/05/2020 12:39:08 AM  00:00:22
+2060     Down    8/05/2020 12:39:08 AM  9/05/2020 12:38:23 AM  23:59:15
+```
+Like when using `Get-SensorHistory` normally, by default if no `-StartDate` and `-EndDate` are specified, `Get-SensorHistory -Report` will retrieve data from between now and 24 hours ago. `Get-SensorHistory -Report` returns a collection of `SensorHistoryReportItem` objects, each of which describes a particular incidence of a sensor changing from one state to another
+
+```powershell
+# Calculate the total downtime of the sensor with ID 1001 over the past 6 months
+[TimeSpan]::FromSeconds(((Get-Sensor -Id 1001 | Get-SensorHistory -Report -EndDate (Get-Date).AddMonths(-6) | where Status -eq Down).Duration | Measure-Object -Sum TotalSeconds).Sum)
+```
+
+When analyzing sensor history report results, it is important to note that the `StartDate` and `EndDate` values that are provided on each individual `SensorHistoryReportItem` are limited to being within the `-StartDate` and `-EndDate` that were originally specified to `Get-SensorHistory -Report`. As such, the first and last items of any report will likely extend their start and end dates outside the originally requested range. This is important to consider when analyzing downtime: if you only request a report for the last 30 days, and you can see a sensor was down for the *first 15* of those 30 days, *that doesn't mean that sensor wasn't **also** down during the 6 months prior to that!* In order to confirm, you would need to expand your search radius to the point where the sensor was previously in another status.
 
 ### Modification History
 
