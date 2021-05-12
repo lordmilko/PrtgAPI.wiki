@@ -158,7 +158,7 @@ var sensors = client.QuerySensors().Where(s => s.Name.Contains("Disk"));
 
 //Split the query into two requests
 var devices1 = client.QueryDevices().Where(d => d.Name.Contains("dc"));
-var devices2 = client.QueryDevices().Where(d.Probe == "Contoso");
+var devices2 = client.QueryDevices().Where(d => d.Probe == "Contoso");
 ```
 
 The results returned by these requests are then fed into the original query, now based on [Enumerable](https://msdn.microsoft.com/en-us/library/system.linq.enumerable(v=vs.110).aspx), yielding a single list of matching the specified expression. Since the same object might be returned multiple times by these split requests, PrtgAPI transparently filters the response with `DistinctBy` on the object's `Id` as the results are enumerated.
