@@ -27,7 +27,7 @@ Synchronous requests are ideal when writing a Console Application, or some other
 When executing methods that take request parameters (such as `GetSensors`) as well as potentially long running methods (such as `GetSensorTargets`) it is possible to specify an optional `CancellationToken` to abort execution from another thread.
 
 ```c#
-//Request sensor targets in conjunction with a CancellationTokenSource
+//Request sensor targets in conjunction with a CancellationToken from a CancellationTokenSource
 var targets = client.Targets.GetSensorTargets(1001, "vmwaredatastoreextern", token: cts.Token);
 ```
 
