@@ -166,8 +166,6 @@ Note: while `GetSensorHistory` treats the `startDate` as closest to now and the 
 
 #### Reports
 
-***Available in current PrtgAPI 0.9.16 [pre-release build](https://github.com/lordmilko/PrtgAPI/wiki/Installation#manual)***
-
 When you generate a historic data report in PRTG, at the bottom of these reports is a nifty table that shows the precise dates and times a given sensor alternated between various sensor states. These dates and times are absolute, and provide the same values regardless of the averaging value that is specified for the rest of the report. The information that is provided in this table is absolutely perfect for generating downtime reports, and PrtgAPI provides a means to retrieve this information via the `GetSensorHistoryReport` method
 
 ```c#
@@ -356,8 +354,6 @@ Get-Sensor -Id 2004 | Get-SensorHistory -Count 3
 Note: while `Get-SensorHistory` treats the `-StartDate` as closest to now and the `-EndDate` as the furthest from now, the PRTG API actually inverts this, with the "start date" of logs as the point in time *furthest* away from now, and the "end date" as the point in time *closest* to now. PrtgAPI flips the meaning of these values for consistency with other cmdlets within PrtgAPI (such as `Get-ObjectLog`). Keep this in mind in the event you specify `-Verbose` to `Get-SensorHistory`, as your start and end date values will actually be the other way around.
 
 #### Reports
-
-***Available in current PrtgAPI 0.9.16 [pre-release build](https://github.com/lordmilko/PrtgAPI/wiki/Installation#manual)***
 
 When you generate a historic data report in PRTG, at the bottom of these reports is a nifty table that shows the precise dates and times a given sensor alternated between various sensor states. These dates and times are absolute, and provide the same values regardless of the averaging value that is specified for the rest of the report. The information that is provided in this table is absolutely perfect for generating downtime reports, and PrtgAPI provides a means to retrieve this information via the `-Report` parameter to `Get-SensorHistory`
 
