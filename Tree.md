@@ -39,8 +39,9 @@ The *base nodes* represent the *core node types* that are available within PrtgA
 
 The *common nodes* represent the *core* nodes used to model the PRTG Object Tree. Each node *encapsulates* an [IPrtgObject](Objects#iprtgobject) or [ISubObject](Objects#isubobject) returned from a `PrtgClient`.
 
-| Type                  | Description                                                                      |
+| Type                   | Description                                                                     |
 | ---------------------- | ------------------------------------------------------------------------------- |
+| **ChannelNode**        | Encapsulates a `Channel` in the PRTG Object Tree                                |
 | **SensorNode**         | Encapsulates a `Sensor` in the PRTG Object Tree                                 |
 | **DeviceNode**         | Encapsulates a `Device` in the PRTG Object Tree                                 |
 | **GroupNode**          | Encapsulates a `Group` in the PRTG Object Tree                                  |
