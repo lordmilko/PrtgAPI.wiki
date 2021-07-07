@@ -246,7 +246,7 @@ IsPublic IsSerial Name              BaseType
 False    False    SensorProxy       PrtgAPI.Tree.SensorOrDeviceOrGroupO...
 ```
 
-If zero matches were found, the PowerShell formatting system will helpfully display to you that an error occurred, however you won't be able to get more specific information until you actually try and resolve your `SensorNode` under a parent
+If zero matches were found, the PowerShell formatting system will helpfully display to you that an error occurred, however you won't be able to get more specific information until you actually try and resolve your `SensorNode` under a parent. Note that in both of these examples, since both the sensor and devices list here are *deferred values*, both of these errors are actually thrown while emitting these value to the *pipeline* (in the first example, accessing the `Name` of the sensor triggers the exception. In the second example, the exception is thrown while trying to display the names of the `Children` under the device). Ultimately, PrtgAPI will force resolution of all of the objects in your tree when you go to calculate the changes that will need to be applied to PRTG, so any errors like this will ultimately be caught one way or the other.
 
 ```powershell
 C:\> $node = SensorNode Uptime1
