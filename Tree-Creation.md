@@ -7,7 +7,7 @@
         * [Progress](#progress)
     * [PowerShell](#powershell)
         * [Automatic](#automatic-1)
-        * [Manual](#manual-1)
+        * [Infrastructure As Code](#infrastructure-as-code)
 * [[Tree Manipulation]]
 
 ## C#
@@ -124,4 +124,145 @@ OnProcessValue: Local Probe
 
 ### Automatic
 
-### Manual
+### Infrastructure As Code
+
+#### Introduction
+
+PrtgAPI provides a sophisticated modelling system that enables you to describe the "desired state" you would like to have within your PRTG installation. PrtgAPI is then able to compare this state against the actual state of the PRTG server, resulting in a *task plan* that can then be further evaluated or even executed against the PRTG server.
+
+PrtgAPI provides several cmdlets that enable constructing [nodes](Tree#common-nodes) that describe hierarchies that can exist within PRTG
+
+* `New-ChannelNode`
+* `New-SensorNode`
+* `New-DeviceNode`
+* `New-GroupNode`
+* `New-ProbeNode`
+* `New-TriggerNode`
+
+As a shorthand, PrtgAPI allows you to eschew the `New-` prefix at the start of each cmdlet (i.e. rather than typing `New-SensorNode`, you can simply type `SensorNode`).
+
+These cmdlets enable you to encapsulate values that you may already have
+
+```powershell
+# Create a new SensorNode for all sensors named "ping"
+Get-Sensor ping | New-SensorNode
+```
+
+or retrieve these values for you, and encapsulate them in a node
+
+```powershell
+# Create a new SensorNode for the sensor with ID 1001
+New-SensorNode -Id 1001
+```
+
+If you have any existing children you want to wrap up, PrtgAPI can help you there as well
+
+```powershell
+# Retrieve all non-inherited notification triggers from the sensor with ID 1001,
+# and then add these as children of SensorNode encapsulating said sensor
+New-TriggerNode -ObjectId 1001 | New-SensorNode -Id 1001
+```
+
+However the true power of PrtgAPI's node cmdlets lies in their ability to model, *declaratively*, the desired state that should exist within a PRTG server.
+
+#### Deferred Values
+
+Consider the following command:
+
+```powershell
+SensorNode ping
+```
+
+This creates a new `SensorNode` for any `Sensor` objects named *ping*. Or so you'd think. There of course could be many dozen *ping* sensors on your PRTG installation, and you might only be interested in one of them!
+
+Now consider the following: suppose we have a device, *dc-1*, that we'd like to model as having a child sensor. i.e, we wish to describe the tree
+
+```
+Server (Device)
+└──Ping (Sensor)
+```
+
+PrtgAPI enables you to model this hierarchy via the use of `ScriptBlock` objects that can be specified to PrtgAPI's node cmdlets. These `ScriptBlock`s literally allow you to describe the *levels* at which different objects should appear.
+
+```powershell
+DeviceNode dc-1 {
+    SensorNode ping
+}
+```
+
+While this all sounds nice, we have a problem: logically, when we do `SensorNode ping`, what we really want is to retrieve *only ping sensors that exist within the context of the parent dc-1 device*. However, the `SensorNode` doesn't know anything about its parent context. How are we supposed to retrieve the right information?
+
+It's even *worse* in this example!:
+
+```
+Windows Infrastructure (Group)
+└──dc-1 (Device)
+   └──Ping (Sensor)
+└──exch-1 (Device)
+   └──Ping (Sensor)
+```
+```powershell
+$ping = SensorNode ping
+
+GroupNode "Windows Infrastructure" {
+    DeviceNode dc-1 {
+        $ping
+    }
+
+    DeviceNode exch-1 {
+        $ping
+    }
+}
+```
+Not only did we retrieve our ping sensors *outside* of the scope of their parent objects, but we've then attempted to apply these as the children of two completely different devices. How does PrtgAPI achieve this madness? We certainly don't want to retrieve *all* ping sensors and then filter them down to just 1 or 2.
+
+The answer is simple: when a *node* cmdlet is invoked with non-uniquely identifiable parameters (e.g. there could be *several* objects *all over the tree* with a given *Name*, *Position* or *Tag*), PrtgAPI simply wraps up your request and returns a *deferred* value that will be evaluated later, once it has been made the child of a suitable parent.
+
+```powershell
+# Create a SensorNode around sensors named ping. Upon emitting the value to the pipeline,
+# we see that two such sensors exist within the PRTG server
+C:\> SensorNode ping
+
+Name                 Type   Parent Children
+----                 ----   ------ --------
+[Maybe] Ping, Ping   Sensor        {}
+```
+
+If any members of the node's `Value` are accessed (such as its `Name`), PrtgAPI will execute an API request to PRTG based on what it knows so far to identify the potential *candidates* that may satisfy your original request. When a single matching candidate is found, you will be able to access the members of that candidate via your deferred value
+
+```powershell
+# Get the Tags of the single "Uptime" candidate"
+C:\> $node = SensorNode Uptime
+C:\> $node.Value.Tags
+
+wmiuptimesensor
+C_OS_VMware
+
+# Note that it's not a real sensor however!
+C:\> $node.Value.GetType()
+
+IsPublic IsSerial Name              BaseType
+-------- -------- ----              --------
+False    False    SensorProxy       PrtgAPI.Tree.SensorOrDeviceOrGroupO...
+```
+
+If zero matches were found, the PowerShell formatting system will helpfully display to you that an error occurred, however you won't be able to get more specific information until you actually try and resolve your `SensorNode` under a parent
+
+```powershell
+C:\> $node = SensorNode Uptime1
+C:\> $node
+
+Name Type   Parent Children
+---- ----   ------ --------
+#ERR Sensor        {}
+Failed to evaluate expression "Name".
+    + CategoryInfo          : InvalidArgument: (:PSObject) [], GetValueInvocationException
+    + FullyQualifiedErrorId : mshExpressionError
+
+C:\> DeviceNode dc-1 { $node }
+
+format-default : The following exception occurred while retrieving members: "Failed to resolve any Sensor objects
+where 'Name = Uptime1, Device = dc-1'. Could not create a SensorNode."
+    + CategoryInfo          : NotSpecified: (:) [format-default], ExtendedTypeSystemException
+    + FullyQualifiedErrorId : CatchFromBaseGetMembers,Microsoft.PowerShell.Commands.FormatDefaultCommand
+```
