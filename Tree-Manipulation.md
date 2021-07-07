@@ -63,7 +63,7 @@ For scenarios in which you need to perform advanced manipulations/analytics, cus
 | **PrtgNodeVisitor&lt;T&gt;**        | `T`        |                      | Visits a single `PrtgNode` and returns a value of type `T`. Fully abstract class |
 | **PrtgNodeWalker**                  | `void`     | **PrtgNodeVisitor**    | Traverses every node of a `PrtgNode` tree |
 | **PrtgNodeRewriter**                | `PrtgNode` | **PrtgNodeVisitor&lt;T&gt;** | Traverses every node of a `PrtgNode` tree, rewriting parent nodes when child nodes are changed |
-| **PrtgNodeDefaultVisitor**          | `void`     | **PrtgNodeVisitor**    | Visits a single `PrtgNode` performs a common action for each node by default |
+| **PrtgNodeDefaultVisitor**          | `void`     | **PrtgNodeVisitor**    | Visits a single `PrtgNode` and performs a common action for each node by default |
 | **PrtgNodeDefaultVisitor&lt;T&gt;** | `T`        | **PrtgNodeVisitor&lt;T&gt;** | Visits a single `PrtgNode` and performs a common action for each node that returns a value of type `T` by default
 
 The following table outlines the scenarios each visitor should be used, and provides examples of where the visitor has been used within PrtgAPI for reference purposes.
