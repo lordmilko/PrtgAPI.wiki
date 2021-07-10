@@ -1,11 +1,14 @@
 ***This article describes a feature that is currently under development. No guarantee is provided as to the safety, accuracy or completeness of the information contained within this article or its sub-articles.***
 
 ### Contents
-* [Object Model](#object-model)
-    * [Base Nodes](#base-nodes)
-    * [Common Nodes](#common-nodes)
-    * [Utility Nodes](#utility-nodes)
+* **Core Concepts**
+    * [Object Model](#object-model)
+        * [Base Nodes](#base-nodes)
+        * [Common Nodes](#common-nodes)
+        * [Utility Nodes](#utility-nodes)
+    * [Working With Trees](#working-with-trees)
 * [[Tree Creation]]
+* [[Infrastructure As Code]]
 * [[Tree Manipulation]]
 
 PRTG Network Monitor internally stores its data as a *tree*. At the top of the tree are the various *System* nodes, below which are the various user-level nodes you are likely accustomed to from using the PRTG UI (sensors, probes, maps, schedules, etc).
