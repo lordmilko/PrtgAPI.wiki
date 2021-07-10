@@ -86,4 +86,16 @@ $sensorNode = New-SensorNode ping
 $deviceNode = New-DeviceNode -Id 1001 { $sensorNode }
 ```
 
-For more information on how deferred nodes work, please see [[Deferred Tree Values]].
+For more information on how deferred nodes work, please see [[Deferred Tree Values]]. PrtgAPI will create a *deferred value node* any time *ambiguous* property parameters are specified, thereby allowing PrtgAPI infrastructure as code to be portable between differing PRTG servers where equivalent objects may exist with different object IDs. PrtgAPI will *not* create deferred tree values if any of the following parameters are specified
+
+* `-Id`
+* `-ParentId`
+* `-Global`
+
+```powershell
+# Retrieve the group(s) called "Servers" - later - from *some* to-be-determined parent
+$node = GroupNode Servers
+
+# Retrieve _all_ the group(s) called "Servers" - now - that are present *anywhere* in PRTG
+$node = GroupNode Servers -Global
+```
