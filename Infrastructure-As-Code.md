@@ -21,6 +21,8 @@ In this article, we will see how PrtgAPI's Tree API can be leveraged for achievi
 
 ### PowerShell Code Blocks
 
+In order to understand how PrtgAPI's infrastructure as code model works, it is important to understand a bit about code blocks
+
 In PowerShell, a pair of curly brackets is used to denote a block of code
 
 ```powershell
@@ -33,9 +35,11 @@ function foo
 }
 ```
 
-In certain contexts however, this block of code can be interpreted as being a `ScriptBlock` - a *definition* of some code that you would lazily like to execute on demand at some later point in time
+In certain contexts however, this block of code can be interpreted as being a `ScriptBlock` - a *definition* of some code that you would to execute *on demand* at some *later point in time*
 
 ```powershell
+# The Where-Object cmdlet invokes the ScriptBlock '$_.Name -eq "Ping"' for every returned sensor,
+# and returns only those sensors where the predicate returned True
 Get-Sensor | where { $_.Name -eq "Ping" }
 ```
 Typically these script blocks are used for describing relatively short snippets of code that should be executed by cmdlets such as `Where-Object` or `Invoke-Command`. By designing your code *around* script blocks however, it is possible to blur the lines between what is a `ScriptBlock` and what isn't, enabling a style of *declarative* programming, such as is seen in PowerShell libraries such as [Pester](https://github.com/pester/Pester) and [PrtgXml](https://github.com/lordmilko/PrtgXml)
@@ -50,7 +54,36 @@ ProbeNode "Local Probe" {
 }
 ```
 
-Utilizing this technique, it is possible for us to describe and apply our *desired PRTG state* all from a single configuration file, all within PowerShell.
+In PrtgAPI's code model, each node cmdlet is passed:
+* one or more parameters that may identify the object to retrieve from PRTG, as well as
+* an optional `ScriptBlock` as an optional argument, containing the *children* that should be defined under the parent node
+
+When this `ScriptBlock` is invoked, every *child node* contained within it is also invoked, resulting in *their* child nodes being invoked, and so on. Utilizing this technique, it is possible for us to describe and apply our *desired PRTG state* all from a single, regular PowerShell file.
 
 ## Retrieving Nodes
 
+PrtgAPI Tree Nodes can be retrieved via retrieved via `New-*Node` cmdlets, such as `New-SensorNode`, `New-DeviceNode` and `New-ProbeNode`. All parameters that are present on PrtgAPI's *normal* value cmdlets (such as `Get-Sensor`, `Get-Trigger`) can also be used on their corresponding *node* cmdlets (such as `New-SensorNode`, `New-TriggerNode`)
+
+```powershell
+# Get all WMI sensors in position 1 or 2 under their parent device
+Get-Sensor -Position 1,2 -Tags wmi*
+
+# Get nodes of all WMI sensors in position 1 or 2 under their parent device
+New-SensorNode -Position 1,2 -Tags wmi*
+
+# Get all notification triggers whose OnNotificationAction name contains "pagerduty"
+New-TriggerNode *pagerduty*
+```
+
+When constructing tree nodes via value-cmdlet-parameters like this, it is important to note that, since PrtgAPI's goal is to model the state of your PRTG server for infrastructure as code purposes, PrtgAPI will actually *defer* making API requests to PRTG to figure out which object they should represent until they actually need to.
+
+```powershell
+# Create a node *representing* the ping sensor of *any* device
+$sensorNode = New-SensorNode ping
+
+# Retrieve the Device with ID 1001, retrieve the child ping sensor of device ID 1001 and then
+# wrap the Device and child SensorNode up in a DeviceNode
+$deviceNode = New-DeviceNode -Id 1001 { $sensorNode }
+```
+
+For more information on how deferred nodes work, please see [[Deferred Tree Values]].
