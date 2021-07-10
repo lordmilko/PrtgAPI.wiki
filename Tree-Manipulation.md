@@ -1,5 +1,5 @@
 ### Contents
-* [Object Model](Tree)
+* [Core Concepts](Tree)
 * [[Tree Creation]]
 * [[Infrastructure As Code]]
 * **Tree Manipulation**
