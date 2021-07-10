@@ -40,6 +40,7 @@ User Guide
 * [[Tree]]
     * [[Tree Creation]]
     * [[Tree Manipulation]]
+    * [[Deferred Tree Values]]
 * [[Troubleshooting]]
 * [[Store Credentials]]
 * [[Examples]]
