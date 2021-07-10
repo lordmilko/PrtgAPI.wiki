@@ -1,3 +1,9 @@
+* [Object Model](Tree)
+* [[Tree Creation]]
+* **Infrastructure As Code**
+    * [Introduction](#introduction)
+* [[Tree Manipulation]]
+
 ## Introduction
 
 Programming libraries provide users with the *tools* they need in order to accomplish a given task. If you want to create a new device in PRTG - but only if it doesn't already exist - you can easily do so: simply combine an `if` statement, the `Get-Device` command and the `Add-Device` command and you've got yourself some control flow!
