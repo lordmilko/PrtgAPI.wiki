@@ -39,6 +39,7 @@ User Guide
 * [[Administrative Tools]]
 * [[Tree]]
     * [[Tree Creation]]
+    * [[Infrastructure As Code]]
     * [[Tree Manipulation]]
     * [[Deferred Tree Values]]
 * [[Troubleshooting]]
