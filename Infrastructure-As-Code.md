@@ -93,10 +93,10 @@ PrtgAPI Tree Nodes can be retrieved via retrieved via `New-*Node` cmdlets, such 
 # Get all WMI sensors in position 1 or 2 under their parent device
 Get-Sensor -Position 1,2 -Tags wmi*
 
-# Model any WMI sensor in position 1 or 2 under their parent device
+# Model any WMI sensors in position 1 or 2 under their parent device
 New-SensorNode -Position 1,2 -Tags wmi*
 
-# Get all notification triggers whose OnNotificationAction name contains "pagerduty"
+# Model any notification triggers whose OnNotificationAction name contains "pagerduty"
 New-TriggerNode *pagerduty*
 ```
 
