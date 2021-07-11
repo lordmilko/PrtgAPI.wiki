@@ -100,7 +100,7 @@ New-SensorNode -Position 1,2 -Tags wmi*
 New-TriggerNode *pagerduty*
 ```
 
-When constructing tree nodes via value-cmdlet-parameters like this, it is important to note that, since PrtgAPI's goal is to model the state of your PRTG server for infrastructure as code purposes, PrtgAPI will actually *defer* making API requests to PRTG to figure out which object they should represent until they actually need to.
+When constructing tree nodes via value-cmdlet-parameters like this, it is important to note that, since PrtgAPI's goal is to model the state of your PRTG server for infrastructure as code purposes, PrtgAPI will actually *defer* making API requests to PRTG until it actually needs to, in order to figure out which *specific* objects should *actually* be retrieved.
 
 ```powershell
 # Create a node *representing* the ping sensor of *any* device
