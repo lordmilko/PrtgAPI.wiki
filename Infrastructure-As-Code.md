@@ -180,6 +180,8 @@ When PrtgAPI performs this magic, it *literally* is invoking `New-SensorParamete
 | ParentNode    | Inner Cmdlet           | Allowed Params  | Example                                   |
 | ------------- | ---------------------- | --------------- | ----------------------------------------- |
 | `SensorNode`  | `New-SensorParameters` | Cmdlet, Object  | `WhenNewNode @{rt="ping"; timeout=10}`    |
-| `DeviceNode`  | `Add-Device`           | Cmdlet, Object  | `WhenNewNode @{IPVersion="IPv6"}`         |
-| `GroupNode`   | `Add-Group`            | Cmdlet, Object  | `WhenNewNode @{}`                         |
+| `DeviceNode`  | `Add-Device`/`New-DeviceParameters`           | Cmdlet, Object  | `WhenNewNode @{IPVersion="IPv6"}`         |
+| `GroupNode`   | `Add-Group`/`New-GroupParameters`            | Cmdlet, Object  | `WhenNewNode @{}`                         |
 | `TriggerNode` | `New-Trigger`          | Cmdlet = Object | `WhenNewNode @{Type="State"; Latency=40}` |
+
+`WhenNewNode` allows the use of both parameters that would normally be passed to the *cmdlet* (`-rt` would be passed to `New-SensorParameters`) and parameters that would be applied to the resulting parameters object
