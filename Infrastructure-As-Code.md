@@ -124,3 +124,62 @@ $node = GroupNode Servers
 # Retrieve _all_ the group(s) called "Servers" - now - that are present *anywhere* in PRTG
 $node = GroupNode Servers -Global
 ```
+
+## Creating Objects
+
+When you invoke a `New-*Node` cmdlet, you specify parameters that help signify which object within PRTG should eventually be retrieved. But what if that object doesn't actually exist yet?
+
+Normally, creating new objects via PrtgAPI is a multi-step process that involves specifying parameters to cmdlets, modifying the creation parameters that are returned, and then finally applying these objects to the server
+
+```powershell
+# Create a new ping sensor
+Get-Device -Id 1001 | New-SensorParameters -rt ping | Add-Sensor
+```
+```powershell
+# Create some new WMI Service sensors that automatically restart if they are stopped
+$params = Get-Device -Id 1001 | New-SensorParameters -rt wmiservice -Target *exchange*
+$params.restart = 1
+$params | Add-Sensor
+```
+```powershell
+# Create a new device
+Get-Group -Id 1001 | Add-Device dc-1 dc-1.contoso.local
+```
+```powershell
+# Create a new notification trigger
+Get-Probe | New-Trigger -Type State -OnNotificationAction *ticket* -Latency 40
+```
+
+PrtgAPI lets you do *all of above* via the use of the virtual `WhenNewNode` function
+
+```powershell
+SensorNode *exchange* {
+    WhenNewNode @{
+        rt = "wmiservice"
+        target = "*exchange*"
+        restart = 1
+    }
+}
+```
+`WhenNewNode` accepts a `Hashtable` of parameters that should be used for creating the new object. PrtgAPI then parses these parameters and figures out what to do with them! So the invocation
+
+```powershell
+WhenNewNode @{
+    rt = "wmiservice"
+    target = "*exchange*"
+    restart = 1
+}
+```
+would be considered equivalent to normally doing
+```powershell
+$params = New-SensorParameters -rt wmiservice -target *exchange*
+$params.restart = 1
+```
+When PrtgAPI performs this magic, it *literally* is invoking `New-SensorParameters` internally with the `-RawType` and `-Target` parameters, and then setting the `restart` property on the resulting response. The following table lists the inner cmdlet calls `WhenNewNode` gets translated into depending on the parent node it is used within
+
+| ParentNode    | Inner Cmdlet           | Allowed Params  | Example                                   |
+| ------------- | ---------------------- | --------------- | ----------------------------------------- |
+| `SensorNode`  | `New-SensorParameters` | Cmdlet, Object  | `WhenNewNode @{rt="ping"; timeout=10}`    |
+| `DeviceNode`  | `Add-Device`           | Cmdlet, Object  | `WhenNewNode @{IPVersion="IPv6"}`         |
+| `GroupNode`   | `Add-Group`            | Cmdlet, Object  | `WhenNewNode @{}`                         |
+| `TriggerNode` | `New-Trigger`          | Cmdlet = Object | `WhenNewNode @{Type="State"; Latency=40}` |
