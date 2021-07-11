@@ -81,7 +81,7 @@ ProbeNode "Local Probe" {
 
 In PrtgAPI's code model, each node cmdlet is passed:
 * one or more parameters that may identify the object to retrieve from PRTG, as well as
-* an optional `ScriptBlock` as an optional argument, containing the *children* that should be defined under the parent node
+* an optional `ScriptBlock`, containing the *children* that should be defined under the parent node
 
 When this `ScriptBlock` is invoked, every *child node* contained within it is also invoked, resulting in *their* child nodes being invoked, and so on. Utilizing this technique, it is possible for us to describe and apply our *desired PRTG state* all from a single, regular PowerShell file.
 
