@@ -179,9 +179,9 @@ When PrtgAPI performs this magic, it *literally* is invoking `New-SensorParamete
 
 | ParentNode    | WhenNewNode                               | Inner Call
 | ------------- | ----------------------------------------- | ------------------------------------------------------------------ |
-| `SensorNode`  | `WhenNewNode @{rt="ping"; timeout=10}`    | `$p = New-SensorParameters -rt "ping"; $p.timeout=10; $p\|Add-Sensor` |
-| `DeviceNode`  | `WhenNewNode @{IPVersion="IPv6"}`         | `$p = New-DeviceParameters; $p.IPVersion="IPv6"; $p\|Add-Device`      |
-| `GroupNode`   | `WhenNewNode @{}`                         | `$p = New-GroupParameters; $p\|Add-Group`                             |
+| `SensorNode`  | `WhenNewNode @{rt="ping"; size=2}`    | `$p=New-SensorParameters -rt "ping"; $p.size=2; $p\|Add-Sensor` |
+| `DeviceNode`  | `WhenNewNode @{IPVersion="IPv6"}`         | `$p=New-DeviceParameters; $p.IPVersion="IPv6"; $p\|Add-Device`      |
+| `GroupNode`   | `WhenNewNode @{}`                         | `$p=New-GroupParameters; $p\|Add-Group`                             |
 | `TriggerNode` | `WhenNewNode @{Type="State"; Latency=40}` | `New-Trigger -Type State -Latency 40`                                |
 
 `WhenNewNode` allows the use of both parameters that would normally be passed to the *cmdlet* or the resulting parameters object. In the case of `New-Trigger`, all of the properties on `TriggerParameters` objects *are* parameters to the `New-Trigger` cmdlet, so either way you can fully configure the trigger you'd like to create via the use of the `WhenNewNode` virtual function.
