@@ -177,11 +177,11 @@ $params.restart = 1
 ```
 When PrtgAPI performs this magic, it *literally* is invoking `New-SensorParameters` internally with the `-RawType` and `-Target` parameters, and then setting the `restart` property on the resulting response. The following table lists the inner cmdlet calls `WhenNewNode` gets translated into depending on the parent node it is used within
 
-| ParentNode    | Inner Cmdlet           | Allowed Params  | Example                                   |
-| ------------- | ---------------------- | --------------- | ----------------------------------------- |
-| `SensorNode`  | `New-SensorParameters` | Cmdlet, Object  | `WhenNewNode @{rt="ping"; timeout=10}`    |
-| `DeviceNode`  | `Add-Device`/`New-DeviceParameters`           | Cmdlet, Object  | `WhenNewNode @{IPVersion="IPv6"}`         |
-| `GroupNode`   | `Add-Group`/`New-GroupParameters`            | Cmdlet, Object  | `WhenNewNode @{}`                         |
-| `TriggerNode` | `New-Trigger`          | Cmdlet = Object | `WhenNewNode @{Type="State"; Latency=40}` |
+| ParentNode    | WhenNewNode                               | Inner Call
+| ------------- | ----------------------------------------- | ------------------------------------------------------------------ |
+| `SensorNode`  | `WhenNewNode @{rt="ping"; timeout=10}`    | `$p = New-SensorParameters -rt "ping"; $p.timeout=10; $p\|Add-Sensor` |
+| `DeviceNode`  | `WhenNewNode @{IPVersion="IPv6"}`         | `$p = New-DeviceParameters; $p.IPVersion="IPv6"; $p\|Add-Device`      |
+| `GroupNode`   | `WhenNewNode @{}`                         | `$p = New-GroupParameters; $p\|Add-Group`                             |
+| `TriggerNode` | `WhenNewNode @{Type="State"; Latency=40}` | `New-Trigger -Type State -Latency 40`                                |
 
-`WhenNewNode` allows the use of both parameters that would normally be passed to the *cmdlet* (`-rt` would be passed to `New-SensorParameters`) and parameters that would be applied to the resulting parameters object
+`WhenNewNode` allows the use of both parameters that would normally be passed to the *cmdlet* or the resulting parameters object. In the case of `New-Trigger`, all of the properties on `TriggerParameters` objects *are* parameters to the `New-Trigger` cmdlet, so either way you can fully configure the trigger you'd like to create via the use of the `WhenNewNode` virtual function.
