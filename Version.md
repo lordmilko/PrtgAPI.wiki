@@ -14,7 +14,7 @@ When PrtgAPI is built in the **Release** configuration, the `Set-PrtgVersion`/`U
 *Version.cs* is used to control
 * the version of PrtgAPI.dll that is visible within Windows Explorer (`AssemblyFileVersion` attribute). Uses all four digits of the version definition
 * the version of PrtgAPI.dll visible to other .NET assemblies. (`AssemblyVersion` attribute). Uses the first two digits of the version (major, minor)
-* the version that is displayed in PowerShell, indicating whether this is a pre-release/preview version of not (`AssemblyInformationalVersion` attribute)
+* the version that is displayed in PowerShell, indicating whether this is a pre-release/preview version or not (`AssemblyInformationalVersion` attribute)
 
 ## PrtgAPI.psd1
 
