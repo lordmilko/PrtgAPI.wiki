@@ -1,17 +1,20 @@
 To prevent discrepancies between development and published versions, PrtgAPI controls the version of builds via the source files uploaded to the repository.
 
-When PrtgAPI is built in the **Release** configuration, T4 Templates are used to update the following files
-* **AssemblyFileVersion.cs**
-* **AssemblyVersion.cs**
-* **PrtgAPI.psd1**
+When PrtgAPI is built in the **Release** configuration, the `Set-PrtgVersion`/`Update-PrtgVersion` cmdlets are used to update the following files
+* **build\Version.props**
+* **src\PrtgAPI\Properties\Version.cs**
+* **src\PrtgAPI.PowerShell\PowerShell\Resources\PrtgAPI.psd1**
 
-## AssemblyFileVersion.cs
+## Version.props
 
-*AssemblyFileVersion.cs* is used to control the version of PrtgAPI.dll that is visible within Windows Explorer. *AssemblyFileVersion.cs* uses all four digits of the C# version definition.
+*Version.props* controls the version that is used when generating NuPkg packages
 
-## AssemblyVersion.cs
+## Version.cs
 
-*AssemblyVersion.cs* controls the version of PrtgAPI.dll visible to other .NET assemblies. *AssemblyVersion.cs* uses the first two digits of the version (major, minor). This allows minor updates to PrtgAPI DLLs to be swapped in place, without requiring recompilation
+*Version.cs* is used to control
+* the version of PrtgAPI.dll that is visible within Windows Explorer (`AssemblyFileVersion` attribute). Uses all four digits of the version definition
+* the version of PrtgAPI.dll visible to other .NET assemblies. (`AssemblyVersion` attribute). Uses the first two digits of the version (major, minor)
+* the version that is displayed in PowerShell, indicating whether this is a pre-release/preview version of not (`AssemblyInformationalVersion` attribute)
 
 ## PrtgAPI.psd1
 
