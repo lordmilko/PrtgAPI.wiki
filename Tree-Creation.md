@@ -154,7 +154,8 @@ For maximum performance, by default `Get-PrtgTree` only retrieves probes, groups
 Get-PrtgTree -Id 1001 -Options Common,Properties
 ```
 ```powershell
-# Construct a tree consisting of all probes, groups, devices, sensors, notification triggers, channels and properties within PRTG
+# Construct a tree consisting of all probes, groups, devices, sensors,
+notification triggers, channels and properties within PRTG
 Get-PrtgTree -Options All
 ```
 
