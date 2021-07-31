@@ -8,7 +8,7 @@
         * [Progress](#progress)
     * [PowerShell](#powershell)
         * [Automatic](#automatic-1)
-        * [Infrastructure As Code](#infrastructure-as-code)
+        * [Manual](#manual)
 * [[Infrastructure As Code]]
 * [[Tree Manipulation]]
 * [[Extensibility]]
@@ -159,9 +159,18 @@ notification triggers, channels and properties within PRTG
 Get-PrtgTree -Options All
 ```
 
-### Infrastructure As Code
+You can easily visualize your tree by passing it to the `Show-PrtgTree` cmdlet
 
-#### Introduction
+```powershell
+Root
+└──Local Probe
+   ├──Probe Device
+   │  ├──Core Health
+...
+```
+Depending on the type of tree emitted, `Show-PrtgTree` may colorize your output to signify different types of nodes or statuses. In the case of a standard `PrtgNode` tree, `Show-PrtgTree` will visualize the sensor `Status` (`Up`, `Down`, `Paused`, etc) of each of your sensors.
+
+### Manual
 
 PrtgAPI provides a sophisticated modelling system that enables you to describe the "desired state" you would like to have within your PRTG installation. PrtgAPI is then able to compare this state against the actual state of the PRTG server, resulting in a *task plan* that can then be further evaluated or even executed against the PRTG server.
 
@@ -198,4 +207,4 @@ If you have any existing children you want to wrap up, PrtgAPI can help you ther
 New-TriggerNode -ObjectId 1001 | New-SensorNode -Id 1001
 ```
 
-However the true power of PrtgAPI's node cmdlets lies in their ability to model, *declaratively*, the desired state that should exist within a PRTG server.
+However the true power of PrtgAPI's node cmdlets lies in their ability to model, *declaratively*, the desired state that should exist within a PRTG server. For more information, please see [[Infrastructure As Code]].
