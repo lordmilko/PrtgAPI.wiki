@@ -41,7 +41,7 @@ User Guide
     * [[Tree Creation]]
     * [[Infrastructure As Code]]
     * [[Tree Manipulation]]
-    * [[Tree Extensibility]]
+    * [[Extensibility]]
     * [[Deferred Tree Values]]
 * [[Troubleshooting]]
 * [[Store Credentials]]
