@@ -3,6 +3,7 @@
 * [[Tree Creation]]
 * **Infrastructure As Code**
     * [Introduction](#introduction)
+    * [[Deferred Tree Values]]
 * [[Tree Manipulation]]
 * [[Extensibility]]
 
