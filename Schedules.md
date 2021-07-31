@@ -223,7 +223,8 @@ function MakeDate([DayOfWeek]$day, $hour)
 }
 
 # Construct an arbitrary date from a day of the week and an hour. You could alternatively
-simply specify an array of DateTime objects to HourToInt; as long as we get a DateTime with the right day and hour
+# simply specify an array of DateTime objects to HourToInt; as long as we get a DateTime with the right day and hour,
+# it doesn't really matter how you make it
 $date1 = MakeDate Sunday 13
 $date2 = MakeDate Monday 2
 
