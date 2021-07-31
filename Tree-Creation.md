@@ -1,6 +1,7 @@
 ### Contents
 * [Core Concepts](Tree)
 * **Tree Creation**
+    * [Overview](#overview)
     * [C#](#c)
         * [Automatic](#automatic)
         * [Manual](#manual)
@@ -10,6 +11,10 @@
 * [[Infrastructure As Code]]
 * [[Tree Manipulation]]
 * [[Extensibility]]
+
+## Overview
+
+PrtgAPI enables you to retrieve trees that may already exist automatically, or manually construct trees describing settings you may wish to apply and objects you may wish to create. PrtgAPI can even export your trees *as PowerShell code* enabling you to easily export existing objects and their settings to other PRTG servers.
 
 ## C#
 
