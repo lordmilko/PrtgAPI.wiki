@@ -2,7 +2,7 @@
 * [Core Concepts](Tree)
 * [[Tree Creation]]
 * [[Infrastructure As Code]]
-    * [Introduction](#introduction)
+    * [Introduction](Infrastructure-As-Code#introduction)
     * **Deferred Tree Values**
 * [[Tree Manipulation]]
 * [[Extensibility]]
