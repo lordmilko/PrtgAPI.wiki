@@ -204,26 +204,47 @@ function HoursToInts([DateTime[]]$hours)
 
         $timeSpan = $hour - $mondayMidnight
 
-        [int]$timeSpan.TotalHours
+        if($timeSpan.TotalHours -lt 0)
+        {
+            return 168 + [int]$timeSpan.TotalHours
+        }
+
+        return [int]$timeSpan.TotalHours
     }
 }
 
-# The [DateTime] type accelerator uses InvariantCulture, so dates must be MM/dd/yyyy.
-# Use [DateTime]::Parse/[DateTime]::ParseExact to use CurrentCulture.
-# The specific dates you use are irrelevant, so long as they signify the correct day and time
-$date1 = [DateTime]"7/12/2020 4:00:00 PM"
-$date2 = [DateTime]"7/11/2020 5:00:00 PM"
+function MakeDate([DayOfWeek]$day, $hour)
+{
+    $date = (New-Object DateTime).AddDays(7)
+    $diff = [int]$day - [int]$date.DayOfWeek
+    $date = $date.AddDays($diff).AddHours($hour)
 
-$indexes = HoursToInts $date1,$date2
+    HoursToInts $date
+}
+
+# Construct an arbitrary date from a day of the week and an hour
+$date1 = MakeDate Sunday 13
+$date2 = MakeDate Monday 2
+
+$indexes = $date1,$date2
 
 # Modify the timetable
 Get-PrtgSchedule -Id 620 | Set-ObjectProperty -RawParameters @{
     timetable = $indexes
     timetable_ = ""
-}
+} -Force
 
 # Now check the results!
 (Get-PrtgSchedule -Id 620).TimeTable
+```
+```powershell
+Time  Monday Tuesday Wednesday Thursday Friday Saturday Sunday
+----  ------ ------- --------- -------- ------ -------- ------
+...
+02:00 True   False   False     False    False  False    False 
+...
+13:00 False  False   False     False    False  False    True 
+...
 ```
 
 ## See Also
