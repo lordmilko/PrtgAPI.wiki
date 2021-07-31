@@ -192,6 +192,35 @@ Get-PrtgSchedule -Id 620 | Set-ObjectProperty -RawParameters @{
 
 Simply set the hours you would like to activate on the `timetable` property. 0 indicates 12:00am Monday, while 167 indicates 11:00pm Sunday. Any values that were previously set on the schedule that are *not* specified in this request will become *unset*
 
+The following prototype demonstrates a way you might possibly achieve this
+```powershell
+function HoursToInts([DateTime[]]$hours)
+{
+    foreach($hour in $hours)
+    {
+        $diff = [int][DayOfWeek]::Monday - [int]$hour.DayOfWeek
+
+        $sundayMidnight = $hour.AddDays($diff).Date
+
+        $timeSpan = $hour - $sundayMidnight
+
+        [int]$timeSpan.TotalHours
+    }
+}
+
+$date1 = [DateTime]"7/12/2020 4:00:00 PM"
+$date2 = [DateTime]"7/11/2020 5:00:00 PM"
+
+$indexes = HoursToInts $date1,$date2
+
+Get-PrtgSchedule -Id 620 | Set-ObjectProperty -RawParameters @{
+    timetable = $indexes
+    timetable_ = ""
+}
+
+(Get-PrtgSchedule -Id 620).TimeTable
+```
+
 ## See Also
 
 * [[Notification Actions]]
