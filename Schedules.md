@@ -200,9 +200,9 @@ function HoursToInts([DateTime[]]$hours)
     {
         $diff = [int][DayOfWeek]::Monday - [int]$hour.DayOfWeek
 
-        $sundayMidnight = $hour.AddDays($diff).Date
+        $mondayMidnight = $hour.AddDays($diff).Date
 
-        $timeSpan = $hour - $sundayMidnight
+        $timeSpan = $hour - $mondayMidnight
 
         [int]$timeSpan.TotalHours
     }
