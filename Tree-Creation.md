@@ -166,6 +166,11 @@ Root
 └──Local Probe
    ├──Probe Device
    │  ├──Core Health
+   │  ├──Probe Health
+   │  └──System Health
+   └──Servers
+      ├──dc-1
+      │  ├──Ping
 ...
 ```
 Depending on the type of tree emitted, `Show-PrtgTree` may colorize your output to signify different types of nodes or statuses. In the case of a standard `PrtgNode` tree, `Show-PrtgTree` will visualize the sensor `Status` (`Up`, `Down`, `Paused`, etc) of each of your sensors.
