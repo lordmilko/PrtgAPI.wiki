@@ -4,6 +4,11 @@
 * [[Infrastructure As Code]]
 * [[Tree Manipulation]]
 * **Extensibility**
+    * (Overview)(#overview)
+    * C#
+    * PowerShell
+
+## Overview
 
 For scenarios in which you need to perform advanced manipulations/analytics, custom *visitor* types can be defined. PrtgAPI defines several base types you can leverage in designing your visitor:
 
@@ -27,3 +32,7 @@ The following table outlines the scenarios each visitor should be used, and prov
 | Read a custom set of nodes from a tree, potentially performing a different transformation on each node type | `PrtgNodeVisitor`, `PrtgNodeVisitor<T>` | 
 
 Generally speaking, `PrtgNodeDefaultVisitor`, `PrtgNodeWalker` and `PrtgNodeRewriter` are sufficient for most purposes. Even when the purpose of your visitor is to construct some value that should eventually be returned, it is often best to do so using an instance member, rather than returning this value over and over again as you would in visitors like `PrtgNodeVisitor<T>`.
+
+## C#
+
+## PowerShell
