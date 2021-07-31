@@ -4,6 +4,7 @@
 * **Infrastructure As Code**
     * [Introduction](#introduction)
 * [[Tree Manipulation]]
+* [[Extensibility]]
 
 TL;DR:
 
