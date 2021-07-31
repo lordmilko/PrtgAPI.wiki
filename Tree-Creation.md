@@ -9,6 +9,7 @@
         * [Automatic](#automatic-1)
 * [[Infrastructure As Code]]
 * [[Tree Manipulation]]
+* [[Extensibility]]
 
 ## C#
 
