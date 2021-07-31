@@ -8,6 +8,7 @@
         * [Progress](#progress)
     * [PowerShell](#powershell)
         * [Automatic](#automatic-1)
+        * [Infrastructure As Code](#infrastructure-as-code)
 * [[Infrastructure As Code]]
 * [[Tree Manipulation]]
 * [[Extensibility]]
