@@ -4,9 +4,9 @@
 * [[Infrastructure As Code]]
 * [[Tree Manipulation]]
 * **Extensibility**
-    * (Overview)(#overview)
-    * C#
-    * PowerShell
+    * [Overview](#overview)
+    * [C#](#c)
+    * [PowerShell](#powershell)
 
 ## Overview
 
