@@ -208,16 +208,20 @@ function HoursToInts([DateTime[]]$hours)
     }
 }
 
+# The [DateTime] type accelerator uses InvariantCulture, so dates must be MM/dd/yyyy.
+# Use [DateTime]::Parse/[DateTime]::ParseExact to use CurrentCulture
 $date1 = [DateTime]"7/12/2020 4:00:00 PM"
 $date2 = [DateTime]"7/11/2020 5:00:00 PM"
 
 $indexes = HoursToInts $date1,$date2
 
+# Modify the timetable
 Get-PrtgSchedule -Id 620 | Set-ObjectProperty -RawParameters @{
     timetable = $indexes
     timetable_ = ""
 }
 
+# Now check the results!
 (Get-PrtgSchedule -Id 620).TimeTable
 ```
 
