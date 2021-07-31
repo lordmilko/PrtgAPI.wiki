@@ -10,6 +10,7 @@
 * [[Tree Creation]]
 * [[Infrastructure As Code]]
 * [[Tree Manipulation]]
+* [[Extensibility]]
 
 PRTG Network Monitor internally stores its data as a *tree*. At the top of the tree are the various *System* nodes, below which are the various user-level nodes you are likely accustomed to from using the PRTG UI (sensors, probes, maps, schedules, etc).
 
