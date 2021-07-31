@@ -131,6 +131,33 @@ OnProcessValue: Local Probe
 
 ### Automatic
 
+Trees can be retrieved via the `Get-PrtgTree` cmdlet. If no parameters are specified, `Get-PrtgTree` will retrieve the entire object hierarchy, starting from the root node (ID: 0).
+
+```powershell
+# Construct a tree containing the root node, as well as all child probes, groups, devices and sensors
+Get-PrtgTree
+```
+The tree of a specific object can be retrieved by piping in the desired root object, or specifying an object ID
+
+```powershell
+# Construct a tree consisting of the device with ID 1001 and all of its descendants
+Get-Device -Id 1001 | Get-PrtgTree
+```
+```powershell
+# Construct a tree consisting of the object with ID 1001 and all of its descendants
+Get-PrtgTree -Id 1001
+```
+For maximum performance, by default `Get-PrtgTree` only retrieves probes, groups, devices and sensors (the `Common` objects). A specific subset of objects can be retrieved by specifying alternative `-Options`
+
+```powershell
+# Construct a tree consisting of the object with ID 1001 and all of its descendants, including properties
+Get-PrtgTree -Id 1001 -Options Common,Properties
+```
+```powershell
+# Construct a tree consisting of all probes, groups, devices, sensors, notification triggers, channels and properties within PRTG
+Get-PrtgTree -Options All
+```
+
 ### Infrastructure As Code
 
 #### Introduction
