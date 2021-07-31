@@ -7,6 +7,7 @@
         * [Visualization](#visualization)
     * [PowerShell](#powershell)
         * [Visualization](#visualization-1)
+* [[Extensibility]]
 
 ## C#
 
