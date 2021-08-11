@@ -113,7 +113,7 @@ By default, PrtgAPI creates channel definitions in the format *channel(**&lt;sen
 ```powershell
 # Create a sensor factory for monitoring the CPU Ready of several VMware Virtual Machine (SOAP) sensors under the
 # vCenter server "vcenter-1". Typically the CPU ready channel should be ID 10, but sometimes it is not!
-$sensors = Get-Sensor -Type vcenterserverextern -Device vcenter-1 | where Message -notlike "*powered off*" | sort Name
+$sensors = Get-Sensor -Type vcenterserverextern -Device vcenter-1 | where Message -notlike "*powered off*"|sort name
 $sensors | fdef {$_.Name} -expr {"channel($($_.Id),$(($_ | Get-Channel "CPU ready (Percent)").Id))"} -ChannelId 10
 ```
 
