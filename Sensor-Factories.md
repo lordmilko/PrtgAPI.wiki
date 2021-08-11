@@ -108,7 +108,7 @@ When specifying a custom expression, `New-SensorFactoryDefinition` defines two a
 * `$_` - the current sensor in the pipeline
 * `$expr` - the default channel definition/expression
 
-By default, PrtgAPI creates channel definitions in the format *channel(**&lt;sensorId&gt;**, **&lt;channelID&gt;**)*. If you wish to create a sensor factory using sensors requiring different channel IDs (such as if your factory includes sensors of a different type, or the IDs of each channel in your sensor cannot be guaranteed) you can implement custom logic in the `-Expression` script block to determine the channel ID to use.
+By default, PrtgAPI creates channel definitions in the format *channel(**&lt;sensorId&gt;**, **&lt;channelID&gt;**)*. If you wish to create a sensor factory using sensors requiring different channel IDs (such as if your factory includes sensors of a different type, or the IDs of the channels in your sensors cannot be guaranteed) you can implement custom logic in the `-Expression` script block to determine the channel ID to use.
 
 ```powershell
 # Create a sensor factory for monitoring the CPU Ready of several VMware Virtual Machine (SOAP) sensors under the
