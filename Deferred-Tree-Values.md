@@ -113,7 +113,11 @@ where 'Name = Uptime1, Device = dc-1'. Could not create a SensorNode."
 
 Note that in both of these examples, since both the sensor and devices list here are *deferred values*, both of these errors are actually thrown while emitting these value to the *pipeline*
 
-* In the first example, accessing the `Name` of the sensor triggers the exception. Since this exception occurs inside of PowerShell's formatting engine (rather than a PrtgAPI cmdlet such as the `New-SensorNode` cmdlet, which has already ended) we're unable to get more detailed information about what went wrong
-* In the second example, the exception is thrown while trying to display the names of the `Children` under the device. Since the sensor is resolved under the context of the still-active `New-DeviceNode` cmdlet, we're able to see the error message when the sensor cannot be resolved
+* In the first example, accessing the `Name` of the sensor triggers the exception.
+
+    Since this exception occurs inside of PowerShell's formatting engine (rather than a PrtgAPI cmdlet such as the `New-SensorNode` cmdlet, which has already ended) we're unable to get more detailed information about what went wrong
+* In the second example, the exception is thrown while trying to display the names of the `Children` under the device.
+
+    Since the sensor is resolved under the context of the still-active `New-DeviceNode` cmdlet, we're able to see the error message when the sensor cannot be resolved
 
 Ultimately, PrtgAPI will force resolution of all of the objects in your tree when you go to calculate the changes that will need to be applied to PRTG, so any errors like this will ultimately be caught one way or the other.
