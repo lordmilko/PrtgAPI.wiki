@@ -10,6 +10,7 @@
         * [Automatic](#automatic-1)
         * [Manual](#manual)
 * [[Infrastructure As Code]]
+* [[Migration]]
 * [[Tree Manipulation]]
 * [[Extensibility]]
 
