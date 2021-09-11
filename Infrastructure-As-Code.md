@@ -4,6 +4,7 @@
 * **Infrastructure As Code**
     * [Introduction](#introduction)
     * [[Deferred Tree Values]]
+* [[Migration]]
 * [[Tree Manipulation]]
 * [[Extensibility]]
 
