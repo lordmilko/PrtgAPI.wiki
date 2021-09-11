@@ -9,6 +9,7 @@
     * [Working With Trees](#working-with-trees)
 * [[Tree Creation]]
 * [[Infrastructure As Code]]
+* [[Migration]]
 * [[Tree Manipulation]]
 * [[Extensibility]]
 
