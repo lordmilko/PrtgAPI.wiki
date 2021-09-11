@@ -101,7 +101,8 @@ Name Type   Parent Children
 Failed to evaluate expression "Name".
     + CategoryInfo          : InvalidArgument: (:PSObject) [], GetValueInvocationException
     + FullyQualifiedErrorId : mshExpressionError
-
+```
+```powershell
 C:\> DeviceNode dc-1 { $node }
 
 format-default : The following exception occurred while retrieving members: "Failed to resolve any Sensor objects
