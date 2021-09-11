@@ -57,7 +57,7 @@ GroupNode "Windows Infrastructure" {
     }
 }
 ```
-Not only did we retrieve our ping sensors *outside* of the scope of their parent objects, but we've then attempted to apply these as the children of two completely different devices. How can PrtgAPI deal with this madness? We certainly don't want to retrieve *all* ping sensors and then filter them down to just 1 or 2.
+Not only did we retrieve our ping sensors *outside* of the scope of their parent objects, but we've then attempted to apply these as the children of two completely different devices. How can PrtgAPI possibly deal with this madness? We certainly don't want to retrieve *all* ping sensors and then filter them down to just 1 or 2.
 
 The answer is simple: when a *node* cmdlet is invoked with non-uniquely identifiable parameters (e.g. there could be *several* objects *all over the tree* with a given *Name*, *Position* or *Tag*), PrtgAPI simply wraps up your request and returns a *deferred* value that will be evaluated later, once it has been made the child of a suitable parent.
 
