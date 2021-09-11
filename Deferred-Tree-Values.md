@@ -111,4 +111,9 @@ where 'Name = Uptime1, Device = dc-1'. Could not create a SensorNode."
     + FullyQualifiedErrorId : CatchFromBaseGetMembers,Microsoft.PowerShell.Commands.FormatDefaultCommand
 ```
 
-Note that in both of these examples, since both the sensor and devices list here are *deferred values*, both of these errors are actually thrown while emitting these value to the *pipeline* (in the first example, accessing the `Name` of the sensor triggers the exception. In the second example, the exception is thrown while trying to display the names of the `Children` under the device). Ultimately, PrtgAPI will force resolution of all of the objects in your tree when you go to calculate the changes that will need to be applied to PRTG, so any errors like this will ultimately be caught one way or the other.
+Note that in both of these examples, since both the sensor and devices list here are *deferred values*, both of these errors are actually thrown while emitting these value to the *pipeline*
+
+* In the first example, accessing the `Name` of the sensor triggers the exception
+* In the second example, the exception is thrown while trying to display the names of the `Children` under the device
+
+Ultimately, PrtgAPI will force resolution of all of the objects in your tree when you go to calculate the changes that will need to be applied to PRTG, so any errors like this will ultimately be caught one way or the other.
