@@ -33,8 +33,9 @@ DeviceNode dc-1 {
 
 While this all sounds nice, we have a problem: logically, when we do `SensorNode ping`, what we really want is to retrieve *only ping sensors that exist within the context of the parent dc-1 device*. However, the `SensorNode` doesn't know anything about its parent context. How are we supposed to retrieve the right information?
 
-It's even *worse* in this example!:
+It's even *worse* in this example:
 
+We want to describe the following tree
 ```
 Windows Infrastructure (Group)
 └──dc-1 (Device)
@@ -42,6 +43,7 @@ Windows Infrastructure (Group)
 └──exch-1 (Device)
    └──Ping (Sensor)
 ```
+So we do the following in PowerShell
 ```powershell
 $ping = SensorNode ping
 
