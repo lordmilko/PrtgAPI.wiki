@@ -26,6 +26,12 @@ System (ID: -1000)
 
 PrtgAPI provides an object model for manipulating the descendants of the *Root* node (ID: 0), consisting of the probes, groups, devices, sensors and notification triggers users usually interface with. The PrtgAPI Tree object model is heavily inspired by [Roslyn](https://github.com/dotnet/roslyn), with additional inspiration taken from [C# Expression Trees](https://docs.microsoft.com/en-us/dotnet/csharp/programming-guide/concepts/expression-trees/). If you have used either of these frameworks, the usage `PrtgAPI.Tree` should immediately be familiar to you.
 
+---
+
+*While PrtgAPI's trees are not particularly complicated, due to their versatility it can seem like there's a lot of information in this section to get through; the most important details for most users will likely be found under [[Infrastructure As Code]] and [Tree Migrations](Migration) - everything else is just here to round out your understanding of things so you can take advantage of this API area as much as possible.*
+
+---
+
 ## Object Model
 
 PrtgAPI Trees are modeled via immutable, read-only nodes. Each node contains a `Parent` and a collection of `Children`. The `PrtgNode` class serves as the base of all node types that model PRTG Objects. The following tables describe the most common types of nodes you will interface with using PrtgAPI.
