@@ -26,6 +26,8 @@ At a high level, there are four steps must be required in order to migrate your 
 3. Construct a plan for applying your tree on the target server
 4. Apply the tree. Fingers crossed!
 
+Depending on the number and types of different sensors in your tree, this may or may not prove to be a fairly trivial matter. The most challenging part for you will most likely be developing your parameter transformers. The complexity of this will simply be based on the number of different sensor types you have; you could have 100,000 different sensors in your PRTG installation, but if they're all SNMP Traffic sensors, this shouldn't be too hard at all.
+
 ## Step 1: Export Your Tree
 
 ## Step 2: Parameter Transformers
