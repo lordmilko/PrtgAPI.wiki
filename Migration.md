@@ -3,10 +3,10 @@
 * [[Tree Creation]]
 * [[Infrastructure As Code]]
 * **Migration**
-    * [Step 1: Export Your Tree](step-1-export-your-tree)
-    * [Step 2: Parameter Transformers](step-2-parameter-transformers)
-    * [Step 3: Construct A Tree Plan](step-3-construct-a-tree-plan)
-    * [Step 4: Apply Your Tree](step-4-apply-your-tree)
+    * [Step 1: Export Your Tree](#step-1-export-your-tree)
+    * [Step 2: Parameter Transformers](#step-2-parameter-transformers)
+    * [Step 3: Construct A Tree Plan](#step-3-construct-a-tree-plan)
+    * [Step 4: Apply Your Tree](#step-4-apply-your-tree)
 * [[Tree Manipulation]]
 * [[Extensibility]]
 
