@@ -43,7 +43,7 @@ Either can object ID or existing object reference can be specified
 var sensorSettings = client.GetSensorProperties(sensor);
 ```
 
-Certain properties (often fields considered "read-only") can only be retrieved by directly asking for them, and will not be returned in the general queries for all properties present on an object.
+Certain properties are considered "read-only" when you view them on the Settings page in PRTG. PrtgAPI will endeavor to return these anyway in requests for object properties, and these properties can also be retrieved by asking for them directly.
 
 ```c#
 //Retrieve the SQL Server Query file of a Microsoft SQL v2 sensor
@@ -260,7 +260,7 @@ DebugMode          : Discard
 
 Based on the type of object requested (sensor, device, group or probe) different properties will be returned. `Get-ObjectProperty` is not required for retrieving Channel settings, as these are automatically included in `Channel` objects. For more information on retrieving channels, please see [[Channels]].
 
-Certain properties (often fields considered "read-only") can only be retrieved by directly asking for them, and will not be returned in the general queries for all properties present on an object.
+Certain properties are considered "read-only" when you view them on the Settings page in PRTG. PrtgAPI will endeavor to return these anyway in requests for object properties, and these properties can also be retrieved by asking for them directly.
 
 ```powershell
 C:\> Get-Sensor -Id 1001 | Get-ObjectProperty SqlServerQuery
