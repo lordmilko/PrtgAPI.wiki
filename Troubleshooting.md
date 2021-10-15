@@ -44,9 +44,9 @@ C:\> Set-PrtgClient -IgnoreSSL
 
 ### The underlying connection was closed: An unexpected error occurred on send
 
-Your PRTG server has been locked down to only support TLS 1.2, however you are running on a version of .NET Framework that doesn't support TLS 1.2 by default. (Note that from PrtgAPI 0.9.12, due to changes in PRTG 20.1.55 TLS 1.2 support is now automatically enabled for you).
+Your PRTG server has been locked down to only support TLS 1.2, however you are running on a version of .NET Framework that doesn't support TLS 1.2 by default. (**Note that from PrtgAPI 0.9.12, due to changes in PRTG 20.1.55 TLS 1.2 support is now automatically enabled by PrtgAPI for you**).
 
-To communicate with servers running TLS 1.2, you must manually instruct .NET to use this protocol
+To communicate with servers running TLS 1.2 using PrtgAPI versions earlier than 0.9.12, you must manually instruct .NET to use this protocol
 
 ```c#
 //C#
@@ -57,6 +57,12 @@ ServicePointManager.SecurityProtocol = ServicePointManager.SecurityProtocol | Se
 # PowerShell
 [Net.ServicePointManager]::SecurityProtocol = [Net.ServicePointManager]::SecurityProtocol -bor [Net.SecurityProtocolType]::Tls12
 ```
+
+### The underlying connection was closed: The connection was closed unexpectedly
+
+Due to the way the PRTG API is structured and API authentication works, PrtgAPI primarily uses HTTP GET requests for interacting with PRTG, even for requests that would normally be executed as POST requests by the PRTG UI. A major consequence of this however is that an API request is too large (that is to say, the URL that PrtgAPI attempts to execute is beyond a certain limit, typically in the order of 2000+ characters) PRTG's web server will drop the API request, resulting in this error message.
+
+Typically this is only really an issue when you are specifying too many request filters or objects to add in a single request. In order to work around this, you should consider splitting your request up into a series of smaller API requests. Please see [this explanation](https://github.com/lordmilko/PrtgAPI/issues/244#issuecomment-943929054) of a way you can easily achieve this.
 
 ## PRTG Core High Memory/Performance Issues
 
