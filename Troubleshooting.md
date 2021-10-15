@@ -21,6 +21,12 @@ The exact reason the PrtgAPI module cannot be loaded can be confirmed by running
 
 Your server does not support HTTPS. Manually specify `http://` instead
 
+### The underlying connection was closed: The connection was closed unexpectedly
+
+Due to the way the PRTG API is structured and API authentication works, PrtgAPI primarily uses HTTP GET requests for interacting with PRTG, even for requests that would normally be executed as POST requests by the PRTG UI. A major consequence of this however is that if an API request is too large (that is to say, the URL that PrtgAPI attempts to execute is beyond a certain limit, typically in the order of 2000+ characters) then PRTG's web server will drop the API request, resulting in this error message.
+
+Typically this is only really an issue when you are specifying too many request filters or objects to add in a single request. In order to work around this, you should consider splitting your request up into a series of smaller API requests. Please see [this explanation](https://github.com/lordmilko/PrtgAPI/issues/244#issuecomment-943929054) of a way you can easily achieve this.
+
 ### The underlying connection was closed: Could not establish trust relationship for the SSL/TLS secure channel
 
 Your server's SSL certificate is invalid, or you are attempting to connect to an SSL-enabled server via an IP Address. If your server has not properly been configured to use HTTPS, you must configure it to use HTTP instead. This can be done in the PRTG UI under *Setup -> System Administration -> User Interface -> Web Server: TCP Port for Web Server*
@@ -57,12 +63,6 @@ ServicePointManager.SecurityProtocol = ServicePointManager.SecurityProtocol | Se
 # PowerShell
 [Net.ServicePointManager]::SecurityProtocol = [Net.ServicePointManager]::SecurityProtocol -bor [Net.SecurityProtocolType]::Tls12
 ```
-
-### The underlying connection was closed: The connection was closed unexpectedly
-
-Due to the way the PRTG API is structured and API authentication works, PrtgAPI primarily uses HTTP GET requests for interacting with PRTG, even for requests that would normally be executed as POST requests by the PRTG UI. A major consequence of this however is that if an API request is too large (that is to say, the URL that PrtgAPI attempts to execute is beyond a certain limit, typically in the order of 2000+ characters) then PRTG's web server will drop the API request, resulting in this error message.
-
-Typically this is only really an issue when you are specifying too many request filters or objects to add in a single request. In order to work around this, you should consider splitting your request up into a series of smaller API requests. Please see [this explanation](https://github.com/lordmilko/PrtgAPI/issues/244#issuecomment-943929054) of a way you can easily achieve this.
 
 ## PRTG Core High Memory/Performance Issues
 
