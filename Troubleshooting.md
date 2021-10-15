@@ -60,7 +60,7 @@ ServicePointManager.SecurityProtocol = ServicePointManager.SecurityProtocol | Se
 
 ### The underlying connection was closed: The connection was closed unexpectedly
 
-Due to the way the PRTG API is structured and API authentication works, PrtgAPI primarily uses HTTP GET requests for interacting with PRTG, even for requests that would normally be executed as POST requests by the PRTG UI. A major consequence of this however is that an API request is too large (that is to say, the URL that PrtgAPI attempts to execute is beyond a certain limit, typically in the order of 2000+ characters) PRTG's web server will drop the API request, resulting in this error message.
+Due to the way the PRTG API is structured and API authentication works, PrtgAPI primarily uses HTTP GET requests for interacting with PRTG, even for requests that would normally be executed as POST requests by the PRTG UI. A major consequence of this however is that if an API request is too large (that is to say, the URL that PrtgAPI attempts to execute is beyond a certain limit, typically in the order of 2000+ characters) then PRTG's web server will drop the API request, resulting in this error message.
 
 Typically this is only really an issue when you are specifying too many request filters or objects to add in a single request. In order to work around this, you should consider splitting your request up into a series of smaller API requests. Please see [this explanation](https://github.com/lordmilko/PrtgAPI/issues/244#issuecomment-943929054) of a way you can easily achieve this.
 
