@@ -74,7 +74,7 @@ For sensor types that require additional information be provided before initiati
 
 ```c#
 //Retrieve the sensor targets for an SNMP Library sensor using the OIDLIB "APC UPS.oidlib"
-var oidlib = client.GetSensorTypes(1001).First(t => t.Id == "snmplibrary").QueryTargets(t => t.Value.Contains("UPS"));
+var oidlib = client.GetSensorTypes(1001).First(t => t.Id == "snmplibrary").QueryTargets.First(t => t.Value.Contains("UPS"));
 var targets = client.Targets.GetSensorTargets(1001, "snmplibrary", queryParameters: oidlib)
 ```
 ```c#
