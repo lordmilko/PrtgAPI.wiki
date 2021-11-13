@@ -78,6 +78,8 @@ In the event you wish to debug an issue with the build, you can specify the `-Db
 Invoke-PrtgBuild -Dbg -SourceLink:$false
 ```
 
+Note that this requires you have the *MSBuild Structured Log Viewer* already installed and that it is your default handler for `*.binlog` files. If `Invoke-PrtgBuild` fails to open the `*.binlog` file for you, you can find it at `msbuild.binlog` in the repo root.
+
 #### Clear
 
 To clear previous PrtgAPI builds, use the `Clear-PrtgBuild` cmdlet. By default `Clear-PrtgBuild` will attempt to perform a standard MSBuild clear of your solution. If you wish to force a clear however you can specify the `-Full` parameter
