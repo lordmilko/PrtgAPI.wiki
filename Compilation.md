@@ -82,7 +82,7 @@ Note that this requires you have the *MSBuild Structured Log Viewer* already ins
 
 #### Clear
 
-To clear previous PrtgAPI builds, use the `Clear-PrtgBuild` cmdlet. By default `Clear-PrtgBuild` will attempt to perform a standard MSBuild clear of your solution. If you wish to force a clear however you can specify the `-Full` parameter
+To clear previous PrtgAPI builds, use the `Clear-PrtgBuild` cmdlet. By default `Clear-PrtgBuild` will attempt to perform a standard MSBuild clear of your solution. If you wish to force a clear however (i.e. literally go through and force delete all temporary build files) you can specify the `-Full` parameter
 
 ```powershell
 Clear-PrtgBuild -Full
