@@ -2,7 +2,7 @@
 
 PrtgAPI is a cross platform project, compatible with Windows, macOS and Linux. As such, it is important that users on either of these platforms are able to compile PrtgAPI with ease. From a development perspective, it is also important that various aspects of the PrtgAPI project (such as unit tests, simulating CI, etc) can be easily tested on a variety of systems.
 
-The PrtgAPI Build Environment provides a cross platform *shell* capable of managing *all aspects of the PrtgAPI project development lifecycle*. A wide array of commands are available, all discoverable via the `Get-PrtgCommand` cmdlet:
+The PrtgAPI Build Environment provides a cross platform *shell* (accessible via `build.cmd` or `build.sh` in the repo root) capable of managing *all aspects of the PrtgAPI project development lifecycle*. A wide array of commands are available, all discoverable via the `Get-PrtgCommand` cmdlet:
 
 Name                   | Category | Description                                                                |
 ---------------------- | -------- | -------------------------------------------------------------------------- |
