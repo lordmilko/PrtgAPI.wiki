@@ -29,7 +29,7 @@ abstract interface IObject<IdentifierName>
 {
     string Name { get; set; }
 
-    // The name of the identifier used here will be different for different object types
+    // The name of the identifier used here will be different for different object categories
     int <IdentifierName> { get; set; }
 }
 ```
