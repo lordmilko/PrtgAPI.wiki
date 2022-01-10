@@ -108,7 +108,7 @@ Root                0       Up                         11         20        10  
 Servers             2070    Up          Local Probe    8          14        8     0      1        80
 ```
 
-PrtgAPI automatically formats `Groups` objects in a table, displaying the most relevant properties. To view all properties of groups, pipe your groups to `Format-List`
+PrtgAPI automatically formats `Group` objects in a table, displaying the most relevant properties. To view all properties of groups, pipe your groups to `Format-List`
 
 Get all groups named "Servers" (case insensitive)
 
