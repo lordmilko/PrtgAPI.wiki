@@ -12,7 +12,7 @@ Before you can use PrtgAPI, you must first install it. Please see [[Installation
 
 ### Connecting
 
-All interactions performed by PrtgAPI are accessed via the `PrtgClient` class. To create a `PrtgClient`, specify the server, username and password you wish to connect to PRTG with. All classes in PrtgAPI can be found under the `PrtgAPI` namespace.
+All interactions performed by PrtgAPI are accessed via the `PrtgClient` class. To create a `PrtgClient`, specify the server, username and password you wish to connect to PRTG with. All types in PrtgAPI can be found under the `PrtgAPI` namespace.
 
 ```c#
 var client = new PrtgClient("prtg.mycoolsite.com", "username", "password");
