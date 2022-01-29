@@ -89,7 +89,7 @@ In my experience, running PRTG with a large number of sensors can be very tough.
 
 * Make sure your sensors are distributed across a lot of probes. In my current environment, I prefer to do as little as possible on the Core Probe to reduce the chance of issues happening on my core server. You can potentially use [PrtgDocker](https://github.com/lordmilko/PrtgDocker) to run multiple probes on a single Windows Server system, if that may be of use to you
 
-* Implement a weekly core restart. You should do this in Windows via a scheduled task, rather than PRTG (the whole issue is that PRTG is unreliable, so you shouldn't be relying on PRTG to take care of itself)
+* Implement a weekly core restart. You should do this in Windows via a scheduled task, rather than PRTG's built-in restart system (the whole issue is that PRTG is unreliable, so you shouldn't be relying on PRTG to take care of itself)
 
 In the event you are unable to resolve your performance issues yourself, you will most likely need to raise a support case with Paessler. If you do happen to mention you're using PrtgAPI to your support representative, you should not let them get distracted by the notion that PrtgAPI is a whole separate "product"" - "we don't support PrtgAPI" - API requests are API requests; the issue has nothing to do with PrtgAPI, it has to do with how PRTG is handling the API requests it receives.
 
