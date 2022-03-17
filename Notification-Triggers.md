@@ -61,7 +61,7 @@ Or can be based on an existing trigger
 //setting the OnNotificationAction to be the "Ticket Notification" action
 
 //Get the first threshold trigger defined on the object with ID 1001
-var trigger = client.GetNotificationTriggers(1001).First(t => t.TriggerType == TriggerType.Threshold);
+var trigger = client.GetNotificationTriggers(1001).First(t => t.Type == TriggerType.Threshold);
 
 //Get the "Ticket Notification" NotificationAction
 var action = client.GetNotificationAction("Ticket Notification");
