@@ -63,7 +63,7 @@ Total               3001         0       0.32 %          True              95   
 Processor 1         3001         1         <1 %         False
 ```
 
-While `Channel` objects may contain the `SensorId` of the `Sensor` they belong to, they don't contain any other properties commonly found in sensors, such as the sensor `Name`, Device`, `Group`, `Probe` or any other custom property you may like to include. Ultimately, there is never going to be a way of including every single type of information a user may want to have on an object by default. Fortunately, using our programming skills, we can often find clever ways of working around this
+While `Channel` objects may contain the `SensorId` of the `Sensor` they belong to, they don't contain any other properties commonly found in sensors, such as the sensor `Name`, `Device`, `Group`, `Probe` or any other custom property you may like to include. Ultimately, there is never going to be a way of including every single type of information a user may want to have on an object by default. Fortunately, using our programming skills, we can often find clever ways of working around this
 
 ```powershell
 C:\> Get-Sensor | foreach { $_ | Get-Channel | Add-Member SensorName $_.Name -Force }
