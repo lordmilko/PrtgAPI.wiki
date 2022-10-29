@@ -38,9 +38,9 @@ var sensors = client.AddSensor(1001, parameters);
 When creating a set of `DynamicSensorParameters`, two pieces of information must be provided: the ID of a device that supports the specified sensor, and the raw sensor type name. A list of all sensor types currently supported by PRTG can be retrieved via the `GetSensorTypes` method.
 
 ```c#
-//Retrieve all sensor types whose name or ID contains "vmware"
+//Retrieve all sensor types whose Id (raw name) or display name contains "vmware"
 var vmwareTypes = client.GetSensorTypes().Where(
-    t => t.Id.Contains("vmware") || t.Id.Contains("vmware")
+    t => t.Id.Contains("vmware") || t.Name.Contains("vmware")
 );
 ```
 
