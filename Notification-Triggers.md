@@ -88,6 +88,8 @@ client.AddNotificationTrigger(parameters, false);
 
 ### Modify
 
+**Note: for information on modifying whether notification triggers are inherited by a given device, group or probe, please see the *Remove* section below**
+
 Notification Triggers can be manipulated via the `SetTriggerProperty` method
 
 ```c#
@@ -293,6 +295,8 @@ Get-Sensor -Id 1001 | Get-Trigger -Type State -Inherited $false | Clone-Object 1
 ```
 
 ### Modify
+
+**Note: for information on modifying whether notification triggers are inherited by a given device, group or probe, please see the *Remove* section below**
 
 PrtgAPI provides two cmdlets for modifying existing notification triggers. For scenarios in which you wish to modify a single notification trigger property, the `Set-NotificationTriggerProperty` cmdlet can be used
 
