@@ -157,6 +157,11 @@ foreach(var trigger in triggers)
 
 `RemoveNotificationTrigger` does not support removing triggers that are inherited from a parent object. Attempting to remove an inherited notification trigger will cause an `InvalidOperationException` to be thrown. To remove inherited triggers, retrieve them from their parent objects identified by the `ParentId` property, or alternatively disable notification trigger inheritance on the specified object by setting its `InheritTriggers` property to `false`. In the case of sensors, notification trigger inheritance should be disabled on the parent device instead. For more information on modifying object properties please see [[Property Manipulation]].
 
+```c#
+//Disable trigger inheritance on the device, group or probe with ID 1001
+client.SetObjectProperty(1001, ObjectProperty.InheritTriggers, false);
+```
+
 ### Types
 
 When attempting to add a new notification trigger to an object, PrtgAPI will automatically attempt to validate that the specified trigger type is applicable to the target object. Trigger types supported by an object can be separately viewed via the `GetNotificationTriggerTypes` method
@@ -334,6 +339,11 @@ Get-Probe | Get-Trigger *ticket* | Remove-Trigger
 When removing a trigger, PrtgAPI will prompt you to confirm whether you are sure you want to remove the specified trigger. When removing multiple triggers it is recommended to first run `Remove-NotificationTrigger` with `-WhatIf` to get a list of all triggers that will be removed. `Remove-NotificationTrigger` can then be executed with `-Force` to bypass the confirmation prompt.
 
 Triggers that have been inherited from another object cannot be removed. To remove inherited triggers, retrieve them from their parent objects identified by the `ParentId` property, or alternatively disable notification trigger inheritance on the specified object by setting its `InheritTriggers` property to `$false`. In the case of sensors, notification trigger inheritance should be disabled on the parent device instead. For more information on modifying object properties please see [[Property Manipulation]].
+
+```powershell
+# Disable trigger inheritance on the device with ID 1001
+Get-Device -Id 1001 | Set-ObjectProperty -InheritTriggers $false
+```
 
 ### Types
 
