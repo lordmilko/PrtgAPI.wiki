@@ -55,6 +55,7 @@ When using PowerShell, you will not be able to uninstall the package if the modu
 ## Manual
 
 1. Download the [latest build](https://ci.appveyor.com/api/projects/lordmilko/prtgapi/artifacts/PrtgAPI.zip)
+    * Note that if a new build of PrtgAPI has not been released in the last 6 months, this URL will not work. The latest full release (`PrtgAPI.zip`) can be downloaded from the [Releases](https://github.com/lordmilko/PrtgAPI/releases/)
 2. Right click **PrtgAPI.zip** -> **Properties**
 3. On the *General* tab, under *Security* select **Unblock**
 4. Unzip the file
