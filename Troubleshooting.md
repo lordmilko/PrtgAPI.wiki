@@ -100,7 +100,7 @@ Good luck!
 PrtgAPI is capable of emitting verbose logging information via the `LogVerbose` event handler of a `PrtgClient`
 
 ```c#
-client.LogVerbose = (sender, args) => {
+client.LogVerbose += (sender, args) => {
     Console.WriteLine(args.Message);
 };
 ```
