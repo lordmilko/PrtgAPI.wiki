@@ -43,6 +43,8 @@ client.RetryCount = 1;
 client.RetryDelay = 3;
 ```
 
+PrtgAPI uses a backoff algorithm, wherein each successive attempt will wait an increasing multiple of the specified `RetryDelay` before trying again. As such, generally speaking it is recommended to use a small `RetryDelay`, and simply specify a large `RetryCount`; if you specify a `RetryDelay` of 20 seconds, after 3 retries you might find it's now actually waiting a *minute* between each successive attempt!
+
 You can be notified whenever a request is retried by hooking into the `RetryRequest` event handler
 
 ```c#
@@ -116,6 +118,8 @@ Connect-PrtgServer prtg.example.com -RetryCount 2
 ```powershell
 (Get-PrtgClient).RetryDelay = 5
 ```
+
+PrtgAPI uses a backoff algorithm, wherein each successive attempt will wait an increasing multiple of the specified `RetryDelay` before trying again. As such, generally speaking it is recommended to use a small `RetryDelay`, and simply specify a large `RetryCount`; if you specify a `RetryDelay` of 20 seconds, after 3 retries you might find it's now actually waiting a *minute* between each successive attempt!
 
 Whenever PrtgAPI retries a request, a message will be sent to the PowerShell warning stream.
 
