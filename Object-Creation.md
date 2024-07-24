@@ -76,6 +76,15 @@ By default PrtgAPI will resolve any new sensors to their resultant `Sensor` obje
 client.AddSensor(2001, parameters, false);
 ```
 
+In the event your PRTG server is timing out while resolving your newly created sensors, you can increase the number of resolution attempts that PrtgAPI will make by updating the `RetryCount` and `RetryDelay` of your `PrtgClient`. PrtgAPI will retry resolving your sensor *at least* 4 times, with a 3 second delay that will double with each successive attempt. If the `RetryCount` and `RetryDelay` values specified on your `PrtgClient` are larger than these default values, PrtgAPI will use the values you've specified on the `PrtgClient` instead
+
+```c#
+//Make at most 10 attempts to resolve the newly created sensor.
+//Remember, the RetryDelay will double with each retry attempt!
+client.RetryCount = 9;
+client.RetryDelay = 3;
+```
+
 When resolving added sensors, for accuracy and performance purposes PrtgAPI limits its search to sensors that have the same `Type` specified in the `NewSensorParameters` object. If you are creating a sensor with a *dynamic* sensor type that changes based on exact parameters that are specified (such as `snmplibrary`) you should set the `DynamicType` property of the parameters object to `true`.
 
 ```c#
@@ -358,6 +367,14 @@ Test               2010    dc1         Servers         Local Probe     Up
 By default Add-Sensor will attempt to resolve the new sensor created under the parent device. As PRTG does not return the ID of the created object, PrtgAPI achieves this by diffing the sensors present under the device before and after the sensor is created. While this is generally very reliable, in the event something or someone else creates another new sensor with the same name under the parent device in the time period between the first and second diff, that object will also be returned in objects returned by `Add-Sensor`. If you do not wish to resolve the created object, this behavior can be disabled by specifying `-Resolve:$false`.
 
 Parameters that are required by the sensor (such as the `ExeFile` of an EXE/Script Advanced sensor) are validated by `Add-Sensor` when the sensor is added. If a required field is missing a value, PrtgAPI will throw an `InvalidOperationException` specifying the property whose value was invalid.
+
+In the event your PRTG server is timing out while resolving your newly created sensors, you can increase the number of resolution attempts that PrtgAPI will make by updating the `RetryCount` and `RetryDelay` of your `PrtgClient`. PrtgAPI will retry resolving your sensor *at least* 4 times, with a 3 second delay that will double with each successive attempt. If the `RetryCount` and `RetryDelay` values specified on your `PrtgClient` are larger than these default values, PrtgAPI will use the values you've specified on the `PrtgClient` instead
+
+```powershell
+# Make at most 10 attempts to resolve the newly created sensor.
+# Remember, the RetryDelay will double with each retry attempt!
+Set-PrtgClient -RetryCount 9 -RetryDelay 3
+```
 
 When resolving added sensors, for accuracy and performance purposes PrtgAPI limits its search to sensors that have the same `Type` specified in the `NewSensorParameters` object. If you are creating a sensor with a *dynamic* sensor type that changes based on exact parameters that are specified (such as `snmplibrary`) you should set the `DynamicType` property of the parameters object to true. This can be done at the time of parameter creation via the `-DynamicType` parameter
 
