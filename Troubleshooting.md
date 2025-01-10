@@ -23,7 +23,9 @@ Your server does not support HTTPS. Manually specify `http://` instead
 
 ### Could not authenticate to PRTG; the specified username and password were invalid
 
-PrtgAPI only supports the (legacy) V1 PRTG HTTP API. When authenticating via a password, PrtgAPI will invoke an API request against `/api/getpasshash.htm` to resolve your password into a passhash. If you get an error that you were unable to authenticate when creating a `PrtgClient` (C#) or using `Connect-PrtgServer` (PowerShell) you can try using your passhash instead. Your passhash can be found under Setup -> My Account in the PRTG UI. See [[Getting Started]] for instructions on how to authenticate using your passhash. I have received reports that you may need to use passhash authentication when using my-prtg.com
+PrtgAPI only supports the (legacy) V1 PRTG HTTP API. At some point in time, Paessler will remove support for this API from PRTG. If you become unable to authenticate using a new version of PRTG, it's possible that that day has finally come (note however that I will update the top of the README when this finally happens)
+
+When authenticating via a password, PrtgAPI will invoke an API request against `/api/getpasshash.htm` to resolve your password into a passhash. If you get an error that you were unable to authenticate when creating a `PrtgClient` (C#) or using `Connect-PrtgServer` (PowerShell) you can try using your passhash instead. Your passhash can be found under Setup -> My Account in the PRTG UI. See [[Getting Started]] for instructions on how to authenticate using your passhash. I have received reports that you may need to use passhash authentication when using my-prtg.com
 
 ### The underlying connection was closed: The connection was closed unexpectedly
 
