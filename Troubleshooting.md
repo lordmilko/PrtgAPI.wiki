@@ -21,6 +21,10 @@ The exact reason the PrtgAPI module cannot be loaded can be confirmed by running
 
 Your server does not support HTTPS. Manually specify `http://` instead
 
+### Could not authenticate to PRTG; the specified username and password were invalid
+
+PrtgAPI only supports the (legacy) V1 PRTG HTTP API. When authenticating via a password, PrtgAPI will invoke an API request against `/api/getpasshash.htm` to resolve your password into a passhash. If you get an error that you were unable to authenticate when creating a `PrtgClient` (C#) or using `Connect-PrtgServer` (PowerShell) you can try using your passhash instead. Your passhash can be found under Setup -> My Account in the PRTG UI. See [[Getting Started]] for instructions on how to authenticate using your passhash. I have received reports that you may need to use passhash authentication when using my-prtg.com
+
 ### The underlying connection was closed: The connection was closed unexpectedly
 
 Due to the way the PRTG API is structured and API authentication works, PrtgAPI primarily uses HTTP GET requests for interacting with PRTG, even for requests that would normally be executed as POST requests by the PRTG UI. A major consequence of this however is that if an API request is too large (that is to say, the URL that PrtgAPI attempts to execute is beyond a certain limit, typically in the order of 2000+ characters) then PRTG's web server will drop the API request, resulting in this error message.
