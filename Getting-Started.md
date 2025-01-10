@@ -34,6 +34,8 @@ var client = new PrtgClient("prtg.example.com", "username", "123456", AuthMode.P
 
 PrtgAPI provides a number of request types that can be used when interfacing with PRTG. For more information, see [[Requests]].
 
+I have received reports that when using my-prtg.com, password authentication does not work. As a workaround, you should be able to use your passhash instead. When not using an account that uses Active Directory authentication, you can find your passhash under Setup -> My Account
+
 ### Session Management
 
 Depending on the performance of your PRTG install, PRTG may time out while handling a request, causing your program to throw an exception. You can tell PrtgAPI to automatically retry timed out requests by specifying the `RetryCount` and `RetryDelay` properties of your `PrtgClient`.
@@ -86,6 +88,8 @@ If you wish to connect using your PassHash instead of your password, you can spe
 ```powershell
 Connect-PrtgServer prtg.mycoolsite.com (New-Credential username 1234567890) -PassHash
 ```
+
+I have received reports that when using my-prtg.com, password authentication does not work. As a workaround, you should be able to use your passhash instead. When not using an account that uses Active Directory authentication, you can find your passhash under Setup -> My Account
 
 Once connected to a PRTG Server, you can optionally [store your credentials](Store-Credentials) for future use
 
